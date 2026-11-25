@@ -1,0 +1,1181 @@
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Building2,
+  Check,
+  ChevronDown,
+  CloudCog,
+  FileQuestion,
+  Fingerprint,
+  Globe,
+  Headphones,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  MessageSquare,
+  Phone,
+  PhoneCall,
+  Play,
+  ReceiptText,
+  Rocket,
+  ScanFace,
+  Settings2,
+  ShieldCheck,
+  Sparkles,
+  UserPlus,
+  Users,
+  Utensils,
+  Wallet,
+  X,
+  Youtube,
+} from 'lucide-react';
+import {
+  DEENORA_CONTACT,
+  LANDING_CONTENT,
+  type FeatureItem,
+  type FeaturePreviewTab,
+  type HeroBridgeItem,
+  type Language,
+  type StatItem,
+  type StepItem,
+} from '../data/landingContent';
+import { type DeenoraPackage } from '../data/packages';
+import { DeenoraLogo } from '../components/landing/DeenoraLogo';
+import {
+  CampusVideoThumbnail,
+  HeroProductVisual,
+  OnboardingLaptopMockup,
+} from '../components/landing/DeviceMockups';
+import { VideoDemoModal } from '../components/landing/VideoDemoModal';
+import { LiveDemoCard } from '../components/landing/LiveDemoCard';
+import { LegalModal, type LegalDocType } from '../components/landing/LegalModal';
+import { InstitutionsDirectory } from '../components/landing/InstitutionsDirectory';
+import { PricingSection } from '../components/landing/PricingSection';
+import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
+import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
+
+function BridgeIcon({ icon }: { icon: HeroBridgeItem['icon'] }) {
+  const cls = 'h-5 w-5';
+  switch (icon) {
+    case 'phone':
+      return <PhoneCall className={cls} />;
+    case 'sms':
+      return <MessageSquare className={cls} />;
+    case 'fingerprint':
+      return <Fingerprint className={cls} />;
+    case 'utensils':
+      return <Utensils className={cls} />;
+    case 'book':
+      return <BookOpen className={cls} />;
+    case 'receipt':
+      return <ReceiptText className={cls} />;
+  }
+}
+
+function StatIcon({ icon }: { icon: StatItem['icon'] }) {
+  const cls = 'h-5 w-5';
+  switch (icon) {
+    case 'building':
+      return <Building2 className={cls} />;
+    case 'users':
+      return <Users className={cls} />;
+    case 'shield':
+      return <ShieldCheck className={cls} />;
+    case 'headset':
+      return <Headphones className={cls} />;
+  }
+}
+
+function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
+  const cls = 'h-5 w-5';
+  switch (icon) {
+    case 'userPlus':
+      return <UserPlus className={cls} />;
+    case 'scanFace':
+      return <ScanFace className={cls} />;
+    case 'wallet':
+      return <Wallet className={cls} />;
+    case 'award':
+      return <Award className={cls} />;
+    case 'messageSquare':
+      return <MessageSquare className={cls} />;
+    case 'bookOpen':
+      return <BookOpen className={cls} />;
+    case 'utensils':
+      return <Utensils className={cls} />;
+    case 'fileQuestion':
+      return <FileQuestion className={cls} />;
+    case 'globe':
+      return <Globe className={cls} />;
+    case 'cloudCheck':
+      return <CloudCog className={cls} />;
+  }
+}
+
+function StepIcon({ icon }: { icon: StepItem['icon'] }) {
+  const cls = 'h-6 w-6';
+  switch (icon) {
+    case 'building':
+      return <Building2 className={cls} />;
+    case 'settings':
+      return <Settings2 className={cls} />;
+    case 'rocket':
+      return <Rocket className={cls} />;
+  }
+}
+
+export interface LandingPageProps {
+  lang?: Language;
+  onChangeLang?: (lang: Language) => void;
+  onNavigatePrivacy?: () => void;
+}
+
+export function LandingPage({
+  lang: controlledLang,
+  onChangeLang,
+  onNavigatePrivacy,
+}: LandingPageProps) {
+  const [internalLang, setInternalLang] = useState<Language>(controlledLang ?? 'bn');
+  const lang = controlledLang ?? internalLang;
+  const setLang = (next: Language) => {
+    setInternalLang(next);
+    onChangeLang?.(next);
+  };
+  const [activeNav, setActiveNav] = useState<string>('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const [legalModalDoc, setLegalModalDoc] = useState<LegalDocType>(null);
+  const [openFaqId, setOpenFaqId] = useState<string>('faq-support');
+  const [selectedPackage, setSelectedPackage] = useState<DeenoraPackage | null>(null);
+  const [activeFeatureTab, setActiveFeatureTab] = useState<FeaturePreviewTab>('dashboard');
+
+  const copy = LANDING_CONTENT[lang];
+
+  const toBnDigits = (val: number) =>
+    String(val).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d);
+
+  const selectedPackageLabel = selectedPackage
+    ? lang === 'bn'
+      ? `প্যাকেজ #${toBnDigits(selectedPackage.package_no)} — ${selectedPackage.name} (৳${toBnDigits(selectedPackage.monthly_rate_bdt)}/মাস · ${selectedPackage.student_range})`
+      : `Package #${selectedPackage.package_no} — ${selectedPackage.name_en} (৳${selectedPackage.monthly_rate_bdt}/mo · ${selectedPackage.student_range_en})`
+    : null;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'bn'
+        ? 'Deenora (দ্বীনোরা) — আপনার প্রতিষ্ঠানের ডিজিটাল পার্টনার'
+        : 'Deenora — Smart Institution Management System';
+  }, [lang]);
+
+  // Track active section smoothly while scrolling
+  useEffect(() => {
+    const sectionIds = ['home', 'video-demo', 'institutions', 'features', 'sample-pdfs', 'pricing', 'demo-form'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (sectionId: string) => {
+    setMobileMenuOpen(false);
+    setActiveNav(sectionId);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleBridgeClick = (targetTab: FeaturePreviewTab) => {
+    setActiveFeatureTab(targetTab);
+    scrollToSection('features');
+  };
+
+  const handleSelectPackage = (pkg: DeenoraPackage) => {
+    setSelectedPackage(pkg);
+    scrollToSection('demo-form');
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
+      {/* 1. STICKY GLASS NAVBAR */}
+      <header className="sticky top-0 z-40 border-b border-blue-100/80 bg-white/88 backdrop-blur-md">
+        <div className="mx-auto flex h-16 sm:h-[74px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Left: Deenora Logo + Tagline */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('home');
+            }}
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-xl"
+          >
+            <DeenoraLogo brandName={copy.brandName} tagline={copy.brandTagline} />
+          </a>
+
+          {/* Center: Pill-style active nav links (lg:flex for 1024px+ desktops) */}
+          <nav
+            aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Primary navigation'}
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 rounded-full border border-blue-100/90 bg-[#F8FBFF] p-1"
+          >
+            {copy.nav.map((item) => {
+              const isPrivacy = item.id === 'privacy';
+              const isActive = !isPrivacy && activeNav === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={isPrivacy ? '/privacy' : `#${item.id}`}
+                  onClick={(e) => {
+                    if (isPrivacy) {
+                      if (onNavigatePrivacy) {
+                        e.preventDefault();
+                        onNavigatePrivacy();
+                      }
+                      return;
+                    }
+                    e.preventDefault();
+                    scrollToSection(item.id);
+                  }}
+                  className={`rounded-full px-2.5 xl:px-3 py-1.5 text-xs xl:text-[13px] font-semibold transition-all duration-150 whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-[#2563EB] text-white shadow-sm shadow-blue-600/25'
+                      : 'text-slate-700 hover:text-[#2563EB] hover:bg-white'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Right: Language Switcher + Free Demo */}
+          <div className="hidden md:flex items-center gap-2 shrink-0">
+            <div
+              className="inline-flex items-center rounded-full border border-blue-100 bg-[#F0F7FF] p-0.5"
+              role="group"
+              aria-label={lang === 'bn' ? 'ভাষা পরিবর্তন' : 'Language switcher'}
+            >
+              <button
+                type="button"
+                onClick={() => setLang('bn')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  lang === 'bn'
+                    ? 'bg-white text-[#1E3A8A] shadow-xs'
+                    : 'text-slate-600 hover:text-[#1E3A8A]'
+                }`}
+              >
+                বাং
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-white text-[#1E3A8A] shadow-xs'
+                    : 'text-slate-600 hover:text-[#1E3A8A]'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollToSection('demo-form')}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs xl:text-[13.5px] font-semibold text-white shadow-md shadow-blue-600/20 hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>{copy.ctaDemo}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
+              className="md:hidden rounded-full border border-blue-100 bg-[#F0F7FF] px-3 py-1.5 text-xs font-bold text-[#1E3A8A] cursor-pointer"
+              aria-label={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
+            >
+              {lang === 'bn' ? 'EN' : 'বাং'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={lang === 'bn' ? 'মেনু খুলুন' : 'Toggle menu'}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-[#F8FBFF] text-[#1E3A8A] hover:bg-blue-50 transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile / Tablet Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-blue-100 bg-white px-4 pt-3 pb-5 shadow-lg">
+            <nav className="grid grid-cols-2 gap-2">
+              {copy.nav.map((item) => {
+                const isPrivacy = item.id === 'privacy';
+                const isActive = !isPrivacy && activeNav === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={isPrivacy ? '/privacy' : `#${item.id}`}
+                    onClick={(e) => {
+                      if (isPrivacy) {
+                        setMobileMenuOpen(false);
+                        if (onNavigatePrivacy) {
+                          e.preventDefault();
+                          onNavigatePrivacy();
+                        }
+                        return;
+                      }
+                      e.preventDefault();
+                      scrollToSection(item.id);
+                    }}
+                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-[#2563EB] text-white'
+                        : 'bg-[#F8FBFF] text-slate-700 hover:bg-blue-50'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="mt-4 md:hidden">
+              <button
+                type="button"
+                onClick={() => scrollToSection('demo-form')}
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white cursor-pointer"
+              >
+                <span>{copy.ctaDemo}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1">
+        {/* 2. AIRY LIGHT-BLUE WAVE HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
+        <section
+          id="home"
+          className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F0F7FF] to-[#DFEEFF]/80 pt-10 pb-24 sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32"
+        >
+          {/* Ambient soft radial sky glow */}
+          <div
+            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-blue-300/20 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+              {/* Left Hero Copy */}
+              <div className="lg:col-span-6 space-y-6">
+                {/* Top Trust Line */}
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
+                  <Sparkles className="h-4 w-4 text-[#2563EB] shrink-0" />
+                  <span className="tabular-bengali">{copy.hero.topBadge}</span>
+                </div>
+
+                {/* Bold 2-Tone Headline */}
+                <h1 className="font-display text-[34px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.18] tracking-tight text-[#0F172A] text-balance">
+                  {copy.hero.headlinePrefix}{' '}
+                  <span className="text-[#2563EB]">{copy.hero.headlineHighlight}</span>
+                </h1>
+
+                {/* Subtitle */}
+                <p className="max-w-xl text-[15px] sm:text-base lg:text-[17px] leading-relaxed text-slate-600">
+                  {copy.hero.subtitle}
+                </p>
+
+                {/* 4 Crisp Checkmarks */}
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-5 gap-y-2.5">
+                  {copy.hero.checks.map((item) => (
+                    <div
+                      key={item}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A]"
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-white">
+                        <Check className="h-3 w-3 stroke-[3]" />
+                      </span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Hero CTAs + Play Store Button */}
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setVideoModalOpen(true)}
+                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-6 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap"
+                  >
+                    <Play className="h-4 w-4 fill-white" />
+                    <span>{copy.hero.primaryCta}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('demo-form')}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap"
+                  >
+                    <span>{copy.hero.secondaryCta}</span>
+                    <ArrowRight className="h-4 w-4 text-[#2563EB]" />
+                  </button>
+
+                  <a
+                    href={DEENORA_CONTACT.playStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={lang === 'bn' ? 'Google Play থেকে ডাউনলোড করুন' : 'Get it on Google Play'}
+                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0F172A] px-5 py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-6 w-6 shrink-0"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill="#4285F4"
+                        d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.463.175-.886.46-1.2z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M17.278 8.515L13.793 12 3.61 1.814c.385-.343.954-.455 1.503-.143l12.165 6.844z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M21.028 10.625c.93.523.93 1.827 0 2.35l-3.75 2.11L13.793 12l3.485-3.485 3.75 2.11z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M13.793 12l3.485 3.485-12.165 6.844c-.549.312-1.118.2-1.503-.143L13.793 12z"
+                      />
+                    </svg>
+                    <span className="flex flex-col text-left leading-none">
+                      <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-300">
+                        {lang === 'bn' ? 'অ্যান্ড্রয়েড অ্যাপ' : 'GET IT ON'}
+                      </span>
+                      <span className="mt-0.5 font-display text-[14.5px] font-bold tracking-tight text-white">
+                        Google Play
+                      </span>
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Hero Product & Campus Visual */}
+              <div className="lg:col-span-6">
+                <HeroProductVisual
+                  lang={lang}
+                  mottoLine1={copy.hero.mottoLine1}
+                  mottoLine2={copy.hero.mottoLine2}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Smooth Curved Wave Divider */}
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 leading-none">
+            <svg
+              viewBox="0 0 1440 84"
+              fill="none"
+              preserveAspectRatio="none"
+              className="h-10 sm:h-16 w-full"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 32C280 86 580 86 860 44C1120 5 1310 14 1440 36V84H0V32Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </div>
+        </section>
+
+        {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING BOTTOM OF HERO */}
+        <section
+          aria-label={lang === 'bn' ? 'প্রধান সুবিধাসমূহ' : 'Key highlights'}
+          className="relative z-20 -mt-12 sm:-mt-16 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+        >
+          <div className="rounded-3xl border border-blue-100/90 bg-white p-3 sm:p-4 deenora-bridge-shadow">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-blue-100/70">
+              {copy.hero.bridgeItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleBridgeClick(item.targetTab)}
+                  className="group flex flex-col items-center text-center px-3 py-3.5 sm:py-3 rounded-2xl hover:bg-[#F0F7FF]/75 transition-colors cursor-pointer"
+                >
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-2xl ${item.accent} mb-2.5 transition-transform duration-150 group-hover:-translate-y-0.5`}
+                  >
+                    <BridgeIcon icon={item.icon} />
+                  </span>
+                  <span className="font-display text-sm font-bold text-[#0F172A] leading-snug">
+                    {item.title}
+                  </span>
+                  <span className="mt-0.5 text-xs text-slate-500 leading-snug">
+                    {item.subtitle}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. ABOUT & VIDEO DEMO + 4 LIVE STAT CARDS */}
+        <section id="video-demo" className="py-16 sm:py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+              {/* Left: Interactive Rounded Video Player Card */}
+              <div className="lg:col-span-5">
+                <CampusVideoThumbnail
+                  badgeText={copy.about.videoBadge}
+                  durationText={copy.about.videoDuration}
+                  videoTitle={copy.about.videoTitle}
+                  onPlay={() => setVideoModalOpen(true)}
+                />
+                <p className="mt-3 text-center lg:text-left text-xs sm:text-sm font-medium text-slate-500">
+                  {copy.about.videoTitle}
+                </p>
+              </div>
+
+              {/* Center: About Deenora Year-Round Partner Explanation */}
+              <div className="lg:col-span-4 space-y-4">
+                <p className="text-xs sm:text-sm font-bold text-[#2563EB] tracking-wide">
+                  {copy.about.kicker}
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[#0F172A] text-balance">
+                  {copy.about.titlePrefix}{' '}
+                  <span className="text-[#2563EB]">{copy.about.titleHighlight}</span>
+                </h2>
+
+                <div className="space-y-3 text-[15px] leading-relaxed text-slate-600">
+                  {copy.about.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+
+                <div className="rounded-2xl border border-blue-100 bg-[#F0F7FF] p-3.5 text-xs sm:text-sm font-medium text-[#1E3A8A] leading-relaxed">
+                  {copy.about.yearRoundNote}
+                </div>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('demo-form')}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+                  >
+                    <span>{copy.about.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Right: 4 Stacked Live Stat Cards */}
+              <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-3.5">
+                {copy.about.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex items-center gap-3.5 rounded-2xl border border-blue-100/90 bg-white p-4 deenora-card-shadow"
+                  >
+                    <div
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${stat.accent}`}
+                    >
+                      <StatIcon icon={stat.icon} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] tabular-bengali leading-none">
+                        {stat.value}
+                      </p>
+                      <p className="mt-1 text-xs sm:text-[13px] font-medium text-slate-600 leading-snug">
+                        {stat.label}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. PAGINATED & SEARCHABLE DIRECTORY — সম্মানিত প্রতিষ্ঠানসমূহ */}
+        <InstitutionsDirectory lang={lang} />
+
+        {/* 5. DUAL-DEVICE REAL APP SCREENSHOT SHOWCASE + INTERACTIVE FEATURES */}
+        <section
+          id="features"
+          className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-[#F0F7FF]/85 to-white"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12">
+              <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{copy.features.kicker}</p>
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+                {copy.features.title}
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                {copy.features.subtitle}
+              </p>
+            </div>
+
+            {/* Real Dual-Device Screenshot Showcase (Desktop + Mobile Side-by-Side) + Self-Test Demo */}
+            <SoftwareShowcase
+              lang={lang}
+              activeTab={activeFeatureTab}
+              onTabChange={setActiveFeatureTab}
+            />
+
+            {/* Clickable 2x5 Feature Highlights Grid (Clicking jumps to that feature's live screenshots) */}
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {copy.features.items.map((feat) => {
+                const targetTabMap: Record<string, FeaturePreviewTab> = {
+                  'student-admission': 'students',
+                  attendance: 'attendance',
+                  'fees-due': 'accounting',
+                  'exam-result': 'results',
+                  communication: 'communication',
+                  'hifz-tracker': 'hifz',
+                  'hostel-mess': 'hostel',
+                  'question-bank': 'question-bank',
+                  'own-website': 'public-website',
+                  'cloud-backup': 'account',
+                };
+                const targetTab = targetTabMap[feat.id] ?? 'dashboard';
+                const isActiveCard = activeFeatureTab === targetTab;
+
+                return (
+                  <button
+                    key={feat.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveFeatureTab(targetTab);
+                      scrollToSection('features');
+                    }}
+                    className={`group flex flex-col items-start text-left rounded-2xl border p-4 transition-all duration-150 cursor-pointer ${
+                      isActiveCard
+                        ? 'border-[#2563EB] bg-[#EFF6FF]/70 deenora-card-shadow'
+                        : 'border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
+                    }`}
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                        isActiveCard
+                          ? 'bg-[#2563EB] text-white'
+                          : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
+                      }`}
+                    >
+                      <FeatureIcon icon={feat.icon} />
+                    </div>
+                    <h3 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
+                      {feat.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {feat.description}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 5B. OFFICIAL DOCUMENT & PDF SAMPLES SHOWCASE */}
+        <SamplePdfsSection lang={lang} />
+
+        {/* 6. HOW IT WORKS ("মাত্র ৩টি সহজ ধাপে শুরু করুন") */}
+        <section className="py-16 sm:py-20 lg:py-24 bg-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+              {/* Left: Clean Laptop Checklist Mockup */}
+              <div className="lg:col-span-5 order-2 lg:order-1">
+                <OnboardingLaptopMockup
+                  header={copy.howItWorks.checklistHeader}
+                  items={copy.howItWorks.checklistItems}
+                  lang={lang}
+                />
+              </div>
+
+              {/* Right: Heading + 3 Connected Steps with Dashed Curved Arrows */}
+              <div className="lg:col-span-7 order-1 lg:order-2">
+                <div className="text-center lg:text-left mb-10">
+                  <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
+                    {copy.howItWorks.kicker}
+                  </p>
+                  <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+                    {copy.howItWorks.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+                    {copy.howItWorks.subtitle}
+                  </p>
+                </div>
+
+                <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
+                  {copy.howItWorks.steps.map((step, index) => (
+                    <div key={step.stepNumber} className="relative flex flex-col items-center text-center px-2">
+                      {/* Dashed Curved Connector Arrow between steps on sm+ */}
+                      {index < 2 && (
+                        <svg
+                          viewBox="0 0 110 30"
+                          fill="none"
+                          aria-hidden="true"
+                          className="hidden sm:block pointer-events-none absolute top-6 -right-11 w-20 text-blue-300 z-0"
+                        >
+                          <path
+                            d="M4 18C32 4 74 4 102 17"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeDasharray="5 5"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M96 11L104 17.5L95 22"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+
+                      <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB] shadow-sm">
+                        <StepIcon icon={step.icon} />
+                        <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#2563EB] text-[11px] font-bold text-white tabular-bengali">
+                          {step.stepNumber}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-display text-base sm:text-[17px] font-bold text-[#0F172A]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+                        {step.subtitle}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. TESTIMONIALS ("প্রতিষ্ঠান প্রধানদের অভিজ্ঞতা") */}
+        <section className="py-16 sm:py-20 bg-gradient-to-b from-[#F0F7FF]/80 via-[#EFF6FF]/60 to-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center mb-12">
+              <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
+                {copy.testimonials.kicker}
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">
+                {copy.testimonials.title}
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600">
+                {copy.testimonials.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {copy.testimonials.items.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col justify-between rounded-3xl border border-blue-100/90 bg-white p-6 deenora-card-shadow"
+                >
+                  <div>
+                    <span
+                      className="block font-display text-5xl leading-none text-blue-200 select-none"
+                      aria-hidden="true"
+                    >
+                      “
+                    </span>
+                    <p className="mt-1 text-[14.5px] sm:text-[15px] leading-relaxed text-slate-700 font-medium">
+                      {item.quote}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-start gap-3.5 border-t border-blue-50 pt-4">
+                    <div className="relative shrink-0 mt-0.5">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br ${item.avatarBg} font-display text-base font-bold text-white shadow-sm`}
+                      >
+                        {item.initials}
+                      </div>
+                      <span
+                        title={copy.testimonials.verifiedLabel}
+                        className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2563EB] text-white ring-2 ring-white"
+                      >
+                        <Check className="h-3 w-3 stroke-[3]" />
+                      </span>
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="font-display text-[15px] font-bold text-[#0F172A] leading-snug">
+                        {item.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-slate-600 leading-snug">
+                        {`${item.designation}, ${item.institution}`}
+                      </p>
+                      <p className="mt-0.5 text-[11px] font-semibold text-[#2563EB]">
+                        {item.district}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. TRANSPARENT 10-PACKAGE FILTERABLE & SEARCHABLE PRICING SECTION */}
+        <PricingSection lang={lang} onSelectPackage={handleSelectPackage} />
+
+        {/* 9. NEW "ফ্রি ডেমো ও ওয়েবসাইট প্রিভিউ নিন" LEAD FORM + FAQ ACCORDION */}
+        <section
+          id="demo-form"
+          className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#F0F7FF] via-[#EFF6FF]/70 to-white"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center mb-12">
+              <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{copy.demoFaq.kicker}</p>
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+                {copy.demoFaq.title}
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                {copy.demoFaq.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left: Clean FAQ Accordion */}
+              <div className="lg:col-span-6 space-y-3.5">
+                <h3 className="font-display text-xl font-bold text-[#0F172A] mb-4">
+                  {copy.demoFaq.faqTitle}
+                </h3>
+
+                {copy.demoFaq.faqs.map((faq) => {
+                  const isOpen = openFaqId === faq.id;
+                  return (
+                    <div
+                      key={faq.id}
+                      className={`rounded-2xl border bg-white transition-colors ${
+                        isOpen
+                          ? 'border-blue-300 deenora-card-shadow'
+                          : 'border-blue-100/90 hover:border-blue-200'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                      >
+                        <span className="font-display text-[15px] sm:text-base font-bold text-[#0F172A] leading-snug">
+                          {faq.question}
+                        </span>
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 text-[#2563EB] transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 pb-4 pt-0 text-sm leading-relaxed text-slate-600 border-t border-blue-50">
+                          <p className="pt-3">{faq.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right: Direct Live Demo Login Card (Play Store + Web App + Credentials) */}
+              <div className="lg:col-span-6">
+                <LiveDemoCard
+                  lang={lang}
+                  selectedPackage={selectedPackageLabel}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 10A. BRIGHT ROYAL BLUE PRE-FOOTER CTA BANNER */}
+        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-white">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E3A8A] px-6 py-9 sm:px-10 sm:py-11 text-white shadow-xl shadow-blue-900/20">
+            <div
+              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4 text-center md:text-left">
+                <div className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                  <Rocket className="h-7 w-7 text-sky-200" />
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-white text-balance">
+                    {copy.preFooter.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm sm:text-[15px] text-blue-100">
+                    {copy.preFooter.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('demo-form')}
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm sm:text-[15px] font-bold text-[#1E3A8A] shadow-lg hover:bg-blue-50 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <span>{copy.preFooter.cta}</span>
+                <ArrowRight className="h-4 w-4 text-[#2563EB]" />
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* 10B. COMPACT & CENTERED DEEP NAVY FOOTER (#0F172A) */}
+      <footer className="bg-[#0F172A] text-slate-300">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-7 sm:pt-12 sm:pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 pb-8 border-b border-slate-800/90 items-start">
+            {/* Brand Column */}
+            <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left space-y-3.5">
+              <DeenoraLogo
+                brandName={copy.brandName}
+                tagline={copy.brandTagline}
+                variant="dark"
+              />
+              <p className="text-xs sm:text-sm leading-relaxed text-slate-400 max-w-xs">
+                {copy.footer.description}
+              </p>
+
+              {/* Direct Social, WhatsApp, Call & YouTube Links */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-0.5">
+                <a
+                  href={DEENORA_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={copy.footer.whatsappLabel}
+                  title={copy.footer.whatsappLabel}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                </a>
+                <a
+                  href={DEENORA_CONTACT.phoneHref}
+                  aria-label={copy.footer.helplineLabel}
+                  title={copy.footer.helplineDisplay}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-sky-400 hover:bg-blue-600 hover:text-white transition-colors"
+                >
+                  <Phone className="h-4 w-4" />
+                </a>
+                <a
+                  href={DEENORA_CONTACT.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={copy.footer.youtubeLabel}
+                  title={copy.footer.youtubeLabel}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-rose-400 hover:bg-rose-600 hover:text-white transition-colors"
+                >
+                  <Youtube className="h-4 w-4" />
+                </a>
+                <a
+                  href={DEENORA_CONTACT.emailHref}
+                  aria-label={copy.footer.emailLabel}
+                  title={DEENORA_CONTACT.email}
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-blue-300 hover:bg-blue-600 hover:text-white transition-colors"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Quick Links & Resources Side-by-Side in One Row (Mobile + Desktop) */}
+            <div className="lg:col-span-4 grid grid-cols-2 gap-5 sm:gap-8 mx-auto w-full max-w-md lg:max-w-none text-center lg:text-left">
+              <div>
+                <h3 className="font-display text-sm font-bold text-white mb-3">
+                  {copy.footer.quickLinksTitle}
+                </h3>
+                <ul className="space-y-2 text-[13px] sm:text-sm">
+                  {copy.nav.map((item) => {
+                    const isPrivacy = item.id === 'privacy';
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={isPrivacy ? '/privacy' : `#${item.id}`}
+                          onClick={(e) => {
+                            if (isPrivacy) {
+                              if (onNavigatePrivacy) {
+                                e.preventDefault();
+                                onNavigatePrivacy();
+                              }
+                              return;
+                            }
+                            e.preventDefault();
+                            scrollToSection(item.id);
+                          }}
+                          className="text-slate-400 hover:text-white transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="font-display text-sm font-bold text-white mb-3">
+                  {copy.footer.resourcesTitle}
+                </h3>
+                <ul className="space-y-2 text-[13px] sm:text-sm">
+                  {copy.footer.resources.map((res) => (
+                    <li key={res.label}>
+                      <a
+                        href={res.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToSection(res.href.replace('#', ''));
+                        }}
+                        className="text-slate-400 hover:text-white transition-colors"
+                      >
+                        {res.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Upgraded Contact & Helpline Card */}
+            <div className="lg:col-span-4 mx-auto w-full max-w-md lg:max-w-none">
+              <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-900/50 p-4 sm:p-5 space-y-3.5 text-center lg:text-left">
+                <div className="flex flex-col items-center lg:items-start">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400">
+                    {copy.footer.contactTitle}
+                  </p>
+                  <a
+                    href={DEENORA_CONTACT.phoneHref}
+                    className="mt-1 inline-flex items-center gap-2 font-display text-xl font-bold text-white hover:text-sky-300 transition-colors tabular-bengali"
+                  >
+                    <PhoneCall className="h-4 w-4 text-sky-400 shrink-0" />
+                    <span>{copy.footer.helplineDisplay}</span>
+                  </a>
+                  <p className="mt-0.5 text-[11.5px] text-slate-400">{copy.footer.helplineHours}</p>
+                </div>
+
+                {/* Quick Action Call + WhatsApp Buttons */}
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={DEENORA_CONTACT.phoneHref}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0" />
+                    <span>{lang === 'bn' ? 'কল করুন' : 'Call Now'}</span>
+                  </a>
+                  <a
+                    href={DEENORA_CONTACT.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600/95 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+
+                {/* Email & Address */}
+                <div className="border-t border-slate-800/90 pt-3 space-y-2 text-xs text-slate-400">
+                  <a
+                    href={DEENORA_CONTACT.emailHref}
+                    className="flex items-center justify-center lg:justify-start gap-2 text-slate-300 hover:text-white transition-colors break-all"
+                  >
+                    <Mail className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+                    <span>{DEENORA_CONTACT.email}</span>
+                  </a>
+                  <p className="flex items-start justify-center lg:justify-start gap-2 leading-relaxed">
+                    <MapPin className="h-3.5 w-3.5 text-blue-400 shrink-0 mt-0.5" />
+                    <span>{copy.footer.address}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Centered Bottom Legal & Copyright Row */}
+          <div className="pt-5 flex flex-col items-center justify-center text-center gap-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span>{copy.footer.copyright}</span>
+              <span aria-hidden="true" className="text-slate-600">
+                ·
+              </span>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  if (onNavigatePrivacy) {
+                    e.preventDefault();
+                    onNavigatePrivacy();
+                  }
+                }}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                {copy.footer.privacy}
+              </a>
+              <span aria-hidden="true" className="text-slate-600">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => setLegalModalDoc('terms')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                {copy.footer.terms}
+              </button>
+            </div>
+            <p className="text-[11.5px] text-slate-500 font-medium">{copy.footer.madeWith}</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Real Deenora YouTube Video Tutorials Modal */}
+      <VideoDemoModal
+        isOpen={videoModalOpen}
+        onClose={() => setVideoModalOpen(false)}
+        onBookDemo={() => scrollToSection('demo-form')}
+        copy={copy.videoModal}
+        lang={lang}
+      />
+
+      {/* Privacy Policy & Terms of Service Modal */}
+      <LegalModal
+        docType={legalModalDoc}
+        onClose={() => setLegalModalDoc(null)}
+        lang={lang}
+      />
+    </div>
+  );
+}
+
+export default LandingPage;

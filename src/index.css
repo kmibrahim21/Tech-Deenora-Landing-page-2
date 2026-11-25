@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Hind Siliguri", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+  --color-royal: #2563EB;
+  --color-royal-dark: #1D4ED8;
+  --color-navy: #0F172A;
+  --color-navy-deep: #1E3A8A;
+  --color-sky-soft: #F0F7FF;
+  --color-sky-tint: #EFF6FF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-bengali {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft SaaS card elevation matching airy sky-blue palette */
+.deenora-card-shadow {
+  box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.10), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+}
+
+.deenora-hero-shadow {
+  box-shadow: 0 22px 50px -16px rgba(37, 99, 235, 0.18), 0 8px 20px -8px rgba(15, 23, 42, 0.06);
+}
+
+.deenora-bridge-shadow {
+  box-shadow: 0 18px 42px -12px rgba(30, 58, 138, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+}
+
+/* Smooth marquee animation for Trusted Institutions Strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
