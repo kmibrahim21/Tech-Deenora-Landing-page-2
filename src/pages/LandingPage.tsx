@@ -166,9 +166,20 @@ export function LandingPage({
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title =
-      lang === 'bn'
-        ? 'Deenora (দ্বীনোরা) — আপনার প্রতিষ্ঠানের ডিজিটাল পার্টনার'
-        : 'Deenora — Smart Institution Management System';
+      'Deenora (দিনোরা / দ্বীনোরা) — Madrasa & School Management Software Bangladesh';
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = 'https://tech.deenora.app/';
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.content = 'https://tech.deenora.app/';
+    }
   }, [lang]);
 
   // Track active section smoothly while scrolling

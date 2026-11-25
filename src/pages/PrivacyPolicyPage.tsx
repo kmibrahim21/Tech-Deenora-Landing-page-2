@@ -673,8 +673,21 @@ export function PrivacyPolicyPage({
     document.documentElement.lang = lang;
     document.title =
       lang === 'en'
-        ? 'Privacy Policy | Deenora — Smart Institution Management System'
-        : 'প্রাইভেসী পলিসি | দ্বীনোরা — শিক্ষাপ্রতিষ্ঠান ম্যানেজমেন্ট সিস্টেম';
+        ? 'Privacy Policy — Deenora (দিনোরা / দ্বীনোরা)'
+        : 'প্রাইভেসী পলিসি — Deenora (দিনোরা / দ্বীনোরা)';
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = 'https://tech.deenora.app/privacy';
+
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.content = 'https://tech.deenora.app/privacy';
+    }
   }, [lang]);
 
   useEffect(() => {
@@ -773,7 +786,7 @@ export function PrivacyPolicyPage({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16 }}
-            className="text-base sm:text-lg text-slate-500 font-semibold max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg text-slate-700 font-semibold max-w-2xl mx-auto leading-relaxed"
           >
             {isEn
               ? 'Last updated: July 21, 2026. Learn how we store, secure, and manage your data with extreme priority.'
