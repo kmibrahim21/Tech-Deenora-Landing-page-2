@@ -521,8 +521,8 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
         },
         {
           id: 'question-bank',
-          title: '৬২,০০০+ প্রশ্ন ব্যাংক',
-          description: 'বোর্ড ও মাদরাসা সিলেবাস অনুযায়ী মিনিটেই প্রশ্নপত্র তৈরি করুন।',
+          title: 'সমৃদ্ধ প্রশ্ন ব্যাংক ও অটো প্রশ্নপত্র মেকার',
+          description: 'নূরানী, বেফাক, আলিয়া ও NCTB সিলেবাস অনুযায়ী মিনিটেই প্রশ্নপত্র তৈরি করুন।',
           icon: 'fileQuestion',
         },
         {
@@ -607,7 +607,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
         {
           id: 't3',
           quote:
-            'এক ক্লিকে ভয়েস কল, বাংলা SMS পাঠানো আর ৬২,০০০+ প্রশ্ন ব্যাংক থেকে পরীক্ষার প্রশ্ন বানানো আমাদের শিক্ষকদের পরিশ্রম অর্ধেক কমিয়ে দিয়েছে। দ্বীনোরা টিমের সাপোর্ট সত্যিই প্রশংসনীয়।',
+            'এক ক্লিকে ভয়েস কল, বাংলা SMS পাঠানো আর সমৃদ্ধ প্রশ্ন ব্যাংক ও অটো প্রশ্নপত্র মেকার (নূরানী, বেফাক, আলিয়া, NCTB) থেকে পরীক্ষার প্রশ্ন বানানো আমাদের শিক্ষকদের পরিশ্রম অর্ধেক কমিয়ে দিয়েছে। দ্বীনোরা টিমের সাপোর্ট সত্যিই প্রশংসনীয়।',
           name: 'মাওলানা আতিকুর রহমান',
           designation: 'প্রতিষ্ঠান পরিচালক',
           institution: 'দারুল হেদায়াহ্ ইসলামিয়া মাদরাসা',
@@ -673,7 +673,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
             'স্মার্ট প্যাকেজের সকল ফিচার অন্তর্ভুক্ত',
             '৩০ পারা হিফজ ও সবক ট্র্যাকার + অভিভাবক পোর্টাল',
             'হোস্টেল ও বাবুর্চি লাইভ বাজার-মিল হিসাব',
-            '৬২,০০০+ প্রশ্ন ব্যাংক ও স্মার্ট আইডি কার্ড',
+            'সমৃদ্ধ প্রশ্ন ব্যাংক ও অটো প্রশ্নপত্র মেকার (নূরানী, বেফাক, আলিয়া, NCTB)',
             'প্রতিষ্ঠানের নিজস্ব ডায়নামিক ওয়েবসাইট',
           ],
           ctaText: 'ডেমো ও পরামর্শ নিন',
@@ -1044,8 +1044,8 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
         },
         {
           id: 'question-bank',
-          title: '62,000+ Question Bank',
-          description: 'Generate board & madrasah curriculum exam papers in minutes.',
+          title: 'Rich Question Bank & Auto Paper Maker',
+          description: 'Generate Noorani, Befaq, Alia & NCTB curriculum exam papers in minutes.',
           icon: 'fileQuestion',
         },
         {
@@ -1130,7 +1130,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
         {
           id: 't3',
           quote:
-            'One-click voice calls, Bangla SMS, and creating exam sheets from the 62,000+ question bank cut our teachers’ workload in half. The Deenora support team is truly reliable.',
+            'One-click voice calls, Bangla SMS, and creating exam sheets with the rich Question Bank & Auto Paper Maker (Noorani, Befaq, Alia, NCTB) cut our teachers’ workload in half. The Deenora support team is truly reliable.',
           name: 'Maulana Atiqur Rahman',
           designation: 'Institution Director',
           institution: 'Darul Hedayah Islamia Madrasah',
@@ -1196,7 +1196,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
             'Everything in Smart plan included',
             '30-Para Hifz tracker & guardian portal',
             'Hostel & kitchen live bazar-meal accounting',
-            '62,000+ question bank & smart ID cards',
+            'Rich Question Bank & Auto Paper Maker (Noorani, Befaq, Alia, NCTB)',
             'Institution’s own dynamic website',
           ],
           ctaText: 'Request Custom Demo',

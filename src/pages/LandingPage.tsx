@@ -56,6 +56,11 @@ import { InstitutionsDirectory } from '../components/landing/InstitutionsDirecto
 import { PricingSection } from '../components/landing/PricingSection';
 import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
+import {
+  SEO_LANDING_PAGES,
+  SEO_LANDING_ROUTES,
+  type SeoLandingRoute,
+} from '../data/seoPages';
 import { trackOutboundClick } from '../utils/analytics';
 
 function BridgeIcon({ icon }: { icon: HeroBridgeItem['icon'] }) {
@@ -131,12 +136,14 @@ function StepIcon({ icon }: { icon: StepItem['icon'] }) {
 export interface LandingPageProps {
   lang?: Language;
   onChangeLang?: (lang: Language) => void;
+  onNavigate?: (path: string) => void;
   onNavigatePrivacy?: () => void;
 }
 
 export function LandingPage({
   lang: controlledLang,
   onChangeLang,
+  onNavigate,
   onNavigatePrivacy,
 }: LandingPageProps) {
   const [internalLang, setInternalLang] = useState<Language>(controlledLang ?? 'bn');
@@ -165,9 +172,20 @@ export function LandingPage({
     : null;
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title =
+    const homeTitle =
       'Deenora (দিনোরা / দ্বীনোরা) — Madrasa & School Management Software Bangladesh';
+    const homeDescription =
+      'Deenora (দিনোরা / দ্বীনোরা) — কওমি, হিফজ, আলিয়া, স্কুল, কিন্ডারগার্টেন ও কোচিং ম্যানেজমেন্ট সফটওয়্যার। হাজিরা, হিসাব, ৩০ পারা হিফজ ট্র্যাকার, হোস্টেল ও বাবুর্চি হিসাব, সমৃদ্ধ প্রশ্ন ব্যাংক ও অটো প্রশ্নপত্র মেকার (নূরানী, বেফাক, আলিয়া, NCTB) এবং নিজস্ব ওয়েবসাইট। মাত্র ৫০৳/মাস থেকে শুরু।';
+    const homeKeywords =
+      'Deenora, দিনোরা, দ্বীনোরা, madrasa management software bangladesh, school management software bd, hifz tracker, বাবুর্চি হিসাব সফটওয়্যার, প্রশ্ন ব্যাংক';
+
+    document.documentElement.lang = lang;
+    document.title = homeTitle;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -177,10 +195,13 @@ export function LandingPage({
     }
     canonical.href = 'https://tech.deenora.app/';
 
-    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.content = 'https://tech.deenora.app/';
-    }
+    setMeta('meta[name="description"]', homeDescription);
+    setMeta('meta[name="keywords"]', homeKeywords);
+    setMeta('meta[property="og:url"]', 'https://tech.deenora.app/');
+    setMeta('meta[property="og:title"]', homeTitle);
+    setMeta('meta[property="og:description"]', homeDescription);
+    setMeta('meta[name="twitter:title"]', homeTitle);
+    setMeta('meta[name="twitter:description"]', homeDescription);
   }, [lang]);
 
   // Track active section smoothly while scrolling
@@ -660,7 +681,7 @@ export function LandingPage({
               onTabChange={setActiveFeatureTab}
             />
 
-            {/* Clickable 2x5 Feature Highlights Grid (Clicking jumps to that feature's live screenshots) */}
+            {/* Clickable 2x5 Feature Highlights Grid (Clicking jumps to that feature's live screenshots + SEO deep-link) */}
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {copy.features.items.map((feat) => {
                 const targetTabMap: Record<string, FeaturePreviewTab> = {
@@ -675,39 +696,73 @@ export function LandingPage({
                   'own-website': 'public-website',
                   'cloud-backup': 'account',
                 };
+                const seoRouteMap: Partial<Record<string, SeoLandingRoute>> = {
+                  'student-admission': '/madrasa-management-software',
+                  attendance: '/school-coaching-software',
+                  'fees-due': '/madrasa-management-software',
+                  'exam-result': '/school-coaching-software',
+                  communication: '/voice-call-sms-whatsapp',
+                  'hifz-tracker': '/hifz-sabak-tracker',
+                  'hostel-mess': '/hostel-baburchi-management',
+                  'question-bank': '/question-bank-maker',
+                  'own-website': '/madrasa-management-software',
+                };
                 const targetTab = targetTabMap[feat.id] ?? 'dashboard';
+                const seoRoute = seoRouteMap[feat.id];
                 const isActiveCard = activeFeatureTab === targetTab;
 
                 return (
-                  <button
+                  <div
                     key={feat.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveFeatureTab(targetTab);
-                      scrollToSection('features');
-                    }}
-                    className={`group flex flex-col items-start text-left rounded-2xl border p-4 transition-all duration-150 cursor-pointer ${
+                    className={`group flex flex-col justify-between rounded-2xl border p-4 transition-all duration-150 ${
                       isActiveCard
                         ? 'border-[#2563EB] bg-[#EFF6FF]/70 deenora-card-shadow'
                         : 'border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
                     }`}
                   >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        isActiveCard
-                          ? 'bg-[#2563EB] text-white'
-                          : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveFeatureTab(targetTab);
+                        scrollToSection('features');
+                      }}
+                      className="flex flex-col items-start text-left w-full cursor-pointer"
                     >
-                      <FeatureIcon icon={feat.icon} />
-                    </div>
-                    <h3 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
-                      {feat.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {feat.description}
-                    </p>
-                  </button>
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                          isActiveCard
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
+                        }`}
+                      >
+                        <FeatureIcon icon={feat.icon} />
+                      </div>
+                      <h3 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
+                        {feat.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        {feat.description}
+                      </p>
+                    </button>
+
+                    {seoRoute && (
+                      <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
+                        <a
+                          href={seoRoute}
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate(seoRoute);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+                        >
+                          <span>{lang === 'bn' ? 'বিস্তারিত দেখুন' : 'Learn more'}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
@@ -973,7 +1028,7 @@ export function LandingPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-7 sm:pt-12 sm:pb-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 pb-8 border-b border-slate-800/90 items-start">
             {/* Brand Column */}
-            <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left space-y-3.5">
+            <div className="lg:col-span-3 flex flex-col items-center text-center lg:items-start lg:text-left space-y-3.5">
               <DeenoraLogo
                 brandName={copy.brandName}
                 tagline={copy.brandTagline}
@@ -1038,8 +1093,8 @@ export function LandingPage({
               </div>
             </div>
 
-            {/* Quick Links & Resources Side-by-Side in One Row (Mobile + Desktop) */}
-            <div className="lg:col-span-4 grid grid-cols-2 gap-5 sm:gap-8 mx-auto w-full max-w-md lg:max-w-none text-center lg:text-left">
+            {/* Quick Links, Solutions & Resources */}
+            <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-6 mx-auto w-full max-w-xl lg:max-w-none text-center sm:text-left">
               <div>
                 <h3 className="font-display text-sm font-bold text-white mb-3">
                   {copy.footer.quickLinksTitle}
@@ -1074,6 +1129,33 @@ export function LandingPage({
 
               <div>
                 <h3 className="font-display text-sm font-bold text-white mb-3">
+                  {lang === 'bn' ? 'সলিউশনসমূহ' : 'Solutions'}
+                </h3>
+                <ul className="space-y-2 text-[13px] sm:text-sm">
+                  {SEO_LANDING_ROUTES.map((seoRoute) => {
+                    const seoItem = SEO_LANDING_PAGES[seoRoute];
+                    return (
+                      <li key={seoRoute}>
+                        <a
+                          href={seoRoute}
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate(seoRoute);
+                            }
+                          }}
+                          className="text-slate-400 hover:text-white transition-colors"
+                        >
+                          {lang === 'bn' ? seoItem.shortLabelBn : seoItem.shortLabelEn}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <h3 className="font-display text-sm font-bold text-white mb-3">
                   {copy.footer.resourcesTitle}
                 </h3>
                 <ul className="space-y-2 text-[13px] sm:text-sm">
@@ -1096,7 +1178,7 @@ export function LandingPage({
             </div>
 
             {/* Upgraded Contact & Helpline Card */}
-            <div className="lg:col-span-4 mx-auto w-full max-w-md lg:max-w-none">
+            <div className="lg:col-span-3 mx-auto w-full max-w-md lg:max-w-none">
               <div className="rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/90 to-slate-900/50 p-4 sm:p-5 space-y-3.5 text-center lg:text-left">
                 <div className="flex flex-col items-center lg:items-start">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-blue-400">

@@ -5,15 +5,19 @@
 
 import { useEffect, useState } from 'react';
 import type { Language } from './data/landingContent';
+import { isSeoLandingRoute, type SeoLandingRoute } from './data/seoPages';
 import LandingPage from './pages/LandingPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import SeoLandingPage from './pages/SeoLandingPage';
 import { initGA4, trackPageView } from './utils/analytics';
 
-type AppRoute = '/' | '/privacy';
+type AppRoute = '/' | '/privacy' | SeoLandingRoute;
 
 function normalizePath(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  return cleaned === '/privacy' ? '/privacy' : '/';
+  if (cleaned === '/privacy') return '/privacy';
+  if (isSeoLandingRoute(cleaned)) return cleaned;
+  return '/';
 }
 
 interface AppProps {
@@ -42,13 +46,16 @@ export default function App({ initialPath }: AppProps = {}) {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = (nextRoute: AppRoute) => {
+  const navigate = (nextPath: string) => {
+    const nextRoute = normalizePath(nextPath);
     if (typeof window !== 'undefined' && normalizePath(window.location.pathname) !== nextRoute) {
       window.history.pushState({}, '', nextRoute);
     }
     setRoute(nextRoute);
     trackPageView(nextRoute);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   if (route === '/privacy') {
@@ -61,10 +68,22 @@ export default function App({ initialPath }: AppProps = {}) {
     );
   }
 
+  if (isSeoLandingRoute(route)) {
+    return (
+      <SeoLandingPage
+        route={route}
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigate}
+      />
+    );
+  }
+
   return (
     <LandingPage
       lang={lang}
       onChangeLang={setLang}
+      onNavigate={navigate}
       onNavigatePrivacy={() => navigate('/privacy')}
     />
   );

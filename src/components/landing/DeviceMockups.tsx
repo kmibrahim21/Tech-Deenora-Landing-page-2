@@ -521,7 +521,9 @@ export function FeaturesDevicePreview({
                     {[
                       isBn ? 'হিফজ বিভাগ · ৪৫ জন ছাত্রের সবক আপডেট' : 'Hifz Dept · 45 Sabak entries updated',
                       isBn ? 'বাবুর্চি বাজার হিসাব · ৳১২,৪৫০ এন্ট্রি' : 'Kitchen Bazar · ৳12,450 recorded',
-                      isBn ? 'বার্ষিক পরীক্ষা · ৬২,০০০+ ব্যাংক থেকে প্রশ্ন' : 'Annual Exam · Paper generated',
+                      isBn
+                        ? 'বার্ষিক পরীক্ষা · সমৃদ্ধ প্রশ্ন ব্যাংক থেকে অটো প্রশ্নপত্র'
+                        : 'Annual Exam · Auto Paper Generated',
                     ].map((item) => (
                       <div key={item} className="flex items-center gap-2 text-[11px] text-slate-600">
                         <Check className="h-3.5 w-3.5 text-blue-600 shrink-0" />

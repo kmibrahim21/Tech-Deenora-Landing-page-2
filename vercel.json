@@ -5,7 +5,31 @@
       "destination": "/privacy/index.html"
     },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/).*)",
+      "source": "/madrasa-management-software",
+      "destination": "/madrasa-management-software/index.html"
+    },
+    {
+      "source": "/hifz-sabak-tracker",
+      "destination": "/hifz-sabak-tracker/index.html"
+    },
+    {
+      "source": "/hostel-baburchi-management",
+      "destination": "/hostel-baburchi-management/index.html"
+    },
+    {
+      "source": "/voice-call-sms-whatsapp",
+      "destination": "/voice-call-sms-whatsapp/index.html"
+    },
+    {
+      "source": "/question-bank-maker",
+      "destination": "/question-bank-maker/index.html"
+    },
+    {
+      "source": "/school-coaching-software",
+      "destination": "/school-coaching-software/index.html"
+    },
+    {
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/|madrasa-management-software/|hifz-sabak-tracker/|hostel-baburchi-management/|voice-call-sms-whatsapp/|question-bank-maker/|school-coaching-software/).*)",
       "destination": "/index.html"
     }
   ],
