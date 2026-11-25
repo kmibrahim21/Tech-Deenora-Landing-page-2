@@ -7,18 +7,12 @@ declare global {
 
 export type DeenoraGaEvent = 'demo_click' | 'whatsapp_click' | 'call_click';
 
-export const GA_MEASUREMENT_ID = (
-  import.meta.env.VITE_GA_MEASUREMENT_ID ?? ''
-).trim();
-
-let gaInitialized = false;
+export const GA_MEASUREMENT_ID = 'G-3MZZBDRNKT';
 
 export function initGA4(): void {
-  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || gaInitialized) {
+  if (typeof window === 'undefined') {
     return;
   }
-
-  gaInitialized = true;
 
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
@@ -26,33 +20,14 @@ export function initGA4(): void {
       window.dataLayer?.push(args);
     };
   }
-
-  const existingScript = document.querySelector<HTMLScriptElement>(
-    `script[data-ga-id="${GA_MEASUREMENT_ID}"]`
-  );
-
-  if (!existingScript) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
-      GA_MEASUREMENT_ID
-    )}`;
-    script.dataset.gaId = GA_MEASUREMENT_ID;
-    document.head.appendChild(script);
-  }
-
-  window.gtag('js', new Date());
-  window.gtag('config', GA_MEASUREMENT_ID, {
-    page_path: window.location.pathname,
-  });
 }
 
 export function trackPageView(path: string): void {
-  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || typeof window.gtag !== 'function') {
+  if (typeof window === 'undefined') {
     return;
   }
 
-  window.gtag('config', GA_MEASUREMENT_ID, {
+  window.gtag?.('config', GA_MEASUREMENT_ID, {
     page_path: path,
   });
 }
@@ -65,11 +40,11 @@ export function trackOutboundClick(
     url?: string;
   }
 ): void {
-  if (typeof window === 'undefined' || !GA_MEASUREMENT_ID || typeof window.gtag !== 'function') {
+  if (typeof window === 'undefined') {
     return;
   }
 
-  window.gtag('event', eventName, {
+  window.gtag?.('event', eventName, {
     event_category: 'outbound_cta',
     event_label: params?.label ?? eventName,
     cta_location: params?.location ?? 'unknown',
