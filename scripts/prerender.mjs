@@ -72,6 +72,97 @@ function buildSeoJsonLd(page) {
   return JSON.stringify(graph, null, 2).replace(/<\//g, '<\\/');
 }
 
+function buildBlogIndexJsonLd(blogMeta, posts) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: blogMeta.title,
+    description: blogMeta.description,
+    url: blogMeta.canonical,
+    inLanguage: 'bn',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Deenora (দিনোরা)',
+      url: 'https://tech.deenora.app',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://tech.deenora.app/assets/aistudio/DEENORA_7fc97d6b.png',
+      },
+    },
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.h1Bn,
+      description: post.metaDescription,
+      url: post.canonical,
+      datePublished: post.publishedDate,
+      image: `https://tech.deenora.app${post.coverImage}`,
+    })),
+  };
+
+  return JSON.stringify(schema, null, 2).replace(/<\//g, '<\\/');
+}
+
+function buildBlogPostJsonLd(post) {
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.h1Bn,
+        alternativeHeadline: post.metaTitle,
+        description: post.metaDescription,
+        image: `https://tech.deenora.app${post.coverImage}`,
+        datePublished: post.publishedDate,
+        dateModified: post.publishedDate,
+        inLanguage: 'bn',
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': post.canonical,
+        },
+        author: {
+          '@type': 'Organization',
+          name: post.authorBn,
+          url: 'https://tech.deenora.app',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Deenora (দিনোরা)',
+          url: 'https://tech.deenora.app',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://tech.deenora.app/assets/aistudio/DEENORA_7fc97d6b.png',
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'হোম',
+            item: 'https://tech.deenora.app/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'ব্লগ ও গাইড',
+            item: 'https://tech.deenora.app/blog',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: post.h1Bn,
+            item: post.canonical,
+          },
+        ],
+      },
+    ],
+  };
+
+  return JSON.stringify(graph, null, 2).replace(/<\//g, '<\\/');
+}
+
 function applyRouteMeta(html, meta) {
   if (!meta) return html;
   if (!meta.title || !meta.description || !meta.canonical) {
@@ -93,6 +184,12 @@ function applyRouteMeta(html, meta) {
     next = next.replace(
       /<meta\s+name="keywords"[\s\S]*?\/>/,
       `<meta name="keywords" content="${escapeAttr(meta.keywords)}" />`
+    );
+  }
+  if (meta.ogType) {
+    next = next.replace(
+      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:type" content="${escapeAttr(meta.ogType)}" />`
     );
   }
   next = next.replace(
@@ -143,9 +240,16 @@ async function run() {
   }
 
   const template = fs.readFileSync(templatePath, 'utf-8');
-  const { render, SEO_LANDING_ROUTES, SEO_LANDING_PAGES } = await import(
-    pathToFileURL(ssrEntryCandidates[0]).href
-  );
+  const {
+    render,
+    SEO_LANDING_ROUTES,
+    SEO_LANDING_PAGES,
+    BLOG_INDEX_META,
+    BLOG_POST_ROUTES,
+    BLOG_POSTS,
+  } = await import(pathToFileURL(ssrEntryCandidates[0]).href);
+
+  const allBlogPosts = BLOG_POST_ROUTES.map((r) => BLOG_POSTS[r]);
 
   const routes = [
     {
@@ -175,6 +279,33 @@ async function run() {
           keywords: page.keywords,
           canonical: page.canonical,
           jsonLd: buildSeoJsonLd(page),
+        },
+      };
+    }),
+    {
+      url: '/blog',
+      outFile: path.resolve(distDir, 'blog', 'index.html'),
+      meta: {
+        title: BLOG_INDEX_META.title,
+        description: BLOG_INDEX_META.description,
+        keywords: BLOG_INDEX_META.keywords,
+        canonical: BLOG_INDEX_META.canonical,
+        ogType: 'website',
+        jsonLd: buildBlogIndexJsonLd(BLOG_INDEX_META, allBlogPosts),
+      },
+    },
+    ...BLOG_POST_ROUTES.map((route) => {
+      const post = BLOG_POSTS[route];
+      return {
+        url: route,
+        outFile: path.resolve(distDir, 'blog', post.slug, 'index.html'),
+        meta: {
+          title: post.metaTitle,
+          description: post.metaDescription,
+          keywords: post.keywords,
+          canonical: post.canonical,
+          ogType: 'article',
+          jsonLd: buildBlogPostJsonLd(post),
         },
       };
     }),

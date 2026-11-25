@@ -197,6 +197,7 @@ export function LandingPage({
 
     setMeta('meta[name="description"]', homeDescription);
     setMeta('meta[name="keywords"]', homeKeywords);
+    setMeta('meta[property="og:type"]', 'website');
     setMeta('meta[property="og:url"]', 'https://tech.deenora.app/');
     setMeta('meta[property="og:title"]', homeTitle);
     setMeta('meta[property="og:description"]', homeDescription);
@@ -270,12 +271,22 @@ export function LandingPage({
           >
             {copy.nav.map((item) => {
               const isPrivacy = item.id === 'privacy';
-              const isActive = !isPrivacy && activeNav === item.id;
+              const isBlog = item.id === 'blog';
+              const isRouteLink = isPrivacy || isBlog;
+              const routePath = isPrivacy ? '/privacy' : '/blog';
+              const isActive = !isRouteLink && activeNav === item.id;
               return (
                 <a
                   key={item.id}
-                  href={isPrivacy ? '/privacy' : `#${item.id}`}
+                  href={isRouteLink ? routePath : `#${item.id}`}
                   onClick={(e) => {
+                    if (isBlog) {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('/blog');
+                      }
+                      return;
+                    }
                     if (isPrivacy) {
                       if (onNavigatePrivacy) {
                         e.preventDefault();
@@ -368,12 +379,23 @@ export function LandingPage({
             <nav className="grid grid-cols-2 gap-2">
               {copy.nav.map((item) => {
                 const isPrivacy = item.id === 'privacy';
-                const isActive = !isPrivacy && activeNav === item.id;
+                const isBlog = item.id === 'blog';
+                const isRouteLink = isPrivacy || isBlog;
+                const routePath = isPrivacy ? '/privacy' : '/blog';
+                const isActive = !isRouteLink && activeNav === item.id;
                 return (
                   <a
                     key={item.id}
-                    href={isPrivacy ? '/privacy' : `#${item.id}`}
+                    href={isRouteLink ? routePath : `#${item.id}`}
                     onClick={(e) => {
+                      if (isBlog) {
+                        setMobileMenuOpen(false);
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate('/blog');
+                        }
+                        return;
+                      }
                       if (isPrivacy) {
                         setMobileMenuOpen(false);
                         if (onNavigatePrivacy) {
@@ -1102,11 +1124,21 @@ export function LandingPage({
                 <ul className="space-y-2 text-[13px] sm:text-sm">
                   {copy.nav.map((item) => {
                     const isPrivacy = item.id === 'privacy';
+                    const isBlog = item.id === 'blog';
+                    const isRouteLink = isPrivacy || isBlog;
+                    const routePath = isPrivacy ? '/privacy' : '/blog';
                     return (
                       <li key={item.id}>
                         <a
-                          href={isPrivacy ? '/privacy' : `#${item.id}`}
+                          href={isRouteLink ? routePath : `#${item.id}`}
                           onClick={(e) => {
+                            if (isBlog) {
+                              if (onNavigate) {
+                                e.preventDefault();
+                                onNavigate('/blog');
+                              }
+                              return;
+                            }
                             if (isPrivacy) {
                               if (onNavigatePrivacy) {
                                 e.preventDefault();
@@ -1159,20 +1191,30 @@ export function LandingPage({
                   {copy.footer.resourcesTitle}
                 </h3>
                 <ul className="space-y-2 text-[13px] sm:text-sm">
-                  {copy.footer.resources.map((res) => (
-                    <li key={res.label}>
-                      <a
-                        href={res.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToSection(res.href.replace('#', ''));
-                        }}
-                        className="text-slate-400 hover:text-white transition-colors"
-                      >
-                        {res.label}
-                      </a>
-                    </li>
-                  ))}
+                  {copy.footer.resources.map((res) => {
+                    const isRoute = res.href.startsWith('/');
+                    return (
+                      <li key={res.label}>
+                        <a
+                          href={res.href}
+                          onClick={(e) => {
+                            if (isRoute) {
+                              if (onNavigate) {
+                                e.preventDefault();
+                                onNavigate(res.href);
+                              }
+                              return;
+                            }
+                            e.preventDefault();
+                            scrollToSection(res.href.replace('#', ''));
+                          }}
+                          className="text-slate-400 hover:text-white transition-colors"
+                        >
+                          {res.label}
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </div>

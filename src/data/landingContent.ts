@@ -319,6 +319,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       { id: 'pricing', label: 'প্যাকেজ' },
       { id: 'video-demo', label: 'ভিডিও ডেমো' },
       { id: 'institutions', label: 'প্রতিষ্ঠানসমূহ' },
+      { id: 'blog', label: 'ব্লগ' },
       { id: 'demo-form', label: 'যোগাযোগ' },
       { id: 'privacy', label: 'প্রাইভেসি পলিসি' },
     ],
@@ -765,6 +766,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       resourcesTitle: 'রিসোর্স ও সহায়তা',
       contactTitle: 'যোগাযোগ ও হেল্পলাইন',
       resources: [
+        { label: 'ব্লগ ও গাইড', href: '/blog' },
         { label: 'ভিডিও টিউটোরিয়াল', href: '#video-demo' },
         { label: '৩০ পারা হিফজ মডিউল', href: '#features' },
         { label: 'হোস্টেল ও বাবুর্চি হিসাব', href: '#features' },
@@ -842,6 +844,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       { id: 'pricing', label: 'Pricing' },
       { id: 'video-demo', label: 'Video Demo' },
       { id: 'institutions', label: 'Institutions' },
+      { id: 'blog', label: 'Blog' },
       { id: 'demo-form', label: 'Contact' },
       { id: 'privacy', label: 'Privacy Policy' },
     ],
@@ -1288,6 +1291,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       resourcesTitle: 'Resources',
       contactTitle: 'Contact & Helpline',
       resources: [
+        { label: 'Blog & Guides', href: '/blog' },
         { label: 'Video Tutorials', href: '#video-demo' },
         { label: '30-Para Hifz Module', href: '#features' },
         { label: 'Hostel & Mess Accounts', href: '#features' },

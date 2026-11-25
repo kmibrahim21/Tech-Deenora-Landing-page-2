@@ -5,17 +5,26 @@
 
 import { useEffect, useState } from 'react';
 import type { Language } from './data/landingContent';
+import {
+  BLOG_INDEX_ROUTE,
+  isBlogPostRoute,
+  type BlogRoute,
+} from './data/blogPosts';
 import { isSeoLandingRoute, type SeoLandingRoute } from './data/seoPages';
+import BlogIndexPage from './pages/BlogIndexPage';
+import BlogPostPage from './pages/BlogPostPage';
 import LandingPage from './pages/LandingPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import SeoLandingPage from './pages/SeoLandingPage';
 import { initGA4, trackPageView } from './utils/analytics';
 
-type AppRoute = '/' | '/privacy' | SeoLandingRoute;
+type AppRoute = '/' | '/privacy' | typeof BLOG_INDEX_ROUTE | BlogRoute | SeoLandingRoute;
 
 function normalizePath(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   if (cleaned === '/privacy') return '/privacy';
+  if (cleaned === BLOG_INDEX_ROUTE) return BLOG_INDEX_ROUTE;
+  if (isBlogPostRoute(cleaned)) return cleaned;
   if (isSeoLandingRoute(cleaned)) return cleaned;
   return '/';
 }
@@ -64,6 +73,27 @@ export default function App({ initialPath }: AppProps = {}) {
         lang={lang}
         onChangeLang={setLang}
         onNavigateHome={() => navigate('/')}
+      />
+    );
+  }
+
+  if (route === BLOG_INDEX_ROUTE) {
+    return (
+      <BlogIndexPage
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigate}
+      />
+    );
+  }
+
+  if (isBlogPostRoute(route)) {
+    return (
+      <BlogPostPage
+        route={route}
+        lang={lang}
+        onChangeLang={setLang}
+        onNavigate={navigate}
       />
     );
   }

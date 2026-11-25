@@ -36,6 +36,36 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://tech.deenora.app/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tech.deenora.app/blog/qawmi-hifz-madrasa-hisab-o-sabak-digital-korar-niyom</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tech.deenora.app/blog/madrasa-hostel-o-baburchi-bazar-hisab-software</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tech.deenora.app/blog/auto-voice-call-sms-whatsapp-ovibabok-jogajog</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tech.deenora.app/blog/noorani-befaq-alia-nctb-proshno-toiri-korar-niyom</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tech.deenora.app/blog/matro-50-takay-school-madrasa-software-o-website</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://tech.deenora.app/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>

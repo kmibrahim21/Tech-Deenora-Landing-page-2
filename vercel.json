@@ -29,7 +29,31 @@
       "destination": "/school-coaching-software/index.html"
     },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/|madrasa-management-software/|hifz-sabak-tracker/|hostel-baburchi-management/|voice-call-sms-whatsapp/|question-bank-maker/|school-coaching-software/).*)",
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/qawmi-hifz-madrasa-hisab-o-sabak-digital-korar-niyom",
+      "destination": "/blog/qawmi-hifz-madrasa-hisab-o-sabak-digital-korar-niyom/index.html"
+    },
+    {
+      "source": "/blog/madrasa-hostel-o-baburchi-bazar-hisab-software",
+      "destination": "/blog/madrasa-hostel-o-baburchi-bazar-hisab-software/index.html"
+    },
+    {
+      "source": "/blog/auto-voice-call-sms-whatsapp-ovibabok-jogajog",
+      "destination": "/blog/auto-voice-call-sms-whatsapp-ovibabok-jogajog/index.html"
+    },
+    {
+      "source": "/blog/noorani-befaq-alia-nctb-proshno-toiri-korar-niyom",
+      "destination": "/blog/noorani-befaq-alia-nctb-proshno-toiri-korar-niyom/index.html"
+    },
+    {
+      "source": "/blog/matro-50-takay-school-madrasa-software-o-website",
+      "destination": "/blog/matro-50-takay-school-madrasa-software-o-website/index.html"
+    },
+    {
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/|blog/|madrasa-management-software/|hifz-sabak-tracker/|hostel-baburchi-management/|voice-call-sms-whatsapp/|question-bank-maker/|school-coaching-software/).*)",
       "destination": "/index.html"
     }
   ],

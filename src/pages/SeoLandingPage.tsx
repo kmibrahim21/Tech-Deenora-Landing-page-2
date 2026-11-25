@@ -120,6 +120,9 @@ export function SeoLandingPage({
     }
     canonical.href = page.canonical;
 
+    const ogType = document.querySelector<HTMLMetaElement>('meta[property="og:type"]');
+    if (ogType) ogType.content = 'website';
+
     const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = page.canonical;
 
@@ -185,6 +188,13 @@ export function SeoLandingPage({
               className="rounded-full px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-[#2563EB] hover:bg-white transition-colors whitespace-nowrap"
             >
               {isBn ? 'লাইভ ডেমো ও FAQ' : 'Live Demo & FAQ'}
+            </a>
+            <a
+              href="/blog"
+              onClick={(e) => handleLinkClick(e, '/blog')}
+              className="rounded-full px-3 py-1.5 text-xs xl:text-[13px] font-semibold text-slate-700 hover:text-[#2563EB] hover:bg-white transition-colors whitespace-nowrap"
+            >
+              {isBn ? 'ব্লগ ও গাইড' : 'Blog'}
             </a>
             <a
               href="/privacy"
@@ -689,6 +699,14 @@ export function SeoLandingPage({
                 className="hover:text-white transition-colors"
               >
                 {isBn ? 'হোম' : 'Home'}
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/blog"
+                onClick={(e) => handleLinkClick(e, '/blog')}
+                className="hover:text-white transition-colors"
+              >
+                {isBn ? 'ব্লগ ও গাইড' : 'Blog & Guides'}
               </a>
               <span aria-hidden="true">·</span>
               <a
