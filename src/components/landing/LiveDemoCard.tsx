@@ -11,6 +11,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { DEENORA_CONTACT, type Language } from '../../data/landingContent';
+import { trackOutboundClick } from '../../utils/analytics';
 
 interface LiveDemoCardProps {
   lang: Language;
@@ -99,6 +100,13 @@ export function LiveDemoCard({ lang, selectedPackage }: LiveDemoCardProps) {
             href={DEENORA_CONTACT.webAppUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackOutboundClick('demo_click', {
+                label: 'live_demo_web_portal',
+                location: 'live_demo_card',
+                url: DEENORA_CONTACT.webAppUrl,
+              })
+            }
             className="group flex items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-[#F0F7FF] px-4 py-3.5 text-[#1E3A8A] hover:border-[#2563EB] hover:bg-[#EFF6FF] transition-colors"
           >
             <div className="flex items-center gap-3 min-w-0">
@@ -215,6 +223,13 @@ export function LiveDemoCard({ lang, selectedPackage }: LiveDemoCardProps) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackOutboundClick('whatsapp_click', {
+                label: 'live_demo_whatsapp',
+                location: 'live_demo_card',
+                url: whatsappHref,
+              })
+            }
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-emerald-700 transition-colors"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
@@ -223,6 +238,13 @@ export function LiveDemoCard({ lang, selectedPackage }: LiveDemoCardProps) {
 
           <a
             href={DEENORA_CONTACT.phoneHref}
+            onClick={() =>
+              trackOutboundClick('call_click', {
+                label: 'live_demo_phone',
+                location: 'live_demo_card',
+                url: DEENORA_CONTACT.phoneHref,
+              })
+            }
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] hover:border-blue-400 hover:bg-[#F8FBFF] transition-colors tabular-bengali"
           >
             <PhoneCall className="h-4 w-4 shrink-0 text-[#2563EB]" />

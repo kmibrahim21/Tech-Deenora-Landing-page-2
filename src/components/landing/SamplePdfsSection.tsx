@@ -397,6 +397,8 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                 key={previewDoc.previewImage}
                 src={previewDoc.previewImage}
                 alt={isBn ? previewDoc.titleBn : previewDoc.titleEn}
+                loading="lazy"
+                decoding="async"
                 className={`rounded-xl bg-white shadow-2xl border border-slate-700/60 transition-all duration-200 ${
                   isZoomed
                     ? 'w-[1000px] max-w-none h-auto'

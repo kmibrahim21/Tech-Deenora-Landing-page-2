@@ -1,7 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|favicon\\.ico$|assets/|samples/).*)",
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/).*)",
       "destination": "/index.html"
     }
   ],

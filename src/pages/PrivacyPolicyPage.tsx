@@ -743,6 +743,7 @@ export function PrivacyPolicyPage({
               <DeenoraLogo
                 brandName={isEn ? 'Deenora' : 'দ্বীনোরা'}
                 tagline={isEn ? 'Smart Education Platform' : 'স্মার্ট শিক্ষা ব্যবস্থাপনা'}
+                priority
               />
             </div>
           </div>

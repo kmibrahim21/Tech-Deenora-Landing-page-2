@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Mail, MapPin, PhoneCall, ShieldCheck, X } from 'lucide-react';
 import { DEENORA_CONTACT, type Language } from '../../data/landingContent';
+import { trackOutboundClick } from '../../utils/analytics';
 
 export type LegalDocType = 'privacy' | 'terms' | null;
 
@@ -165,7 +166,14 @@ export function LegalModal({ docType, onClose, lang }: LegalModalProps) {
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5">
               <a
-                href="tel:+8801629780297"
+                href={DEENORA_CONTACT.phoneHref}
+                onClick={() =>
+                  trackOutboundClick('call_click', {
+                    label: 'legal_modal_phone',
+                    location: 'legal_modal',
+                    url: DEENORA_CONTACT.phoneHref,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 font-semibold hover:text-[#2563EB] tabular-bengali"
               >
                 <PhoneCall className="h-3.5 w-3.5 text-[#2563EB]" />

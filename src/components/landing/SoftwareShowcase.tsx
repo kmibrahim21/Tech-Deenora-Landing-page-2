@@ -31,6 +31,7 @@ import {
   type ShowcaseScreenItem,
   type ShowcaseTabId,
 } from '../../data/showcaseScreens';
+import { trackOutboundClick } from '../../utils/analytics';
 
 interface SoftwareShowcaseProps {
   lang: Language;
@@ -470,6 +471,13 @@ export function SoftwareShowcase({
               href={DEENORA_CONTACT.webAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackOutboundClick('demo_click', {
+                  label: 'showcase_live_demo',
+                  location: 'software_showcase',
+                  url: DEENORA_CONTACT.webAppUrl,
+                })
+              }
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
             >
               <Globe className="h-4 w-4 shrink-0" />
@@ -608,6 +616,8 @@ export function SoftwareShowcase({
                     : displayedMobileImage
                 }
                 alt={`${tabLabel} - ${lightboxDevice}`}
+                loading="lazy"
+                decoding="async"
                 className={`rounded-2xl shadow-2xl border border-slate-800 object-contain ${
                   lightboxDevice === 'desktop'
                     ? 'max-h-[72vh] w-auto max-w-full'

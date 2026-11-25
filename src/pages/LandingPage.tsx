@@ -56,6 +56,7 @@ import { InstitutionsDirectory } from '../components/landing/InstitutionsDirecto
 import { PricingSection } from '../components/landing/PricingSection';
 import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
+import { trackOutboundClick } from '../utils/analytics';
 
 function BridgeIcon({ icon }: { icon: HeroBridgeItem['icon'] }) {
   const cls = 'h-5 w-5';
@@ -238,7 +239,7 @@ export function LandingPage({
             }}
             className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-xl"
           >
-            <DeenoraLogo brandName={copy.brandName} tagline={copy.brandTagline} />
+            <DeenoraLogo brandName={copy.brandName} tagline={copy.brandTagline} priority />
           </a>
 
           {/* Center: Pill-style active nav links (lg:flex for 1024px+ desktops) */}
@@ -990,6 +991,13 @@ export function LandingPage({
                   rel="noopener noreferrer"
                   aria-label={copy.footer.whatsappLabel}
                   title={copy.footer.whatsappLabel}
+                  onClick={() =>
+                    trackOutboundClick('whatsapp_click', {
+                      label: 'footer_social_whatsapp',
+                      location: 'footer',
+                      url: DEENORA_CONTACT.whatsappHref,
+                    })
+                  }
                   className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-emerald-400 hover:bg-emerald-600 hover:text-white transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" />
@@ -998,6 +1006,13 @@ export function LandingPage({
                   href={DEENORA_CONTACT.phoneHref}
                   aria-label={copy.footer.helplineLabel}
                   title={copy.footer.helplineDisplay}
+                  onClick={() =>
+                    trackOutboundClick('call_click', {
+                      label: 'footer_social_phone',
+                      location: 'footer',
+                      url: DEENORA_CONTACT.phoneHref,
+                    })
+                  }
                   className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-800/90 text-sky-400 hover:bg-blue-600 hover:text-white transition-colors"
                 >
                   <Phone className="h-4 w-4" />
@@ -1089,6 +1104,13 @@ export function LandingPage({
                   </p>
                   <a
                     href={DEENORA_CONTACT.phoneHref}
+                    onClick={() =>
+                      trackOutboundClick('call_click', {
+                        label: 'footer_helpline_number',
+                        location: 'footer',
+                        url: DEENORA_CONTACT.phoneHref,
+                      })
+                    }
                     className="mt-1 inline-flex items-center gap-2 font-display text-xl font-bold text-white hover:text-sky-300 transition-colors tabular-bengali"
                   >
                     <PhoneCall className="h-4 w-4 text-sky-400 shrink-0" />
@@ -1101,6 +1123,13 @@ export function LandingPage({
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href={DEENORA_CONTACT.phoneHref}
+                    onClick={() =>
+                      trackOutboundClick('call_click', {
+                        label: 'footer_call_button',
+                        location: 'footer',
+                        url: DEENORA_CONTACT.phoneHref,
+                      })
+                    }
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
                   >
                     <Phone className="h-3.5 w-3.5 shrink-0" />
@@ -1110,6 +1139,13 @@ export function LandingPage({
                     href={DEENORA_CONTACT.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackOutboundClick('whatsapp_click', {
+                        label: 'footer_whatsapp_button',
+                        location: 'footer',
+                        url: DEENORA_CONTACT.whatsappHref,
+                      })
+                    }
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600/95 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors"
                   >
                     <MessageCircle className="h-3.5 w-3.5 shrink-0" />

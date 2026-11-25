@@ -5,6 +5,7 @@ interface DeenoraLogoProps {
   tagline?: string;
   variant?: 'light' | 'dark';
   showTagline?: boolean;
+  priority?: boolean;
 }
 
 const DEENORA_LOGO_URL = '/assets/aistudio/DEENORA_7fc97d6b.png';
@@ -14,6 +15,7 @@ export function DeenoraLogo({
   tagline,
   variant = 'light',
   showTagline = true,
+  priority = false,
 }: DeenoraLogoProps) {
   const isDark = variant === 'dark';
   const [imgFailed, setImgFailed] = useState(false);
@@ -32,7 +34,12 @@ export function DeenoraLogo({
         {!imgFailed ? (
           <img
             src={DEENORA_LOGO_URL}
-            alt="Deenora Logo"
+            alt="Deenora (দিনোরা) Logo"
+            width={44}
+            height={44}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-contain p-1"
           />
