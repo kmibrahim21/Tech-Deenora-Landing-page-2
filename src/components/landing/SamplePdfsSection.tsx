@@ -29,6 +29,7 @@ import {
   type SamplePdfCategory,
   type SamplePdfItem,
 } from '../../data/samplePdfs';
+import { AlpanaCornerAccent } from './BanglaHeritageMotifs';
 
 interface SamplePdfsSectionProps {
   lang: Language;
@@ -64,29 +65,27 @@ function PdfCardIcon({ icon }: { icon: SamplePdfItem['icon'] }) {
   }
 }
 
-function getCategoryBadgeClass(category: SamplePdfCategory): string {
-  switch (category) {
-    case 'exam':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200/80';
-    case 'academic':
-      return 'bg-sky-50 text-sky-700 border-sky-200/80';
-    case 'accounts':
-      return 'bg-amber-50 text-amber-800 border-amber-200/80';
-    case 'admin':
-      return 'bg-slate-100 text-slate-700 border-slate-200';
-  }
-}
-
 export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
   const isBn = lang === 'bn';
   const [selectedCategory, setSelectedCategory] = useState<'all' | SamplePdfCategory>('all');
+  const [showAllSamples, setShowAllSamples] = useState(false);
   const [previewDoc, setPreviewDoc] = useState<SamplePdfItem | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
+
+  const toBnDigits = (val: number) =>
+    String(val).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d);
 
   const filteredDocs = useMemo(() => {
     if (selectedCategory === 'all') return SAMPLE_PDFS;
     return SAMPLE_PDFS.filter((item) => item.category === selectedCategory);
   }, [selectedCategory]);
+
+  const visibleDocs = useMemo(() => {
+    if (selectedCategory === 'all' && !showAllSamples) {
+      return filteredDocs.slice(0, 6);
+    }
+    return filteredDocs;
+  }, [filteredDocs, selectedCategory, showAllSamples]);
 
   const activePreviewIndex = useMemo(() => {
     if (!previewDoc) return -1;
@@ -129,21 +128,22 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
   return (
     <section
       id="sample-pdfs"
-      className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/80 to-white border-t border-slate-100"
+      className="relative overflow-hidden py-12 sm:py-16 bg-[#FAFBFD]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-32 w-32 text-emerald-600" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center mb-9 sm:mb-11">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs sm:text-sm font-bold text-emerald-700">
+          <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-700">
             <FileCheck2 className="h-3.5 w-3.5 shrink-0" />
             <span>
               {isBn
                 ? 'অফিশিয়াল ডকুমেন্ট ও PDF স্যাম্পল'
                 : 'Official Documents & PDF Samples'}
             </span>
-          </span>
+          </p>
 
-          <h2 className="mt-3 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 text-balance">
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 text-balance">
             {isBn
               ? 'সফটওয়্যার থেকে তৈরি অটোমেটিক PDF স্যাম্পল'
               : 'Print-Ready PDF Documents Generated in One Click'}
@@ -177,11 +177,14 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => {
+                  setSelectedCategory(cat.id);
+                  setShowAllSamples(false);
+                }}
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/25'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'border border-slate-200/80 bg-[#F8FBFF] text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
                 }`}
               >
                 <span>{isBn ? cat.labelBn : cat.labelEn}</span>
@@ -201,7 +204,7 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
 
         {/* Responsive 3-Column Document Cards Grid with Visual Front Thumbnail */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredDocs.map((doc) => {
+          {visibleDocs.map((doc) => {
             const title = isBn ? doc.titleBn : doc.titleEn;
             const description = isBn ? doc.descriptionBn : doc.descriptionEn;
             const categoryLabel = isBn ? doc.categoryBn : doc.categoryEn;
@@ -210,7 +213,7 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
             return (
               <article
                 key={doc.id}
-                className="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-950/5"
+                className="group flex flex-col justify-between h-full rounded-2xl border border-slate-200/80 bg-white p-4 deenora-card-shadow transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300/80"
               >
                 <div>
                   {/* Clickable Live Document Preview Thumbnail */}
@@ -218,7 +221,7 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                     type="button"
                     onClick={() => openLightbox(doc)}
                     aria-label={`${title} - ${isBn ? 'বড় করে দেখুন' : 'Inspect full size'}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-zoom-in"
+                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-zoom-in"
                   >
                     <img
                       src={doc.previewImage}
@@ -229,26 +232,21 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                       decoding="async"
                       className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                     <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-xs opacity-90 sm:opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       <Maximize2 className="h-3 w-3" />
                       <span>{isBn ? 'বড় করে দেখুন' : 'Click to Zoom'}</span>
                     </span>
                   </button>
 
-                  {/* Category + Page Pill Metadata */}
-                  <div className="mt-3.5 flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${getCategoryBadgeClass(
-                        doc.category
-                      )}`}
-                    >
+                  {/* Clean Unboxed Typographic Metadata */}
+                  <div className="mt-3.5 flex items-center gap-2 text-xs text-slate-500">
+                    <span className="inline-flex items-center gap-1 font-semibold text-emerald-700">
                       <PdfCardIcon icon={doc.icon} />
                       <span>{categoryLabel}</span>
                     </span>
-                    <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                      {pagesLabel}
-                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{pagesLabel}</span>
                   </div>
 
                   {/* Title & 1-Line Description */}
@@ -284,6 +282,27 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
             );
           })}
         </div>
+
+        {/* Expand / Collapse Toggle when Viewing Default All Samples */}
+        {selectedCategory === 'all' && filteredDocs.length > 6 && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAllSamples((prev) => !prev)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200/90 bg-[#F8FBFF] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A8A] hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-800 transition-colors cursor-pointer tabular-bengali"
+            >
+              <span>
+                {showAllSamples
+                  ? isBn
+                    ? 'কম স্যাম্পল দেখুন'
+                    : 'Show Fewer Samples'
+                  : isBn
+                    ? `আরও ${toBnDigits(filteredDocs.length - 6)}টি স্যাম্পল দেখুন (মোট ${toBnDigits(filteredDocs.length)}টি)`
+                    : `View ${filteredDocs.length - 6} More Samples (${filteredDocs.length} Total)`}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Interactive Document Lightbox Modal */}

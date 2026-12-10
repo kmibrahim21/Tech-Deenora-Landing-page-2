@@ -302,9 +302,9 @@ export function CampusVideoThumbnail({
       type="button"
       onClick={onPlay}
       aria-label={videoTitle}
-      className="group relative block w-full overflow-hidden rounded-3xl border border-blue-100 bg-[#0F172A] text-left deenora-hero-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer"
+      className="group relative block w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white text-left deenora-card-shadow transition-all duration-200 hover:border-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer"
     >
-      {/* Real Deenora Dashboard Product Preview for Video Tutorial Card */}
+      {/* Clean Unobstructed Deenora Dashboard Screenshot */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F172A]">
         <img
           src="/assets/aistudio/dashboard-desktop_2c5df3e5.png"
@@ -313,31 +313,29 @@ export function CampusVideoThumbnail({
           height={900}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
         />
 
-        {/* Measured Contrast Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/25 to-[#0F172A]/15" />
-
-        {/* Duration label top right */}
-        <div className="absolute top-3.5 right-3.5 rounded-lg bg-[#0F172A]/75 backdrop-blur-md px-3 py-1 text-xs font-medium text-white tabular-bengali">
-          {durationText}
-        </div>
+        {/* Subtle Play Overlay Scrim */}
+        <div className="absolute inset-0 bg-[#0F172A]/20 transition-colors duration-200 group-hover:bg-[#0F172A]/30" />
 
         {/* Center Tactile Play Button */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-full bg-white text-[#2563EB] shadow-xl shadow-blue-900/35 ring-8 ring-white/25 transition-transform duration-200 group-hover:scale-110">
-            <Play className="h-7 w-7 fill-[#2563EB] ml-1" />
+          <span className="flex h-15 w-15 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-white text-[#2563EB] shadow-lg ring-6 ring-white/30 transition-transform duration-200 group-hover:scale-105">
+            <Play className="h-6 w-6 fill-[#2563EB] ml-0.5" />
           </span>
         </div>
+      </div>
 
-        {/* Bottom-left Verified Institution Badge */}
-        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A]/80 backdrop-blur-md px-3.5 py-2 text-xs sm:text-sm font-semibold text-white ring-1 ring-white/15">
-            <ShieldCheck className="h-4 w-4 text-sky-400 shrink-0" />
-            <span>{badgeText}</span>
-          </div>
-        </div>
+      {/* Clean Editorial Caption Strip Below Thumbnail (Zero Overlap on Header) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 bg-[#F8FBFF] px-4 py-3 text-xs font-semibold">
+        <span className="inline-flex items-center gap-1.5 text-[#1E3A8A]">
+          <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />
+          <span>{badgeText}</span>
+        </span>
+        <span className="text-slate-600 tabular-bengali whitespace-nowrap">
+          {durationText}
+        </span>
       </div>
     </button>
   );
@@ -587,14 +585,10 @@ export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptop
 
   return (
     <div className="relative mx-auto w-full max-w-[440px]">
-      <div
-        className="pointer-events-none absolute -inset-3 rounded-3xl bg-blue-200/35 blur-2xl"
-        aria-hidden="true"
-      />
       <div className="relative">
         {/* Laptop Bezel */}
-        <div className="rounded-t-2xl border-[7px] border-[#0F172A] bg-white shadow-2xl shadow-blue-900/15 overflow-hidden">
-          <div className="flex items-center justify-between border-b border-blue-100 bg-[#F0F7FF] px-4 py-2.5">
+        <div className="rounded-t-2xl border-[6px] border-[#0F172A] bg-white deenora-card-shadow overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-200/80 bg-[#F8FBFF] px-4 py-2.5">
             <span className="text-xs font-bold text-[#1E3A8A]">{header}</span>
             <span className="text-[11px] font-semibold text-emerald-600 tabular-bengali">
               {isBn ? '১০০% প্রস্তুত' : '100% Ready'}
@@ -603,14 +597,14 @@ export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptop
 
           <div className="p-4 space-y-2.5 bg-white">
             {/* Progress Bar */}
-            <div className="h-2 w-full rounded-full bg-blue-100 overflow-hidden mb-3">
+            <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden mb-3">
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#2563EB] to-emerald-500" />
             </div>
 
             {items.map((text) => (
               <div
                 key={text}
-                className="flex items-center gap-3 rounded-xl border border-blue-100/80 bg-[#F8FBFF] px-3 py-2.5"
+                className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-[#FAFBFD] px-3 py-2.5"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#2563EB] text-white">
                   <Check className="h-3.5 w-3.5" />
@@ -626,7 +620,7 @@ export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptop
           </div>
         </div>
         {/* Laptop Metallic Base */}
-        <div className="mx-auto h-3.5 w-[106%] -ml-[3%] rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-300 shadow-md" />
+        <div className="mx-auto h-3 w-[106%] -ml-[3%] rounded-b-2xl bg-gradient-to-b from-slate-200 to-slate-300 shadow-sm" />
       </div>
     </div>
   );

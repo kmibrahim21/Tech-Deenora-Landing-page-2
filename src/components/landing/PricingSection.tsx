@@ -10,7 +10,10 @@ import {
 } from 'lucide-react';
 import { DEENORA_PACKAGES, type DeenoraPackage } from '../../data/packages';
 import { type Language } from '../../data/landingContent';
+import { AlpanaCornerAccent, NakshiStitchLine } from './BanglaHeritageMotifs';
 import { CampusSilhouetteBackdrop } from './DeviceMockups';
+
+const FEATURED_PACKAGE_NOS = new Set([1, 3, 5, 8]);
 
 interface PricingSectionProps {
   lang: Language;
@@ -68,6 +71,7 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
   const [activeRange, setActiveRange] = useState<RangeFilterId>('all');
   const [studentCountInput, setStudentCountInput] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAllPackages, setShowAllPackages] = useState(false);
 
   const parsedStudentCount = useMemo(
     () => parseNumericInput(studentCountInput),
@@ -128,6 +132,13 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
   const hasActiveFilters =
     activeRange !== 'all' || parsedStudentCount !== null || searchQuery.trim().length > 0;
 
+  const visiblePackages = useMemo(() => {
+    if (!hasActiveFilters && !showAllPackages) {
+      return filteredPackages.filter((pkg) => FEATURED_PACKAGE_NOS.has(pkg.package_no));
+    }
+    return filteredPackages;
+  }, [filteredPackages, hasActiveFilters, showAllPackages]);
+
   const resetFilters = () => {
     setActiveRange('all');
     setStudentCountInput('');
@@ -137,16 +148,17 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative py-16 sm:py-20 lg:py-24 bg-white overflow-hidden"
+      className="relative py-12 sm:py-16 bg-white overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Section Header + Subtle Campus Motto Banner */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
               {isBn ? 'প্যাকেজ ও মূল্য তালিকা' : 'Transparent Pricing'}
             </p>
-            <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+            <NakshiStitchLine className="mt-2 h-2 w-32 text-[#2563EB]" />
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
               {isBn
                 ? 'সকল প্রতিষ্ঠানের জন্য সহজ ১০টি প্যাকেজ'
                 : '10 Flexible Packages for Every Institution'}
@@ -158,7 +170,7 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
             </p>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-r from-[#F0F7FF] to-[#E6F1FF]/80 px-5 py-3.5 lg:max-w-sm shrink-0">
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FBFF] px-5 py-3.5 lg:max-w-sm shrink-0">
             <p className="relative z-10 font-display text-sm sm:text-[15px] font-bold text-[#1E3A8A] leading-snug">
               {isBn
                 ? 'বড় হোক বা ছোট, দ্বীনোরা আছে সব প্রতিষ্ঠানের পাশে।'
@@ -169,12 +181,12 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                 ? 'কোনো হিডেন চার্জ নেই · ২৪/৭ ফ্রি বাংলা সাপোর্ট'
                 : 'Zero hidden charges · 24/7 free live support'}
             </p>
-            <CampusSilhouetteBackdrop className="pointer-events-none absolute -bottom-3 right-0 w-44 opacity-35" />
+            <CampusSilhouetteBackdrop className="pointer-events-none absolute -bottom-3 right-0 w-44 opacity-25" />
           </div>
         </div>
 
         {/* Interactive Filter & Search Bar */}
-        <div className="rounded-3xl border border-blue-100/90 bg-[#F8FBFF] p-4 sm:p-5 deenora-card-shadow space-y-4">
+        <div className="rounded-3xl border border-slate-200/80 bg-[#FAFBFD] p-4 sm:p-5 deenora-card-shadow space-y-4">
           {/* Quick Student Range Pills */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 mr-1">
@@ -218,11 +230,11 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
                   isBn
-                    ? 'নাম বা ফিচার খুঁজুন (যেমন: হাজিরা, হিসাব)'
-                    : 'Search plan or feature (e.g., fees, exam)'
+                    ? 'প্যাকেজ বা ফিচার খুঁজুন...'
+                    : 'Search plan or feature...'
                 }
                 aria-label={isBn ? 'প্যাকেজ বা ফিচার খুঁজুন' : 'Search packages or features'}
-                className="w-full rounded-xl border border-blue-100 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                className="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
               />
               {searchQuery && (
                 <button
@@ -249,11 +261,11 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                 onChange={(e) => setStudentCountInput(e.target.value)}
                 placeholder={
                   isBn
-                    ? 'শিক্ষার্থী সংখ্যা (যেমন: ১৫০)'
-                    : 'Student count (e.g., 150)'
+                    ? 'শিক্ষার্থী (যেমন: ১৫০)'
+                    : 'Students (e.g., 150)'
                 }
                 aria-label={isBn ? 'শিক্ষার্থী সংখ্যা দিয়ে ফিল্টার' : 'Filter by exact student count'}
-                className="w-full rounded-xl border border-blue-100 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 tabular-bengali placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                className="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 tabular-bengali placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
               />
               {studentCountInput && (
                 <button
@@ -273,11 +285,11 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
             <p className="font-medium">
               {parsedStudentCount !== null
                 ? isBn
-                  ? `${formatNumber(parsedStudentCount, lang)} জন শিক্ষার্থীর জন্য উপযুক্ত ${formatNumber(filteredPackages.length, lang)}টি প্যাকেজ পাওয়া গেছে`
-                  : `${filteredPackages.length} matching packages for ${parsedStudentCount} students`
+                  ? `${formatNumber(parsedStudentCount, lang)} জন শিক্ষার্থীর জন্য উপযুক্ত ${formatNumber(visiblePackages.length, lang)}টি প্যাকেজ পাওয়া গেছে`
+                  : `${visiblePackages.length} matching packages for ${parsedStudentCount} students`
                 : isBn
-                  ? `মোট ${formatNumber(DEENORA_PACKAGES.length, lang)}টি প্যাকেজের মধ্যে ${formatNumber(filteredPackages.length, lang)}টি দেখানো হচ্ছে`
-                  : `Showing ${filteredPackages.length} of ${DEENORA_PACKAGES.length} packages`}
+                  ? `মোট ${formatNumber(DEENORA_PACKAGES.length, lang)}টি প্যাকেজের মধ্যে ${formatNumber(visiblePackages.length, lang)}টি দেখানো হচ্ছে`
+                  : `Showing ${visiblePackages.length} of ${DEENORA_PACKAGES.length} packages`}
             </p>
 
             {hasActiveFilters && (
@@ -293,47 +305,51 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
           </div>
         </div>
 
-        {/* Matching Packages Responsive Grid */}
-        {filteredPackages.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-            {filteredPackages.map((pkg) => {
-              const isPopular = Boolean(pkg.popular);
-              const featureList = isBn ? pkg.features : pkg.features_en;
-              const displayName = isBn ? pkg.name : pkg.name_en;
-              const displayRange = isBn ? pkg.student_range : pkg.student_range_en;
+        {/* Matching Packages Responsive Grid (4-column row by default, 3-column grid when all 10 shown) */}
+        {visiblePackages.length > 0 ? (
+          <>
+            <div
+              className={`mt-7 grid grid-cols-1 md:grid-cols-2 items-stretch ${
+                visiblePackages.length === 4 ? 'lg:grid-cols-4 gap-4' : 'lg:grid-cols-3 gap-5'
+              }`}
+            >
+              {visiblePackages.map((pkg) => {
+                const isPopular = Boolean(pkg.popular);
+                const featureList = isBn ? pkg.features : pkg.features_en;
+                const displayName = isBn ? pkg.name : pkg.name_en;
+                const displayRange = isBn ? pkg.student_range : pkg.student_range_en;
 
-              return (
-                <article
-                  key={pkg.package_no}
-                  className={`relative flex flex-col justify-between rounded-3xl p-5 sm:p-6 transition-all duration-150 ${
-                    isPopular
-                      ? 'border-2 border-[#2563EB] bg-gradient-to-b from-[#EFF6FF]/90 via-white to-white deenora-hero-shadow'
-                      : 'border border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
-                  }`}
-                >
+                return (
+                  <article
+                    key={pkg.package_no}
+                    className={`relative overflow-hidden flex flex-col justify-between rounded-2xl p-5 transition-colors duration-150 ${
+                      isPopular
+                        ? 'border border-blue-200 border-t-[3px] border-t-[#2563EB] bg-[#F8FBFF]/65 deenora-card-shadow'
+                        : 'border border-slate-200/80 bg-white deenora-card-shadow hover:border-blue-300'
+                    }`}
+                  >
                   {isPopular && (
-                    <div className="absolute -top-3 right-5 rounded-full bg-[#2563EB] px-3.5 py-0.5 text-[11px] font-bold text-white shadow-sm shadow-blue-600/25">
-                      {isBn ? 'জনপ্রিয়' : 'Popular'}
-                    </div>
+                    <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-20 w-20 text-[#2563EB]" />
                   )}
 
-                  <div>
-                    {/* Top Row: Package # Badge + Student Range Pill */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-lg bg-[#EFF6FF] px-2.5 py-1 text-xs font-bold text-[#1E3A8A] tabular-bengali">
+                  <div className="relative">
+                    {/* Top Row: Clean Unboxed Package # · Student Range + Popular Label */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-slate-500 tabular-bengali">
                         {isBn
-                          ? `প্যাকেজ #${formatNumber(pkg.package_no, lang)}`
-                          : `Package #${pkg.package_no}`}
+                          ? `প্যাকেজ #${formatNumber(pkg.package_no, lang)} · ${displayRange}`
+                          : `Package #${pkg.package_no} · ${displayRange}`}
                       </span>
 
-                      <span className="inline-flex items-center gap-1 rounded-full border border-blue-100 bg-[#F8FBFF] px-2.5 py-1 text-[11.5px] font-semibold text-[#2563EB] tabular-bengali">
-                        <Users className="h-3 w-3 shrink-0" />
-                        <span>{displayRange}</span>
-                      </span>
+                      {isPopular && (
+                        <span className="font-bold text-[#2563EB]">
+                          {isBn ? 'জনপ্রিয়' : 'Popular'}
+                        </span>
+                      )}
                     </div>
 
                     {/* Package Name */}
-                    <h3 className="mt-3.5 font-display text-xl font-bold text-[#0F172A] leading-snug">
+                    <h3 className="mt-2.5 font-display text-xl font-bold text-[#0F172A] leading-snug">
                       {displayName}
                     </h3>
 
@@ -381,10 +397,31 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                     <span>{isBn ? 'এই প্যাকেজটি বেছে নিন' : 'Choose This Package'}</span>
                     <ArrowRight className="h-4 w-4 shrink-0" />
                   </button>
-                </article>
-              );
-            })}
-          </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {!hasActiveFilters && filteredPackages.length > 4 && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAllPackages((prev) => !prev)}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200/90 bg-white px-6 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A8A] hover:border-blue-300 hover:bg-[#F8FBFF] transition-colors cursor-pointer tabular-bengali"
+                >
+                  <span>
+                    {showAllPackages
+                      ? isBn
+                        ? 'প্রস্তাবিত ৪টি প্যাকেজ দেখুন'
+                        : 'Show 4 Recommended Packages'
+                      : isBn
+                        ? `সকল ${formatNumber(filteredPackages.length, lang)}টি প্যাকেজ দেখুন`
+                        : `View All ${filteredPackages.length} Packages`}
+                  </span>
+                </button>
+              </div>
+            )}
+          </>
         ) : (
           /* Clean Empty Filter State */
           <div className="mt-8 rounded-3xl border border-blue-100 bg-[#F8FBFF] p-10 text-center">

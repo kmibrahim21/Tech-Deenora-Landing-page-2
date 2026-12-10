@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { DEENORA_CONTACT, type Language } from '../../data/landingContent';
 import { trackOutboundClick } from '../../utils/analytics';
+import { AlpanaCornerAccent } from './BanglaHeritageMotifs';
 
 interface LiveDemoCardProps {
   lang: Language;
@@ -48,9 +49,10 @@ export function LiveDemoCard({ lang, selectedPackage }: LiveDemoCardProps) {
     : DEENORA_CONTACT.whatsappHref;
 
   return (
-    <div className="rounded-3xl border border-blue-200/90 bg-white p-6 sm:p-7 deenora-hero-shadow space-y-5">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 deenora-card-shadow space-y-5">
+      <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-28 w-28 text-[#2563EB]" />
       {/* Header */}
-      <div className="border-b border-blue-100/80 pb-4">
+      <div className="relative border-b border-slate-100 pb-4">
         <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
           {isBn ? 'তাৎক্ষণিক লাইভ ডেমো' : 'Instant Live Demo'}
         </p>

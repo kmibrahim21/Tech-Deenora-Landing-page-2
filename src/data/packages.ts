@@ -230,7 +230,7 @@ export const DEENORA_PACKAGES: DeenoraPackage[] = [
   },
   {
     package_no: 9,
-    name: 'Enterprise Plus',
+    name: 'এন্টারপ্রাইজ প্লাস',
     name_en: 'Enterprise Plus',
     monthly_rate_bdt: 300,
     min_students: 500,
@@ -264,7 +264,7 @@ export const DEENORA_PACKAGES: DeenoraPackage[] = [
   },
   {
     package_no: 10,
-    name: 'Ultimate Package',
+    name: 'আল্টিমেট প্যাকেজ',
     name_en: 'Ultimate Package',
     monthly_rate_bdt: 400,
     min_students: 500,

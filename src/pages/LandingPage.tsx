@@ -5,12 +5,10 @@ import {
   BookOpen,
   Building2,
   Check,
+  CheckCircle2,
   ChevronDown,
-  CloudCog,
   FileQuestion,
   Fingerprint,
-  Globe,
-  Headphones,
   Mail,
   MapPin,
   Menu,
@@ -20,25 +18,17 @@ import {
   PhoneCall,
   Play,
   ReceiptText,
-  Rocket,
-  ScanFace,
   Settings2,
-  ShieldCheck,
-  UserPlus,
-  Users,
   Utensils,
-  Wallet,
   X,
   Youtube,
 } from 'lucide-react';
 import {
   DEENORA_CONTACT,
   LANDING_CONTENT,
-  type FeatureItem,
   type FeaturePreviewTab,
   type HeroBridgeItem,
   type Language,
-  type StatItem,
   type StepItem,
 } from '../data/landingContent';
 import { type DeenoraPackage } from '../data/packages';
@@ -58,8 +48,9 @@ import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
 import {
   AlpanaCornerAccent,
-  AlpanaDivider,
+  JamdaniDivider,
   NakshiStitchLine,
+  RiverWaveDivider,
 } from '../components/landing/BanglaHeritageMotifs';
 import {
   SEO_LANDING_PAGES,
@@ -86,55 +77,33 @@ function BridgeIcon({ icon }: { icon: HeroBridgeItem['icon'] }) {
   }
 }
 
-function StatIcon({ icon }: { icon: StatItem['icon'] }) {
+function SolutionGuideIcon({ route }: { route: SeoLandingRoute }) {
   const cls = 'h-5 w-5';
-  switch (icon) {
-    case 'building':
+  switch (route) {
+    case '/madrasa-management-software':
       return <Building2 className={cls} />;
-    case 'users':
-      return <Users className={cls} />;
-    case 'shield':
-      return <ShieldCheck className={cls} />;
-    case 'headset':
-      return <Headphones className={cls} />;
-  }
-}
-
-function FeatureIcon({ icon }: { icon: FeatureItem['icon'] }) {
-  const cls = 'h-5 w-5';
-  switch (icon) {
-    case 'userPlus':
-      return <UserPlus className={cls} />;
-    case 'scanFace':
-      return <ScanFace className={cls} />;
-    case 'wallet':
-      return <Wallet className={cls} />;
-    case 'award':
-      return <Award className={cls} />;
-    case 'messageSquare':
-      return <MessageSquare className={cls} />;
-    case 'bookOpen':
+    case '/hifz-sabak-tracker':
       return <BookOpen className={cls} />;
-    case 'utensils':
+    case '/hostel-baburchi-management':
       return <Utensils className={cls} />;
-    case 'fileQuestion':
+    case '/voice-call-sms-whatsapp':
+      return <PhoneCall className={cls} />;
+    case '/question-bank-maker':
       return <FileQuestion className={cls} />;
-    case 'globe':
-      return <Globe className={cls} />;
-    case 'cloudCheck':
-      return <CloudCog className={cls} />;
+    case '/school-coaching-software':
+      return <Award className={cls} />;
   }
 }
 
 function StepIcon({ icon }: { icon: StepItem['icon'] }) {
-  const cls = 'h-6 w-6';
+  const cls = 'h-5 w-5';
   switch (icon) {
     case 'building':
       return <Building2 className={cls} />;
     case 'settings':
       return <Settings2 className={cls} />;
     case 'rocket':
-      return <Rocket className={cls} />;
+      return <CheckCircle2 className={cls} />;
   }
 }
 
@@ -164,7 +133,6 @@ export function LandingPage({
   const [openFaqId, setOpenFaqId] = useState<string>('faq-support');
   const [selectedPackage, setSelectedPackage] = useState<DeenoraPackage | null>(null);
   const [activeFeatureTab, setActiveFeatureTab] = useState<FeaturePreviewTab>('dashboard');
-  const [featureLaunchSignal, setFeatureLaunchSignal] = useState(0);
   const [selectedDivision, setSelectedDivision] = useState<'all' | BangladeshDivisionId>('all');
   const heroSectionRef = useRef<HTMLElement | null>(null);
 
@@ -260,6 +228,18 @@ export function LandingPage({
     };
   }, []);
 
+  // Automatically collapse compact mobile drawer on scroll or viewport resize
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleDismiss = () => setMobileMenuOpen(false);
+    window.addEventListener('scroll', handleDismiss, { passive: true, once: true });
+    window.addEventListener('resize', handleDismiss, { passive: true, once: true });
+    return () => {
+      window.removeEventListener('scroll', handleDismiss);
+      window.removeEventListener('resize', handleDismiss);
+    };
+  }, [mobileMenuOpen]);
+
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false);
     setActiveNav(sectionId);
@@ -282,7 +262,7 @@ export function LandingPage({
   return (
     <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
       {/* 1. STICKY GLASS NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-blue-100/80 bg-white/88 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 sm:h-[74px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: Deenora Logo + Tagline */}
           <a
@@ -405,10 +385,10 @@ export function LandingPage({
           </div>
         </div>
 
-        {/* Mobile / Tablet Navigation Drawer */}
+        {/* Compact Mobile / Tablet Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-blue-100 bg-white px-4 pt-3 pb-5 shadow-lg">
-            <nav className="grid grid-cols-2 gap-2">
+          <div className="lg:hidden border-t border-slate-200/80 bg-white/98 backdrop-blur-md px-4 pt-2.5 pb-3.5 shadow-md">
+            <nav className="grid grid-cols-2 gap-1.5">
               {copy.nav.map((item) => {
                 const isPrivacy = item.id === 'privacy';
                 const isBlog = item.id === 'blog';
@@ -439,7 +419,7 @@ export function LandingPage({
                       e.preventDefault();
                       scrollToSection(item.id);
                     }}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                    className={`rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${
                       isActive
                         ? 'bg-[#2563EB] text-white'
                         : 'bg-[#F8FBFF] text-slate-700 hover:bg-blue-50'
@@ -451,14 +431,14 @@ export function LandingPage({
               })}
             </nav>
 
-            <div className="mt-4 md:hidden">
+            <div className="mt-2.5 md:hidden">
               <button
                 type="button"
                 onClick={() => scrollToSection('demo-form')}
-                className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2.5 text-[13px] font-semibold text-white cursor-pointer"
               >
                 <span>{copy.ctaDemo}</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -466,27 +446,20 @@ export function LandingPage({
       </header>
 
       <main className="flex-1">
-        {/* 2. FULL-BLEED SKY-BLENDED 3D DIORAMA HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
+        {/* 2. LIGHT EDITORIAL WATERCOLOR HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
         <section
           id="home"
           ref={heroSectionRef}
-          className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#DCEFFF] to-[#A4D8FD] pt-6 pb-0 sm:pt-9 lg:pt-10"
+          className="relative overflow-hidden bg-gradient-to-b from-[#F8FBFF] via-white to-white pt-6 pb-0 sm:pt-9 lg:pt-10"
         >
-          {/* Ambient soft radial sky glow blending smoothly into diorama sky */}
-          <div
-            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-sky-200/40 blur-3xl"
-            aria-hidden="true"
-          />
+          <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-36 w-36 text-[#2563EB]" />
 
-          {/* Existing Hero Copy — preserved verbatim without redesigning text or buttons */}
+          {/* Clean Editorial Hero Copy */}
           <div className="relative z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pb-1 sm:pb-2">
             <div className="mx-auto max-w-5xl text-center space-y-4 sm:space-y-5">
               {/* Top Trust Line */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
-                <span
-                  className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
-                  aria-hidden="true"
-                />
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-2xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
                 <span className="tabular-bengali">{copy.hero.topBadge}</span>
               </div>
 
@@ -497,7 +470,7 @@ export function LandingPage({
               </h1>
 
               {/* Subtitle */}
-              <p className="mx-auto max-w-2xl text-[14.5px] sm:text-base lg:text-[17.5px] leading-relaxed text-slate-700">
+              <p className="mx-auto max-w-2xl text-[14.5px] sm:text-base lg:text-[17.5px] leading-relaxed text-slate-600">
                 {copy.hero.subtitle}
               </p>
 
@@ -516,32 +489,34 @@ export function LandingPage({
                 ))}
               </div>
 
-              {/* Hero CTAs + Play Store Button — comfortable 44px wrap on narrow screens, inline row on sm+ */}
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setVideoModalOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#2563EB] px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-white shrink-0" />
-                  <span>{copy.hero.primaryCta}</span>
-                </button>
+              {/* Hero CTAs + Play Store Button (Row 1: 2 Primary Buttons on mobile, Row 2: Centered Play Store) */}
+              <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setVideoModalOpen(true)}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#2563EB] px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-white shrink-0" />
+                    <span>{copy.hero.primaryCta}</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('demo-form')}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-blue-200 bg-white px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>{copy.hero.secondaryCta}</span>
-                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#2563EB] shrink-0" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('demo-form')}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-[#1E3A8A] shadow-2xs hover:border-blue-300 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <span>{copy.hero.secondaryCta}</span>
+                    <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#2563EB] shrink-0" />
+                  </button>
+                </div>
 
                 <a
                   href={DEENORA_CONTACT.playStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={lang === 'bn' ? 'Google Play থেকে ডাউনলোড করুন' : 'Get it on Google Play'}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-[#0F172A] px-4 py-2 sm:px-5 sm:py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-[#0F172A] px-5 py-2 sm:px-5 sm:py-2.5 text-white shadow-sm hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap shrink-0"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -578,44 +553,28 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Full-Screen Edge-to-Edge Living 3D Diorama raised higher into the hero sky */}
-          <div className="relative z-10 w-full -mt-12 sm:-mt-20 lg:-mt-28 xl:-mt-32">
+          {/* Lightweight Static Editorial Watercolor Bangladesh Panorama */}
+          <div className="relative z-10 w-full mt-2 sm:-mt-2 lg:-mt-4">
             <BangladeshHeroDiorama heroSectionRef={heroSectionRef} />
-          </div>
-
-          {/* Smooth Curved Wave Divider seamlessly merging diorama bottom into the white page */}
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 leading-none">
-            <svg
-              viewBox="0 0 1440 84"
-              fill="none"
-              preserveAspectRatio="none"
-              className="h-8 sm:h-11 w-full"
-              aria-hidden="true"
-            >
-              <path
-                d="M0 48C320 84 640 84 960 56C1180 38 1340 44 1440 56V84H0V48Z"
-                fill="#FFFFFF"
-              />
-            </svg>
           </div>
         </section>
 
-        {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING BOTTOM OF HERO */}
+        {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING BOTTOM OF WATERCOLOR HORIZON */}
         <section
           aria-label={lang === 'bn' ? 'প্রধান সুবিধাসমূহ' : 'Key highlights'}
-          className="relative z-30 -mt-6 sm:-mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+          className="relative z-30 -mt-5 sm:-mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
         >
-          <div className="rounded-3xl border border-blue-100/90 bg-white p-3 sm:p-4 deenora-bridge-shadow">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-blue-100/70">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-3 sm:p-4 deenora-bridge-shadow">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/70">
               {copy.hero.bridgeItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => handleBridgeClick(item.targetTab)}
-                  className="group flex flex-col items-center text-center px-3 py-3.5 sm:py-3 rounded-2xl hover:bg-[#F0F7FF]/75 transition-colors cursor-pointer"
+                  className="group flex flex-col items-center text-center px-3 py-3 sm:py-2.5 rounded-2xl hover:bg-[#F8FBFF] transition-colors cursor-pointer"
                 >
                   <span
-                    className={`flex h-11 w-11 items-center justify-center rounded-2xl ${item.accent} mb-2.5 transition-transform duration-150 group-hover:-translate-y-0.5`}
+                    className={`flex h-10 w-10 items-center justify-center rounded-2xl ${item.accent} mb-2 transition-transform duration-150 group-hover:-translate-y-0.5`}
                   >
                     <BridgeIcon icon={item.icon} />
                   </span>
@@ -629,13 +588,17 @@ export function LandingPage({
               ))}
             </div>
           </div>
+
+          <JamdaniDivider className="mt-7 sm:mt-9" />
         </section>
 
-        {/* 3. ABOUT & VIDEO DEMO + 4 LIVE STAT CARDS */}
-        <section id="video-demo" className="py-16 sm:py-20 lg:py-24 bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-              {/* Left: Interactive Rounded Video Player Card */}
+        {/* SECTION 2: ABOUT & VIDEO DEMO — ASYMMETRIC EDITORIAL SPLIT (#FFFFFF) */}
+        <section id="video-demo" className="relative overflow-hidden py-12 sm:py-16 bg-white">
+          <AlpanaCornerAccent className="pointer-events-none absolute right-2 bottom-2 h-36 w-36 text-[#2563EB]" />
+
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+              {/* Left (5 cols): Dashboard Screenshot Thumbnail + Clean Caption Below */}
               <div className="lg:col-span-5">
                 <CampusVideoThumbnail
                   badgeText={copy.about.videoBadge}
@@ -648,212 +611,151 @@ export function LandingPage({
                 </p>
               </div>
 
-              {/* Center: About Deenora Year-Round Partner Explanation */}
-              <div className="lg:col-span-4 space-y-4">
-                <p className="text-xs sm:text-sm font-bold text-[#2563EB] tracking-wide">
-                  {copy.about.kicker}
-                </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-[#0F172A] text-balance">
-                  {copy.about.titlePrefix}{' '}
-                  <span className="text-[#2563EB]">{copy.about.titleHighlight}</span>
-                </h2>
+              {/* Right (7 cols): About Narrative + Hairline-Divided Metric Strip */}
+              <div className="lg:col-span-7 space-y-5">
+                <div>
+                  <p className="text-xs sm:text-sm font-bold text-[#2563EB] tracking-wide">
+                    {copy.about.kicker}
+                  </p>
+                  <NakshiStitchLine className="mt-2 h-2 w-28 text-[#2563EB]" />
+                  <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-[34px] font-bold leading-tight text-[#0F172A] text-balance">
+                    {copy.about.titlePrefix}{' '}
+                    <span className="text-[#2563EB]">{copy.about.titleHighlight}</span>
+                  </h2>
+                </div>
 
-                <div className="space-y-3 text-[15px] leading-relaxed text-slate-600">
+                <div className="space-y-3 text-[15px] leading-relaxed text-slate-600 max-w-2xl">
                   {copy.about.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-blue-100 bg-[#F0F7FF] p-3.5 text-xs sm:text-sm font-medium text-[#1E3A8A] leading-relaxed">
+                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FBFF] px-4 py-3 text-xs sm:text-sm font-medium text-[#1E3A8A] leading-relaxed max-w-2xl">
                   {copy.about.yearRoundNote}
+                </div>
+
+                {/* Minimalist Hairline-Divided Metric Strip (Replaces 4 bulky boxed stat cards) */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-slate-200/80 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 py-3.5">
+                  {copy.about.stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="px-3 py-2 sm:py-1 first:pl-0 last:pr-0 text-center sm:text-left"
+                    >
+                      <p className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] tabular-bengali leading-tight">
+                        {stat.value}
+                      </p>
+                      <p className="mt-0.5 text-xs font-medium text-slate-600 leading-snug">
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="pt-1">
                   <button
                     type="button"
                     onClick={() => scrollToSection('demo-form')}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/20 hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 hover:bg-[#1D4ED8] transition-colors cursor-pointer"
                   >
                     <span>{copy.about.ctaLabel}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
-
-              {/* Right: 4 Stacked Live Stat Cards */}
-              <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-3.5">
-                {copy.about.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex items-center gap-3.5 rounded-2xl border border-blue-100/90 bg-white p-4 deenora-card-shadow"
-                  >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${stat.accent}`}
-                    >
-                      <StatIcon icon={stat.icon} />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] tabular-bengali leading-none">
-                        {stat.value}
-                      </p>
-                      <p className="mt-1 text-xs sm:text-[13px] font-medium text-slate-600 leading-snug">
-                        {stat.label}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
+          </div>
+        </section>
 
-            {/* Unified 3D Interactive Bangladesh Network Map + Expandable Institutions Showcase */}
+        {/* SECTION 3: BANGLADESH NETWORK MAP — SOFT #F8FBFF ARCHITECTURAL BAND WITH RIVER WAVE DIVIDERS */}
+        <section
+          id="institutions"
+          className="scroll-mt-20 relative bg-[#F8FBFF]"
+        >
+          <RiverWaveDivider />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
             <BangladeshNetworkMap
               lang={lang}
               selectedDivision={selectedDivision}
               onSelectDivision={setSelectedDivision}
             />
           </div>
+          <RiverWaveDivider flip />
         </section>
 
-        {/* Heritage Alpana Divider */}
-        <AlpanaDivider className="py-1 bg-white" />
-
-        {/* 5. DUAL-DEVICE REAL APP SCREENSHOT SHOWCASE + INTERACTIVE FEATURES */}
+        {/* SECTION 4: SOFTWARE SHOWCASE — PRODUCT THEATER + 2x3 EDITORIAL SOLUTION STRIP (#FFFFFF) */}
         <section
           id="features"
-          className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-[#F0F7FF]/85 to-white"
+          className="relative py-12 sm:py-16 bg-white overflow-hidden"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center mb-10 sm:mb-12">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center mb-9 sm:mb-10">
               <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{copy.features.kicker}</p>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+              <NakshiStitchLine className="mx-auto mt-2.5 h-2 w-32 text-[#2563EB]" />
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
                 {copy.features.title}
               </h2>
-              <NakshiStitchLine className="mx-auto mt-3 h-2.5 w-36 text-[#2563EB]" />
               <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {copy.features.subtitle}
               </p>
             </div>
 
-            {/* 3D Interactive Single-Device Showcase (3D Mobile Phone App Launcher ↔ 3D Desktop Monitor) + Self-Test Demo */}
+            {/* 3D Interactive Single-Device Showcase (3D Mobile Phone App Launcher ↔ 3D Desktop Monitor) */}
             <SoftwareShowcase
               lang={lang}
               activeTab={activeFeatureTab}
               onTabChange={setActiveFeatureTab}
-              externalLaunchSignal={featureLaunchSignal}
             />
 
-            {/* Dedicated Compact 3D Capability Overview & Detail Guides */}
-            <div className="mt-10 sm:mt-12">
-              <div className="mb-4 flex items-end justify-between gap-2">
+            {/* Lightweight 2x3 Editorial Solution Strip (All 6 Dedicated SEO Routes) */}
+            <div className="mt-10">
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
-                  {lang === 'bn' ? 'একনজরে মূল সুবিধাসমূহ' : 'Core Capabilities at a Glance'}
+                  {lang === 'bn' ? 'বিশেষায়িত সলিউশন গাইড' : 'Specialized Solution Guides'}
                 </h3>
+                <p className="text-xs sm:text-sm text-slate-500">
+                  {lang === 'bn'
+                    ? 'প্রতিষ্ঠানের ধরন অনুযায়ী বিস্তারিত মডিউল গাইড দেখুন'
+                    : 'Explore in-depth solution guides tailored to your campus'}
+                </p>
               </div>
 
-              <div className="feature-3d-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                {copy.features.items.map((feat, idx) => {
-                  const targetTabMap: Record<string, FeaturePreviewTab> = {
-                    'student-admission': 'students',
-                    attendance: 'attendance',
-                    'fees-due': 'accounting',
-                    'exam-result': 'results',
-                    communication: 'communication',
-                    'hifz-tracker': 'hifz',
-                    'hostel-mess': 'hostel',
-                    'question-bank': 'question-bank',
-                    'own-website': 'public-website',
-                    'cloud-backup': 'account',
-                  };
-                  const detailRouteMap: Partial<Record<string, SeoLandingRoute | '/privacy'>> = {
-                    'student-admission': '/madrasa-management-software',
-                    attendance: '/school-coaching-software',
-                    'fees-due': '/madrasa-management-software',
-                    'exam-result': '/school-coaching-software',
-                    communication: '/voice-call-sms-whatsapp',
-                    'hifz-tracker': '/hifz-sabak-tracker',
-                    'hostel-mess': '/hostel-baburchi-management',
-                    'question-bank': '/question-bank-maker',
-                    'own-website': '/madrasa-management-software',
-                    'cloud-backup': '/privacy',
-                  };
-                  const targetTab = targetTabMap[feat.id] ?? 'dashboard';
-                  const detailRoute = detailRouteMap[feat.id] ?? '/madrasa-management-software';
-                  const isPrivacyRoute = detailRoute === '/privacy';
-                  const isActiveCard = activeFeatureTab === targetTab;
-                  const cardIndex =
-                    lang === 'bn'
-                      ? toBnDigits(idx + 1).padStart(2, '০')
-                      : String(idx + 1).padStart(2, '0');
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {SEO_LANDING_ROUTES.map((seoRoute) => {
+                  const seoItem = SEO_LANDING_PAGES[seoRoute];
+                  const label = lang === 'bn' ? seoItem.shortLabelBn : seoItem.shortLabelEn;
+                  const highlightsSummary = (
+                    lang === 'bn' ? seoItem.highlightsBn : seoItem.highlightsEn
+                  )
+                    .slice(0, 2)
+                    .join(' · ');
 
                   return (
-                    <div
-                      key={feat.id}
-                      className={`feature-3d-card group flex flex-col justify-between rounded-2xl border p-4 ${
-                        isActiveCard
-                          ? 'border-[#2563EB] bg-gradient-to-b from-[#EFF6FF]/90 to-white ring-1 ring-[#2563EB]/20 deenora-card-shadow'
-                          : 'border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
-                      }`}
+                    <a
+                      key={seoRoute}
+                      href={seoRoute}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(seoRoute);
+                        }
+                      }}
+                      className="group flex items-center justify-between gap-3.5 rounded-2xl border border-slate-200/80 bg-[#FAFBFD] p-4 hover:border-blue-300 hover:bg-[#F8FBFF] transition-colors"
                     >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setActiveFeatureTab(targetTab);
-                          setFeatureLaunchSignal((n) => n + 1);
-                          scrollToSection('features-stage');
-                        }}
-                        className="flex flex-col items-start text-left w-full cursor-pointer"
-                      >
-                        <div className="flex w-full items-center justify-between gap-2">
-                          <div
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                              isActiveCard
-                                ? 'bg-[#2563EB] text-white shadow-sm shadow-blue-600/25'
-                                : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
-                            }`}
-                          >
-                            <FeatureIcon icon={feat.icon} />
-                          </div>
-                          <span className="font-mono text-[11px] font-bold text-slate-400 tabular-bengali">
-                            {cardIndex}
-                          </span>
+                      <div className="flex items-start gap-3 min-w-0">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-white text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors">
+                          <SolutionGuideIcon route={seoRoute} />
                         </div>
-                        <h4 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
-                          {feat.title}
-                        </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                          {feat.description}
-                        </p>
-                      </button>
-
-                      <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
-                        <a
-                          href={detailRoute}
-                          onClick={(e) => {
-                            if (isPrivacyRoute && onNavigatePrivacy) {
-                              e.preventDefault();
-                              onNavigatePrivacy();
-                              return;
-                            }
-                            if (onNavigate) {
-                              e.preventDefault();
-                              onNavigate(detailRoute);
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
-                        >
-                          <span>
-                            {isPrivacyRoute
-                              ? lang === 'bn'
-                                ? 'সুরক্ষা নীতি দেখুন'
-                                : 'Security policy'
-                              : lang === 'bn'
-                                ? 'বিস্তারিত দেখুন'
-                                : 'Learn more'}
-                          </span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
+                        <div className="min-w-0">
+                          <h4 className="font-display text-[14.5px] font-bold text-[#0F172A] leading-snug group-hover:text-[#1D4ED8] transition-colors">
+                            {label}
+                          </h4>
+                          <p className="mt-0.5 text-xs text-slate-500 truncate">
+                            {highlightsSummary}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#2563EB] transition-colors" />
+                    </a>
                   );
                 })}
               </div>
@@ -861,20 +763,20 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* Heritage Alpana Divider */}
-        <AlpanaDivider className="py-1 bg-white" />
+        {/* Jamdani Divider transitioning into Airy Document Gallery Shelf (#FAFBFD) */}
+        <JamdaniDivider className="py-1 bg-[#FAFBFD]" />
 
-        {/* 5B. OFFICIAL DOCUMENT & PDF SAMPLES SHOWCASE */}
+        {/* SECTION 5: SAMPLE PDFS — AIRY DOCUMENT GALLERY SHELF (#FAFBFD) */}
         <SamplePdfsSection lang={lang} />
 
-        {/* Heritage Alpana Divider */}
-        <AlpanaDivider className="py-1 bg-white" />
+        {/* Jamdani Divider transitioning into How It Works (#FFFFFF) */}
+        <JamdaniDivider className="py-1 bg-white" />
 
-        {/* 6. HOW IT WORKS ("মাত্র ৩টি সহজ ধাপে শুরু করুন") */}
-        <section className="py-16 sm:py-20 lg:py-24 bg-white">
+        {/* SECTION 6: HOW IT WORKS — CLEAN HORIZONTAL TIMELINE RAIL (#FFFFFF) */}
+        <section className="py-12 sm:py-16 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-              {/* Left: Clean Laptop Checklist Mockup */}
+              {/* Left: Clean Laptop Checklist Mockup (3 Matching Steps) */}
               <div className="lg:col-span-5 order-2 lg:order-1">
                 <OnboardingLaptopMockup
                   header={copy.howItWorks.checklistHeader}
@@ -883,13 +785,14 @@ export function LandingPage({
                 />
               </div>
 
-              {/* Right: Heading + 3 Connected Steps with Dashed Curved Arrows */}
+              {/* Right: Heading + Clean Horizontal Timeline Rail */}
               <div className="lg:col-span-7 order-1 lg:order-2">
                 <div className="text-center lg:text-left mb-10">
                   <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
                     {copy.howItWorks.kicker}
                   </p>
-                  <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+                  <NakshiStitchLine className="mx-auto lg:mx-0 mt-2 h-2 w-28 text-[#2563EB]" />
+                  <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
                     {copy.howItWorks.title}
                   </h2>
                   <p className="mt-2.5 text-sm sm:text-base text-slate-600">
@@ -897,37 +800,20 @@ export function LandingPage({
                   </p>
                 </div>
 
-                <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
-                  {copy.howItWorks.steps.map((step, index) => (
-                    <div key={step.stepNumber} className="relative flex flex-col items-center text-center px-2">
-                      {/* Dashed Curved Connector Arrow between steps on sm+ */}
-                      {index < 2 && (
-                        <svg
-                          viewBox="0 0 110 30"
-                          fill="none"
-                          aria-hidden="true"
-                          className="hidden sm:block pointer-events-none absolute top-6 -right-11 w-20 text-blue-300 z-0"
-                        >
-                          <path
-                            d="M4 18C32 4 74 4 102 17"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeDasharray="5 5"
-                            strokeLinecap="round"
-                          />
-                          <path
-                            d="M96 11L104 17.5L95 22"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      )}
+                <div className="relative grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+                  {/* Continuous Horizontal Dashed Timeline Rail on sm+ */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden sm:block pointer-events-none absolute top-7 left-[16%] right-[16%] border-t border-dashed border-blue-200 z-0"
+                  />
 
-                      <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-100 bg-[#EFF6FF] text-[#2563EB] shadow-sm">
-                        <StepIcon icon={step.icon} />
-                        <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#2563EB] text-[11px] font-bold text-white tabular-bengali">
+                  {copy.howItWorks.steps.map((step) => (
+                    <div key={step.stepNumber} className="relative z-10 flex flex-col items-center sm:items-start text-center sm:text-left">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200/90 bg-[#F8FBFF] text-[#2563EB] deenora-card-shadow">
+                          <StepIcon icon={step.icon} />
+                        </div>
+                        <span className="font-display text-sm font-bold text-[#2563EB] tabular-bengali bg-white px-1.5">
                           {step.stepNumber}
                         </span>
                       </div>
@@ -946,14 +832,16 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 7. TESTIMONIALS ("প্রতিষ্ঠান প্রধানদের অভিজ্ঞতা") */}
-        <section className="py-16 sm:py-20 bg-gradient-to-b from-[#F0F7FF]/80 via-[#EFF6FF]/60 to-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center mb-12">
+        {/* SECTION 7: TESTIMONIALS — EDITORIAL QUOTE LAYOUT (#F8FBFF) */}
+        <section className="relative overflow-hidden py-12 sm:py-16 bg-[#F8FBFF]">
+          <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-32 w-32 text-[#2563EB]" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center mb-10">
               <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
                 {copy.testimonials.kicker}
               </p>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">
+              <NakshiStitchLine className="mx-auto mt-2.5 h-2 w-32 text-[#2563EB]" />
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">
                 {copy.testimonials.title}
               </h2>
               <p className="mt-2.5 text-sm sm:text-base text-slate-600">
@@ -965,33 +853,32 @@ export function LandingPage({
               {copy.testimonials.items.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-3xl border border-blue-100/90 bg-white p-6 deenora-card-shadow"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 deenora-card-shadow"
                 >
                   <div>
-                    <span
-                      className="block font-display text-5xl leading-none text-blue-200 select-none"
+                    {/* Subtle Royal-Blue Jamdani Editorial Quote Mark */}
+                    <svg
+                      viewBox="0 0 36 28"
+                      fill="none"
                       aria-hidden="true"
+                      className="h-6 w-8 text-[#2563EB]/30"
                     >
-                      “
-                    </span>
-                    <p className="mt-1 text-[14.5px] sm:text-[15px] leading-relaxed text-slate-700 font-medium">
+                      <path
+                        d="M14.4 4.5C9.4 6.2 6.2 10.1 5.9 15.2H13.5V26H2.2V16.8C2.2 8.7 6.8 3.2 14.4 1.5V4.5ZM33.2 4.5C28.2 6.2 25 10.1 24.7 15.2H32.3V26H21V16.8C21 8.7 25.6 3.2 33.2 1.5V4.5Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <p className="mt-3 text-[14.5px] sm:text-[15px] leading-relaxed text-slate-700">
                       {item.quote}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-start gap-3.5 border-t border-blue-50 pt-4">
-                    <div className="relative shrink-0 mt-0.5">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br ${item.avatarBg} font-display text-base font-bold text-white shadow-sm`}
-                      >
-                        {item.initials}
-                      </div>
-                      <span
-                        title={copy.testimonials.verifiedLabel}
-                        className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#2563EB] text-white ring-2 ring-white"
-                      >
-                        <Check className="h-3 w-3 stroke-[3]" />
-                      </span>
+                  <div className="mt-6 flex items-center gap-3.5 border-t border-slate-100 pt-4">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-[#F8FBFF] font-display text-sm font-bold text-[#1E3A8A]"
+                    >
+                      {item.initials}
                     </div>
 
                     <div className="min-w-0">
@@ -1012,21 +899,22 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 8. TRANSPARENT 10-PACKAGE FILTERABLE & SEARCHABLE PRICING SECTION */}
+        {/* SECTION 8: PRICING — LIGHTWEIGHT TIERED SELECTOR (#FFFFFF) */}
         <PricingSection lang={lang} onSelectPackage={handleSelectPackage} />
 
-        {/* Heritage Alpana Divider */}
-        <AlpanaDivider className="py-1 bg-white" />
+        {/* Jamdani Divider before FAQ & Live Demo (#F8FBFF) */}
+        <JamdaniDivider className="py-1 bg-[#F8FBFF]" />
 
-        {/* 9. NEW "ফ্রি ডেমো ও ওয়েবসাইট প্রিভিউ নিন" LEAD FORM + FAQ ACCORDION */}
+        {/* SECTION 9: FAQ & LIVE DEMO — CALM 2-COLUMN UTILITY SPLIT (#F8FBFF) */}
         <section
           id="demo-form"
-          className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#F0F7FF] via-[#EFF6FF]/70 to-white"
+          className="relative py-12 sm:py-16 bg-[#F8FBFF]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center mb-12">
+            <div className="mx-auto max-w-3xl text-center mb-10">
               <p className="text-xs sm:text-sm font-bold text-[#2563EB]">{copy.demoFaq.kicker}</p>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
+              <NakshiStitchLine className="mx-auto mt-2.5 h-2 w-32 text-[#2563EB]" />
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
                 {copy.demoFaq.title}
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -1034,51 +922,46 @@ export function LandingPage({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left: Clean FAQ Accordion */}
-              <div className="lg:col-span-6 space-y-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left: Clean Hairline-Separated Minimal Accordion Rows */}
+              <div className="lg:col-span-6">
                 <h3 className="font-display text-xl font-bold text-[#0F172A] mb-4">
                   {copy.demoFaq.faqTitle}
                 </h3>
 
-                {copy.demoFaq.faqs.map((faq) => {
-                  const isOpen = openFaqId === faq.id;
-                  return (
-                    <div
-                      key={faq.id}
-                      className={`rounded-2xl border bg-white transition-colors ${
-                        isOpen
-                          ? 'border-blue-300 deenora-card-shadow'
-                          : 'border-blue-100/90 hover:border-blue-200'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
-                      >
-                        <span className="font-display text-[15px] sm:text-base font-bold text-[#0F172A] leading-snug">
-                          {faq.question}
-                        </span>
-                        <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#2563EB] transition-transform duration-200 ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
+                <div className="border-y border-slate-200/80 divide-y divide-slate-200/80">
+                  {copy.demoFaq.faqs.map((faq) => {
+                    const isOpen = openFaqId === faq.id;
+                    return (
+                      <div key={faq.id}>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                          className="flex w-full items-center justify-between gap-4 py-4 text-left cursor-pointer group"
+                        >
+                          <span className="font-display text-[15px] sm:text-base font-bold text-[#0F172A] leading-snug group-hover:text-[#2563EB] transition-colors">
+                            {faq.question}
+                          </span>
+                          <ChevronDown
+                            className={`h-5 w-5 shrink-0 text-[#2563EB] transition-transform duration-200 ${
+                              isOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
 
-                      {isOpen && (
-                        <div className="px-5 pb-4 pt-0 text-sm leading-relaxed text-slate-600 border-t border-blue-50">
-                          <p className="pt-3">{faq.answer}</p>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
+                        {isOpen && (
+                          <div className="pb-4 text-sm leading-relaxed text-slate-600">
+                            <p>{faq.answer}</p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Right: Direct Live Demo Login Card (Play Store + Web App + Credentials) */}
+              {/* Right: Single Canonical LiveDemoCard */}
               <div className="lg:col-span-6">
                 <LiveDemoCard
                   lang={lang}
@@ -1089,30 +972,28 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 10A. ROYAL BLUE PRE-FOOTER BANGLA HELPLINE & ONBOARDING BANNER */}
-        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-white">
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E3A8A] px-6 py-9 sm:px-10 sm:py-11 text-white shadow-xl shadow-blue-900/20">
-            <AlpanaCornerAccent className="pointer-events-none absolute -right-2 -top-2 h-28 w-28 text-white/30" />
-            <div
-              className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
-              aria-hidden="true"
-            />
+        {/* SECTION 10A: WARM BANGLADESHI HUMAN SUPPORT PRE-FOOTER BANNER */}
+        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-[#F8FBFF]">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] px-6 py-9 sm:px-10 sm:py-11 text-white deenora-hero-shadow">
+            <AlpanaCornerAccent className="pointer-events-none absolute -right-2 -top-2 h-32 w-32 text-white" />
             <div className="relative flex flex-col lg:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4 text-center md:text-left">
-                <div className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                <div className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/12 border border-white/20">
                   <PhoneCall className="h-6 w-6 text-sky-100" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
+                  <p className="text-xs font-semibold text-sky-200 tabular-bengali">
                     {lang === 'bn'
-                      ? 'সারা বছর বাংলা লাইভ সাপোর্ট ও ফ্রি ট্রেনিং'
-                      : 'Year-Round Bangla Live Support & Free Onboarding'}
+                      ? 'সরাসরি বাংলা অনবোর্ডিং ও হেল্পলাইন · সকাল ৯টা – রাত ১০টা'
+                      : 'Direct Bangla Onboarding & Helpline · 9 AM – 10 PM'}
                   </p>
                   <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white text-balance">
                     {copy.preFooter.title}
                   </h2>
-                  <p className="mt-1.5 text-sm sm:text-[15px] text-blue-100">
-                    {copy.preFooter.subtitle}
+                  <p className="mt-1.5 text-sm sm:text-[15px] text-blue-100 tabular-bengali">
+                    {lang === 'bn'
+                      ? 'আমাদের টিম ফোনে ও স্ক্রিন-শেয়ারে আপনার প্রতিষ্ঠান সেটআপ করে দেবে — হেল্পলাইন: +৮৮০ ১৬২৯-৭৮০২৯৭'
+                      : 'Our human team guides your full institution setup via phone & screen-share — Helpline: +880 1629-780297'}
                   </p>
                 </div>
               </div>
@@ -1130,16 +1011,24 @@ export function LandingPage({
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-3 text-sm font-bold text-white hover:bg-white/25 transition-colors whitespace-nowrap tabular-bengali"
                 >
                   <Phone className="h-4 w-4 text-sky-200 shrink-0" />
-                  <span>{copy.footer.helplineDisplay}</span>
+                  <span>{lang === 'bn' ? '+৮৮০ ১৬২৯-৭৮০২৯৭' : '+880 1629-780297'}</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('demo-form')}
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3 text-sm sm:text-[15px] font-bold text-[#1E3A8A] shadow-lg hover:bg-blue-50 transition-colors whitespace-nowrap cursor-pointer"
+                <a
+                  href={DEENORA_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackOutboundClick('whatsapp_click', {
+                      label: 'prefooter_whatsapp',
+                      location: 'prefooter',
+                      url: DEENORA_CONTACT.whatsappHref,
+                    })
+                  }
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm sm:text-[15px] font-bold text-[#1E3A8A] shadow-sm hover:bg-blue-50 transition-colors whitespace-nowrap"
                 >
-                  <span>{copy.preFooter.cta}</span>
-                  <ArrowRight className="h-4 w-4 text-[#2563EB]" />
-                </button>
+                  <MessageCircle className="h-4 w-4 text-emerald-600 shrink-0" />
+                  <span>{lang === 'bn' ? 'WhatsApp সাপোর্ট' : 'WhatsApp Support'}</span>
+                </a>
               </div>
             </div>
           </div>

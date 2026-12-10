@@ -181,13 +181,9 @@ export function BangladeshNetworkMap({
   };
 
   return (
-    <div
-      id="institutions"
-      ref={containerRef}
-      className="scroll-mt-24 mt-12 sm:mt-16 rounded-3xl border border-blue-100/90 bg-gradient-to-br from-[#F8FBFF] via-white to-[#EFF6FF]/75 p-4 sm:p-6 lg:p-8 deenora-card-shadow"
-    >
+    <div ref={containerRef} className="w-full">
       {/* Top Band Header + Integrated Quick Search Bar */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-blue-100/80">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200/80">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#2563EB]">
             <Network className="h-4 w-4 shrink-0" />
@@ -282,7 +278,7 @@ export function BangladeshNetworkMap({
         <div className="lg:col-span-6">
           <div
             ref={mapStageRef}
-            className="bd-map-3d-stage relative overflow-hidden rounded-2xl border border-blue-100/90 bg-gradient-to-b from-[#EDF5FF] via-[#E4F0FF]/80 to-[#D6E9FF]/90 px-3 pt-2 pb-4 sm:px-5 sm:pt-3 sm:pb-5"
+            className="bd-map-3d-stage relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white via-[#F0F7FF]/80 to-[#E6F1FF]/80 px-3 pt-2 pb-4 sm:px-5 sm:pt-3 sm:pb-5 deenora-card-shadow"
           >
             {/* Subtle 3D radial sky floor glow */}
             <div
@@ -601,18 +597,18 @@ export function BangladeshNetworkMap({
             </div>
 
             {/* Bottom Legend Strip */}
-            <div className="relative z-10 mt-1 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100/90 bg-white/92 px-3 py-2 text-[11px] font-medium text-slate-600">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB] shrink-0" />
+            <div className="relative z-10 mt-1 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/95 px-3 py-2 text-[11px] font-medium text-slate-600">
+              <span className="inline-flex items-center gap-1.5 tabular-bengali">
+                <span className="h-2 w-2 rounded-full bg-[#2563EB] shrink-0" />
                 <span>
                   {isBn
-                    ? 'তালিকাভুক্ত ২৪৫টি প্রতিষ্ঠান প্রকাশ্যে প্রদর্শিত (মোট ৪৯২+ সক্রিয় ক্যাম্পাস)'
-                    : '245 public directory listings shown (492+ total active campuses nationwide)'}
+                    ? 'তালিকাভুক্ত ২৪৫টি + প্রাইভেট/অন্যান্যসহ মোট ৪৯২+ সক্রিয় প্রতিষ্ঠান'
+                    : '245 public directory listings + private institutions (492+ active total)'}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#1E3A8A] font-semibold">
                 <span className="h-0.5 w-4 rounded-full bg-gradient-to-r from-[#2563EB] to-[#10B981]" />
-                <span>{isBn ? 'লাইভ ক্লাউড নেটওয়ার্ক' : 'Live Cloud Network'}</span>
+                <span>{isBn ? 'ক্লাউড নেটওয়ার্ক' : 'Cloud Network'}</span>
               </span>
             </div>
           </div>
@@ -677,7 +673,7 @@ export function BangladeshNetworkMap({
           </div>
 
           {/* Live Division Inspector Card */}
-          <div className="rounded-2xl border border-blue-100/90 bg-white p-5 sm:p-6 shadow-xs">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 deenora-card-shadow">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB]">
