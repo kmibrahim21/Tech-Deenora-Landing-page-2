@@ -53,7 +53,7 @@
       "destination": "/blog/matro-50-takay-school-madrasa-software-o-website/index.html"
     },
     {
-      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|privacy/|blog/|madrasa-management-software/|hifz-sabak-tracker/|hostel-baburchi-management/|voice-call-sms-whatsapp/|question-bank-maker/|school-coaching-software/).*)",
+      "source": "/((?!robots\\.txt$|sitemap\\.xml$|og-banner\\.png$|favicon\\.ico$|assets/|samples/|media/|models/|privacy/|blog/|madrasa-management-software/|hifz-sabak-tracker/|hostel-baburchi-management/|voice-call-sms-whatsapp/|question-bank-maker/|school-coaching-software/).*)",
       "destination": "/index.html"
     }
   ],

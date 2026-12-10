@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -46,13 +46,14 @@ import { type DeenoraPackage } from '../data/packages';
 import { DeenoraLogo } from '../components/landing/DeenoraLogo';
 import {
   CampusVideoThumbnail,
-  HeroProductVisual,
   OnboardingLaptopMockup,
 } from '../components/landing/DeviceMockups';
+import { BangladeshHeroDiorama } from '../components/landing/BangladeshHeroDiorama';
+import { BangladeshNetworkMap } from '../components/landing/BangladeshNetworkMap';
+import { type BangladeshDivisionId } from '../data/bangladeshDivisions';
 import { VideoDemoModal } from '../components/landing/VideoDemoModal';
 import { LiveDemoCard } from '../components/landing/LiveDemoCard';
 import { LegalModal, type LegalDocType } from '../components/landing/LegalModal';
-import { InstitutionsDirectory } from '../components/landing/InstitutionsDirectory';
 import { PricingSection } from '../components/landing/PricingSection';
 import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
@@ -159,6 +160,9 @@ export function LandingPage({
   const [openFaqId, setOpenFaqId] = useState<string>('faq-support');
   const [selectedPackage, setSelectedPackage] = useState<DeenoraPackage | null>(null);
   const [activeFeatureTab, setActiveFeatureTab] = useState<FeaturePreviewTab>('dashboard');
+  const [featureLaunchSignal, setFeatureLaunchSignal] = useState(0);
+  const [selectedDivision, setSelectedDivision] = useState<'all' | BangladeshDivisionId>('all');
+  const heroSectionRef = useRef<HTMLElement | null>(null);
 
   const copy = LANDING_CONTENT[lang];
 
@@ -434,136 +438,131 @@ export function LandingPage({
       </header>
 
       <main className="flex-1">
-        {/* 2. AIRY LIGHT-BLUE WAVE HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
+        {/* 2. FULL-BLEED SKY-BLENDED 3D DIORAMA HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
         <section
           id="home"
-          className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F0F7FF] to-[#DFEEFF]/80 pt-10 pb-24 sm:pt-14 sm:pb-28 lg:pt-16 lg:pb-32"
+          ref={heroSectionRef}
+          className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#DCEFFF] to-[#A4D8FD] pt-6 pb-0 sm:pt-9 lg:pt-10"
         >
-          {/* Ambient soft radial sky glow */}
+          {/* Ambient soft radial sky glow blending smoothly into diorama sky */}
           <div
-            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-blue-300/20 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[860px] -translate-x-1/2 rounded-full bg-sky-200/40 blur-3xl"
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-              {/* Left Hero Copy */}
-              <div className="lg:col-span-6 space-y-6">
-                {/* Top Trust Line */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
-                  <Sparkles className="h-4 w-4 text-[#2563EB] shrink-0" />
-                  <span className="tabular-bengali">{copy.hero.topBadge}</span>
-                </div>
-
-                {/* Bold 2-Tone Headline */}
-                <h1 className="font-display text-[34px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.18] tracking-tight text-[#0F172A] text-balance">
-                  {copy.hero.headlinePrefix}{' '}
-                  <span className="text-[#2563EB]">{copy.hero.headlineHighlight}</span>
-                </h1>
-
-                {/* Subtitle */}
-                <p className="max-w-xl text-[15px] sm:text-base lg:text-[17px] leading-relaxed text-slate-600">
-                  {copy.hero.subtitle}
-                </p>
-
-                {/* 4 Crisp Checkmarks */}
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-5 gap-y-2.5">
-                  {copy.hero.checks.map((item) => (
-                    <div
-                      key={item}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E3A8A]"
-                    >
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-white">
-                        <Check className="h-3 w-3 stroke-[3]" />
-                      </span>
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Hero CTAs + Play Store Button */}
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setVideoModalOpen(true)}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#2563EB] px-6 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap"
-                  >
-                    <Play className="h-4 w-4 fill-white" />
-                    <span>{copy.hero.primaryCta}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('demo-form')}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3.5 text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{copy.hero.secondaryCta}</span>
-                    <ArrowRight className="h-4 w-4 text-[#2563EB]" />
-                  </button>
-
-                  <a
-                    href={DEENORA_CONTACT.playStoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={lang === 'bn' ? 'Google Play থেকে ডাউনলোড করুন' : 'Get it on Google Play'}
-                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#0F172A] px-5 py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-6 w-6 shrink-0"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill="#4285F4"
-                        d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.463.175-.886.46-1.2z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M17.278 8.515L13.793 12 3.61 1.814c.385-.343.954-.455 1.503-.143l12.165 6.844z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M21.028 10.625c.93.523.93 1.827 0 2.35l-3.75 2.11L13.793 12l3.485-3.485 3.75 2.11z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M13.793 12l3.485 3.485-12.165 6.844c-.549.312-1.118.2-1.503-.143L13.793 12z"
-                      />
-                    </svg>
-                    <span className="flex flex-col text-left leading-none">
-                      <span className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-300">
-                        {lang === 'bn' ? 'অ্যান্ড্রয়েড অ্যাপ' : 'GET IT ON'}
-                      </span>
-                      <span className="mt-0.5 font-display text-[14.5px] font-bold tracking-tight text-white">
-                        Google Play
-                      </span>
-                    </span>
-                  </a>
-                </div>
+          {/* Existing Hero Copy — preserved verbatim without redesigning text or buttons */}
+          <div className="relative z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pb-1 sm:pb-2">
+            <div className="mx-auto max-w-5xl text-center space-y-4 sm:space-y-5">
+              {/* Top Trust Line */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
+                <Sparkles className="h-4 w-4 text-[#2563EB] shrink-0" />
+                <span className="tabular-bengali">{copy.hero.topBadge}</span>
               </div>
 
-              {/* Right Hero Product & Campus Visual */}
-              <div className="lg:col-span-6">
-                <HeroProductVisual
-                  lang={lang}
-                  mottoLine1={copy.hero.mottoLine1}
-                  mottoLine2={copy.hero.mottoLine2}
-                />
+              {/* Bold 2-Tone Headline — larger commanding scale on desktop */}
+              <h1 className="font-display text-[32px] sm:text-[46px] lg:text-[62px] xl:text-[68px] font-bold leading-[1.14] tracking-tight text-[#0F172A] text-balance">
+                {copy.hero.headlinePrefix}{' '}
+                <span className="text-[#2563EB]">{copy.hero.headlineHighlight}</span>
+              </h1>
+
+              {/* Subtitle */}
+              <p className="mx-auto max-w-2xl text-[14.5px] sm:text-base lg:text-[17.5px] leading-relaxed text-slate-700">
+                {copy.hero.subtitle}
+              </p>
+
+              {/* 4 Crisp Checkmarks */}
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                {copy.hero.checks.map((item) => (
+                  <div
+                    key={item}
+                    className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#1E3A8A]"
+                  >
+                    <span className="flex h-4.5 w-4.5 sm:h-5 sm:w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-white">
+                      <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3 stroke-[3]" />
+                    </span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Hero CTAs + Play Store Button — single horizontal row on mobile & desktop */}
+              <div className="flex flex-row flex-nowrap items-center justify-center gap-1.5 sm:gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setVideoModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-full bg-[#2563EB] px-2.5 py-2.5 max-[359px]:px-2 max-[359px]:text-[10px] sm:px-6 sm:py-3.5 text-[11px] sm:text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <Play className="h-3 w-3 sm:h-4 sm:w-4 fill-white shrink-0" />
+                  <span>{copy.hero.primaryCta}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('demo-form')}
+                  className="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-blue-200 bg-white px-2.5 py-2.5 max-[359px]:px-2 max-[359px]:text-[10px] sm:px-6 sm:py-3.5 text-[11px] sm:text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>{copy.hero.secondaryCta}</span>
+                  <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 text-[#2563EB] shrink-0" />
+                </button>
+
+                <a
+                  href={DEENORA_CONTACT.playStoreUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={lang === 'bn' ? 'Google Play থেকে ডাউনলোড করুন' : 'Get it on Google Play'}
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#0F172A] px-2.5 py-1.5 max-[359px]:px-2 sm:px-5 sm:py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap shrink-0"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 sm:h-6 sm:w-6 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="#4285F4"
+                      d="M3.61 1.814L13.793 12 3.61 22.186a1.77 1.77 0 0 1-.46-1.2V3.014c0-.463.175-.886.46-1.2z"
+                    />
+                    <path
+                      fill="#34A853"
+                      d="M17.278 8.515L13.793 12 3.61 1.814c.385-.343.954-.455 1.503-.143l12.165 6.844z"
+                    />
+                    <path
+                      fill="#FBBC05"
+                      d="M21.028 10.625c.93.523.93 1.827 0 2.35l-3.75 2.11L13.793 12l3.485-3.485 3.75 2.11z"
+                    />
+                    <path
+                      fill="#EA4335"
+                      d="M13.793 12l3.485 3.485-12.165 6.844c-.549.312-1.118.2-1.503-.143L13.793 12z"
+                    />
+                  </svg>
+                  <span className="flex flex-col text-left leading-none">
+                    <span className="text-[7.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-slate-300">
+                      {lang === 'bn' ? 'অ্যান্ড্রয়েড অ্যাপ' : 'GET IT ON'}
+                    </span>
+                    <span className="mt-0.5 font-display text-[10.5px] sm:text-[14.5px] font-bold tracking-tight text-white">
+                      Google Play
+                    </span>
+                  </span>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Smooth Curved Wave Divider */}
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 leading-none">
+          {/* Full-Screen Edge-to-Edge Living 3D Diorama raised higher into the hero sky */}
+          <div className="relative z-10 w-full -mt-12 sm:-mt-20 lg:-mt-28 xl:-mt-32">
+            <BangladeshHeroDiorama heroSectionRef={heroSectionRef} />
+          </div>
+
+          {/* Smooth Curved Wave Divider seamlessly merging diorama bottom into the white page */}
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 leading-none">
             <svg
               viewBox="0 0 1440 84"
               fill="none"
               preserveAspectRatio="none"
-              className="h-10 sm:h-16 w-full"
+              className="h-8 sm:h-11 w-full"
               aria-hidden="true"
             >
               <path
-                d="M0 32C280 86 580 86 860 44C1120 5 1310 14 1440 36V84H0V32Z"
+                d="M0 48C320 84 640 84 960 56C1180 38 1340 44 1440 56V84H0V48Z"
                 fill="#FFFFFF"
               />
             </svg>
@@ -573,7 +572,7 @@ export function LandingPage({
         {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING BOTTOM OF HERO */}
         <section
           aria-label={lang === 'bn' ? 'প্রধান সুবিধাসমূহ' : 'Key highlights'}
-          className="relative z-20 -mt-12 sm:-mt-16 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+          className="relative z-30 -mt-6 sm:-mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
         >
           <div className="rounded-3xl border border-blue-100/90 bg-white p-3 sm:p-4 deenora-bridge-shadow">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-blue-100/70">
@@ -674,11 +673,15 @@ export function LandingPage({
                 ))}
               </div>
             </div>
+
+            {/* Unified 3D Interactive Bangladesh Network Map + Expandable Institutions Showcase */}
+            <BangladeshNetworkMap
+              lang={lang}
+              selectedDivision={selectedDivision}
+              onSelectDivision={setSelectedDivision}
+            />
           </div>
         </section>
-
-        {/* 4. PAGINATED & SEARCHABLE DIRECTORY — সম্মানিত প্রতিষ্ঠানসমূহ */}
-        <InstitutionsDirectory lang={lang} />
 
         {/* 5. DUAL-DEVICE REAL APP SCREENSHOT SHOWCASE + INTERACTIVE FEATURES */}
         <section
@@ -696,97 +699,116 @@ export function LandingPage({
               </p>
             </div>
 
-            {/* Real Dual-Device Screenshot Showcase (Desktop + Mobile Side-by-Side) + Self-Test Demo */}
+            {/* 3D Interactive Single-Device Showcase (3D Mobile Phone App Launcher ↔ 3D Desktop Monitor) + Self-Test Demo */}
             <SoftwareShowcase
               lang={lang}
               activeTab={activeFeatureTab}
               onTabChange={setActiveFeatureTab}
+              externalLaunchSignal={featureLaunchSignal}
             />
 
-            {/* Clickable 2x5 Feature Highlights Grid (Clicking jumps to that feature's live screenshots + SEO deep-link) */}
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-              {copy.features.items.map((feat) => {
-                const targetTabMap: Record<string, FeaturePreviewTab> = {
-                  'student-admission': 'students',
-                  attendance: 'attendance',
-                  'fees-due': 'accounting',
-                  'exam-result': 'results',
-                  communication: 'communication',
-                  'hifz-tracker': 'hifz',
-                  'hostel-mess': 'hostel',
-                  'question-bank': 'question-bank',
-                  'own-website': 'public-website',
-                  'cloud-backup': 'account',
-                };
-                const seoRouteMap: Partial<Record<string, SeoLandingRoute>> = {
-                  'student-admission': '/madrasa-management-software',
-                  attendance: '/school-coaching-software',
-                  'fees-due': '/madrasa-management-software',
-                  'exam-result': '/school-coaching-software',
-                  communication: '/voice-call-sms-whatsapp',
-                  'hifz-tracker': '/hifz-sabak-tracker',
-                  'hostel-mess': '/hostel-baburchi-management',
-                  'question-bank': '/question-bank-maker',
-                  'own-website': '/madrasa-management-software',
-                };
-                const targetTab = targetTabMap[feat.id] ?? 'dashboard';
-                const seoRoute = seoRouteMap[feat.id];
-                const isActiveCard = activeFeatureTab === targetTab;
+            {/* Dedicated Compact 3D Capability Overview & Detail Guides */}
+            <div className="mt-10 sm:mt-12">
+              <div className="mb-4 flex items-end justify-between gap-2">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[#0F172A]">
+                  {lang === 'bn' ? 'একনজরে মূল সুবিধাসমূহ' : 'Core Capabilities at a Glance'}
+                </h3>
+              </div>
 
-                return (
-                  <div
-                    key={feat.id}
-                    className={`group flex flex-col justify-between rounded-2xl border p-4 transition-all duration-150 ${
-                      isActiveCard
-                        ? 'border-[#2563EB] bg-[#EFF6FF]/70 deenora-card-shadow'
-                        : 'border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveFeatureTab(targetTab);
-                        scrollToSection('features');
-                      }}
-                      className="flex flex-col items-start text-left w-full cursor-pointer"
+              <div className="feature-3d-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                {copy.features.items.map((feat, idx) => {
+                  const targetTabMap: Record<string, FeaturePreviewTab> = {
+                    'student-admission': 'students',
+                    attendance: 'attendance',
+                    'fees-due': 'accounting',
+                    'exam-result': 'results',
+                    communication: 'communication',
+                    'hifz-tracker': 'hifz',
+                    'hostel-mess': 'hostel',
+                    'question-bank': 'question-bank',
+                    'own-website': 'public-website',
+                    'cloud-backup': 'account',
+                  };
+                  const seoRouteMap: Partial<Record<string, SeoLandingRoute>> = {
+                    'student-admission': '/madrasa-management-software',
+                    attendance: '/school-coaching-software',
+                    'fees-due': '/madrasa-management-software',
+                    'exam-result': '/school-coaching-software',
+                    communication: '/voice-call-sms-whatsapp',
+                    'hifz-tracker': '/hifz-sabak-tracker',
+                    'hostel-mess': '/hostel-baburchi-management',
+                    'question-bank': '/question-bank-maker',
+                    'own-website': '/madrasa-management-software',
+                  };
+                  const targetTab = targetTabMap[feat.id] ?? 'dashboard';
+                  const seoRoute = seoRouteMap[feat.id];
+                  const isActiveCard = activeFeatureTab === targetTab;
+                  const cardIndex =
+                    lang === 'bn'
+                      ? toBnDigits(idx + 1).padStart(2, '০')
+                      : String(idx + 1).padStart(2, '0');
+
+                  return (
+                    <div
+                      key={feat.id}
+                      className={`feature-3d-card group flex flex-col justify-between rounded-2xl border p-4 ${
+                        isActiveCard
+                          ? 'border-[#2563EB] bg-gradient-to-b from-[#EFF6FF]/90 to-white ring-1 ring-[#2563EB]/20 deenora-card-shadow'
+                          : 'border-blue-100/90 bg-white deenora-card-shadow hover:border-blue-300'
+                      }`}
                     >
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                          isActiveCard
-                            ? 'bg-[#2563EB] text-white'
-                            : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
-                        }`}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveFeatureTab(targetTab);
+                          setFeatureLaunchSignal((n) => n + 1);
+                          scrollToSection('features-stage');
+                        }}
+                        className="flex flex-col items-start text-left w-full cursor-pointer"
                       >
-                        <FeatureIcon icon={feat.icon} />
-                      </div>
-                      <h3 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
-                        {feat.title}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                        {feat.description}
-                      </p>
-                    </button>
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <div
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                              isActiveCard
+                                ? 'bg-[#2563EB] text-white shadow-sm shadow-blue-600/25'
+                                : 'bg-[#EFF6FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white'
+                            }`}
+                          >
+                            <FeatureIcon icon={feat.icon} />
+                          </div>
+                          <span className="font-mono text-[11px] font-bold text-slate-400 tabular-bengali">
+                            {cardIndex}
+                          </span>
+                        </div>
+                        <h4 className="mt-3 font-display text-[14.5px] font-bold text-[#0F172A] leading-snug">
+                          {feat.title}
+                        </h4>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          {feat.description}
+                        </p>
+                      </button>
 
-                    {seoRoute && (
-                      <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
-                        <a
-                          href={seoRoute}
-                          onClick={(e) => {
-                            if (onNavigate) {
-                              e.preventDefault();
-                              onNavigate(seoRoute);
-                            }
-                          }}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-                        >
-                          <span>{lang === 'bn' ? 'বিস্তারিত দেখুন' : 'Learn more'}</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                      {seoRoute && (
+                        <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
+                          <a
+                            href={seoRoute}
+                            onClick={(e) => {
+                              if (onNavigate) {
+                                e.preventDefault();
+                                onNavigate(seoRoute);
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
+                          >
+                            <span>{lang === 'bn' ? 'বিস্তারিত দেখুন' : 'Learn more'}</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>

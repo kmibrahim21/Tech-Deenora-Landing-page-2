@@ -1,20 +1,34 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Building2,
   ChevronLeft,
   ChevronRight,
+  MapPin,
   Search,
   X,
 } from 'lucide-react';
 import {
-  DEENORA_INSTITUTIONS,
   type DeenoraInstitution,
   type InstitutionCategory,
 } from '../../data/institutions';
+import {
+  BANGLADESH_DIVISIONS,
+  DIVISION_BY_ID,
+  getInstitutionsForDivision,
+  type BangladeshDivisionId,
+} from '../../data/bangladeshDivisions';
 import { type Language } from '../../data/landingContent';
 
 interface InstitutionsDirectoryProps {
   lang: Language;
+  selectedDivision?: 'all' | BangladeshDivisionId;
+  onSelectDivision?: (division: 'all' | BangladeshDivisionId) => void;
+  /** Controlled search query when embedded inside the unified 3D Map section */
+  query?: string;
+  onQueryChange?: (next: string) => void;
+  /** Render as an embedded expandable panel inside the unified map section */
+  embedded?: boolean;
+  onCollapse?: () => void;
 }
 
 const ITEMS_PER_PAGE = 12;
@@ -169,15 +183,45 @@ function buildPageList(current: number, total: number): (number | 'ellipsis')[] 
   return pages;
 }
 
-export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
+export function InstitutionsDirectory({
+  lang,
+  selectedDivision,
+  onSelectDivision,
+  query: controlledQuery,
+  onQueryChange,
+  embedded = false,
+  onCollapse,
+}: InstitutionsDirectoryProps) {
   const isBn = lang === 'bn';
-  const [query, setQuery] = useState('');
+  const [internalQuery, setInternalQuery] = useState('');
   const [category, setCategory] = useState<'all' | InstitutionCategory>('all');
+  const [internalDivision, setInternalDivision] = useState<'all' | BangladeshDivisionId>('all');
   const [currentPage, setCurrentPage] = useState(1);
 
+  const query = controlledQuery ?? internalQuery;
+  const setQuery = (next: string) => {
+    setInternalQuery(next);
+    onQueryChange?.(next);
+  };
+
+  const activeDivision = selectedDivision ?? internalDivision;
+  const updateDivision = (next: 'all' | BangladeshDivisionId) => {
+    setInternalDivision(next);
+    onSelectDivision?.(next);
+    setCurrentPage(1);
+  };
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeDivision, query]);
+
+  const activeDivisionMeta =
+    activeDivision !== 'all' ? DIVISION_BY_ID[activeDivision] : null;
+
   const filteredInstitutions = useMemo(() => {
+    const baseList = getInstitutionsForDivision(activeDivision);
     const q = query.trim().toLowerCase();
-    return DEENORA_INSTITUTIONS.filter((inst) => {
+    return baseList.filter((inst) => {
       if (category !== 'all' && inst.type !== category) return false;
       if (!q) return true;
       return (
@@ -185,7 +229,7 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
         inst.address.toLowerCase().includes(q)
       );
     });
-  }, [query, category]);
+  }, [activeDivision, query, category]);
 
   const totalPages = Math.max(1, Math.ceil(filteredInstitutions.length / ITEMS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -200,7 +244,8 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
   const handlePageChange = (nextPage: number) => {
     const clamped = Math.max(1, Math.min(totalPages, nextPage));
     setCurrentPage(clamped);
-    const el = document.getElementById('institutions');
+    const targetId = embedded ? 'institutions-results' : 'institutions';
+    const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -223,13 +268,58 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
   const rangeStart = filteredInstitutions.length === 0 ? 0 : (safePage - 1) * ITEMS_PER_PAGE + 1;
   const rangeEnd = Math.min(safePage * ITEMS_PER_PAGE, filteredInstitutions.length);
 
-  return (
-    <section
-      id="institutions"
-      className="border-y border-blue-100/80 bg-[#F8FBFF] py-16 sm:py-20"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header + Total Count Summary */}
+  const bodyContent = (
+    <>
+      {embedded ? (
+        /* Compact Embedded Header inside Unified 3D Map Section */
+        <div
+          id="institutions-results"
+          className="scroll-mt-24 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-6 border-t border-blue-100/90"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-blue-200/80 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-2xs tabular-bengali">
+              <Building2 className="h-4 w-4 text-[#2563EB] shrink-0" />
+              <span>
+                {activeDivisionMeta
+                  ? isBn
+                    ? `${activeDivisionMeta.nameBn}: ${formatNumber(rangeStart, lang)}–${formatNumber(rangeEnd, lang)} (মোট ${formatNumber(filteredInstitutions.length, lang)}টি)`
+                    : `${activeDivisionMeta.nameEn}: ${rangeStart}–${rangeEnd} of ${filteredInstitutions.length}`
+                  : isBn
+                    ? `সম্মানিত প্রতিষ্ঠানসমূহ: ${formatNumber(rangeStart, lang)}–${formatNumber(rangeEnd, lang)} (মোট ${formatNumber(filteredInstitutions.length, lang)}টি তালিকাভুক্ত)`
+                    : `Institutions: Showing ${rangeStart}–${rangeEnd} of ${filteredInstitutions.length}`}
+              </span>
+            </div>
+
+            {activeDivisionMeta && (
+              <button
+                type="button"
+                onClick={() => updateDivision('all')}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-2xs hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+              >
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {isBn
+                    ? `বিভাগ: ${activeDivisionMeta.shortBn}`
+                    : `Division: ${activeDivisionMeta.shortEn}`}
+                </span>
+                <X className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            )}
+          </div>
+
+          {onCollapse && (
+            <button
+              type="button"
+              onClick={onCollapse}
+              className="self-start sm:self-auto inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-[#0F172A] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>{isBn ? 'তালিকা লুকান' : 'Hide List'}</span>
+            </button>
+          )}
+        </div>
+      ) : (
+        /* Standalone Header + Total Count Summary */
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs sm:text-sm font-bold text-[#2563EB]">
             {isBn ? 'সক্রিয় শিক্ষাপ্রতিষ্ঠান ডিরেক্টরি' : 'Active Institution Directory'}
@@ -243,19 +333,42 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
               : 'Madrasahs, schools, kindergartens, and coaching centers across Bangladesh running on Deenora daily'}
           </p>
 
-          {/* Total Count Badge */}
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-blue-200/80 bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs tabular-bengali">
-            <Building2 className="h-4 w-4 text-[#2563EB] shrink-0" />
-            <span>
-              {isBn
-                ? `মোট ৪৯২+ প্রতিষ্ঠানের মধ্যে ${formatNumber(rangeStart, lang)}–${formatNumber(rangeEnd, lang)} দেখানো হচ্ছে (${formatNumber(filteredInstitutions.length, lang)}টি তালিকাভুক্ত)`
-                : `Showing ${rangeStart}–${rangeEnd} of ${filteredInstitutions.length} listed from 492+ institutions`}
-            </span>
+          {/* Total Count Badge + Active Division Filter Pill */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-blue-200/80 bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs tabular-bengali">
+              <Building2 className="h-4 w-4 text-[#2563EB] shrink-0" />
+              <span>
+                {activeDivisionMeta
+                  ? isBn
+                    ? `${activeDivisionMeta.nameBn}: ${formatNumber(rangeStart, lang)}–${formatNumber(rangeEnd, lang)} দেখানো হচ্ছে (মোট ${formatNumber(filteredInstitutions.length, lang)}টি)`
+                    : `${activeDivisionMeta.nameEn}: Showing ${rangeStart}–${rangeEnd} of ${filteredInstitutions.length}`
+                  : isBn
+                    ? `মোট ৪৯২+ প্রতিষ্ঠানের মধ্যে ${formatNumber(rangeStart, lang)}–${formatNumber(rangeEnd, lang)} দেখানো হচ্ছে (${formatNumber(filteredInstitutions.length, lang)}টি তালিকাভুক্ত)`
+                    : `Showing ${rangeStart}–${rangeEnd} of ${filteredInstitutions.length} listed from 492+ institutions`}
+              </span>
+            </div>
+
+            {activeDivisionMeta && (
+              <button
+                type="button"
+                onClick={() => updateDivision('all')}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-[#1D4ED8] transition-colors cursor-pointer"
+              >
+                <MapPin className="h-3.5 w-3.5 shrink-0" />
+                <span>
+                  {isBn
+                    ? `বিভাগ: ${activeDivisionMeta.shortBn}`
+                    : `Division: ${activeDivisionMeta.shortEn}`}
+                </span>
+                <X className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            )}
           </div>
         </div>
+      )}
 
-        {/* Live Search Bar & Category Filters */}
-        <div className="mt-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5 rounded-2xl border border-blue-100/90 bg-white p-3.5 deenora-card-shadow">
+      {/* Live Search Bar & Category Filters */}
+      <div className={`${embedded ? 'mt-4' : 'mt-8'} flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5 rounded-2xl border border-blue-100/90 bg-white p-3.5 deenora-card-shadow`}>
           <div className="relative flex-1">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-500"
@@ -321,6 +434,41 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
           </div>
         </div>
 
+        {/* Division Quick Filter Bar synced with the Bangladesh Network Map */}
+        <div
+          className="mt-3.5 flex items-center gap-1.5 overflow-x-auto pb-1"
+          aria-label={isBn ? 'বিভাগ অনুযায়ী ফিল্টার' : 'Filter by division'}
+        >
+          <button
+            type="button"
+            onClick={() => updateDivision('all')}
+            className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+              activeDivision === 'all'
+                ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-2xs'
+                : 'border-blue-100 bg-white text-slate-600 hover:border-blue-300 hover:text-[#1E3A8A]'
+            }`}
+          >
+            {isBn ? 'সকল বিভাগ' : 'All Divisions'}
+          </button>
+          {BANGLADESH_DIVISIONS.map((div) => {
+            const isSelected = activeDivision === div.id;
+            return (
+              <button
+                key={div.id}
+                type="button"
+                onClick={() => updateDivision(div.id)}
+                className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+                  isSelected
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white shadow-2xs'
+                    : 'border-blue-100 bg-white text-slate-600 hover:border-blue-300 hover:text-[#1E3A8A]'
+                }`}
+              >
+                {isBn ? div.shortBn : div.shortEn}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Centered Vertical Showcase Card Grid (2 cols on mobile, 3–4 cols on desktop · 12 per page) */}
         {paginatedItems.length > 0 ? (
           <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
@@ -364,7 +512,7 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
               onClick={() => {
                 setQuery('');
                 setCategory('all');
-                setCurrentPage(1);
+                updateDivision('all');
               }}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer"
             >
@@ -436,7 +584,19 @@ export function InstitutionsDirectory({ lang }: InstitutionsDirectoryProps) {
             </div>
           </nav>
         )}
-      </div>
+    </>
+  );
+
+  if (embedded) {
+    return <div className="mt-6">{bodyContent}</div>;
+  }
+
+  return (
+    <section
+      id="institutions"
+      className="border-y border-blue-100/80 bg-[#F8FBFF] py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{bodyContent}</div>
     </section>
   );
 }

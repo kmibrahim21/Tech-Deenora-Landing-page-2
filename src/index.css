@@ -70,11 +70,332 @@
   animation-play-state: paused;
 }
 
+/* Subtle Bangladesh riverine hero scenic animations (compositor-only) */
+@keyframes bangla-boat-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, -2px, 0);
+  }
+}
+
+@keyframes bangla-boat-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-20px, -1.5px, 0);
+  }
+}
+
+@keyframes bangla-water-shimmer {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(10px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bangla-cloud-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -2px, 0);
+  }
+}
+
+@keyframes bangla-birds-glide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -4px, 0);
+  }
+}
+
+@keyframes bangla-reed-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+.bangla-boat-drift {
+  animation: bangla-boat-drift 16s ease-in-out infinite;
+}
+
+.bangla-boat-drift-reverse {
+  animation: bangla-boat-drift-reverse 20s ease-in-out infinite;
+}
+
+.bangla-water-shimmer {
+  animation: bangla-water-shimmer 7s ease-in-out infinite;
+}
+
+.bangla-cloud-slow {
+  animation: bangla-cloud-float 24s ease-in-out infinite;
+}
+
+.bangla-cloud-medium {
+  animation: bangla-cloud-float 18s ease-in-out infinite reverse;
+}
+
+.bangla-birds-glide {
+  animation: bangla-birds-glide 14s ease-in-out infinite;
+}
+
+.bangla-reed-sway {
+  animation: bangla-reed-sway 5.5s ease-in-out infinite;
+}
+
+.bangla-hero-copy-veil {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 94%);
+}
+
+/* Living 3D Hero Diorama GPU-composited stage & transform pivots */
+.diorama-stage {
+  contain: layout paint style;
+}
+
+.diorama-sky-blend {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 11%,
+    rgba(0, 0, 0, 0.9) 21%,
+    #000 28%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 11%,
+    rgba(0, 0, 0, 0.9) 21%,
+    #000 28%,
+    #000 100%
+  );
+}
+
+.diorama-pan-frame {
+  will-change: transform;
+}
+
+.diorama-tilt-root {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: scale3d(1.06, 1.06, 1);
+}
+
+.diorama-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.diorama-origin-large-boat {
+  transform-origin: 32% 80%;
+}
+
+.diorama-origin-small-boat {
+  transform-origin: 57% 76%;
+}
+
+.diorama-origin-top-leaves {
+  transform-origin: 0% 0%;
+}
+
+.diorama-origin-right-palm {
+  transform-origin: 97% 68%;
+}
+
+.diorama-origin-mangrove {
+  transform-origin: 62% 65%;
+}
+
+/* Interactive Bangladesh Network Map animated cloud connection pulses */
+@keyframes bangla-net-flow {
+  0% {
+    stroke-dashoffset: 156;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bangla-net-flow {
+  animation: bangla-net-flow 3.8s linear infinite;
+}
+
+.bangla-net-paused {
+  animation-play-state: paused;
+}
+
+/* 3D Isometric Extruded Bangladesh Network Map */
+.bd-map-3d-stage {
+  perspective: 1100px;
+}
+
+.bd-map-3d-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(22deg) rotateZ(-3deg);
+  will-change: transform;
+}
+
+.bd-div-3d-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+  will-change: transform;
+}
+
+.bd-div-3d-lifted {
+  transform: translate3d(0, -10px, 0);
+}
+
+/* 3D Interactive Device Showcase Stage (Mobile Smartphone & Desktop Monitor) */
+.device-3d-stage {
+  perspective: 1300px;
+}
+
+.device-3d-chassis {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: rotateX(3deg) rotateY(-5deg);
+}
+
+.phone-3d-shell {
+  box-shadow:
+    -1px 1px 0 0 rgba(148, 163, 184, 0.42),
+    -2.5px 3px 0 0 #1e293b,
+    -4.5px 5.5px 0 0 #0f172a,
+    -12px 22px 40px -14px rgba(15, 23, 42, 0.30),
+    0 14px 30px -12px rgba(37, 99, 235, 0.18);
+}
+
+.desktop-3d-shell {
+  box-shadow:
+    0 1.5px 0 0 rgba(148, 163, 184, 0.32),
+    0 4.5px 0 0 #1e293b,
+    0 7.5px 0 0 #0f172a,
+    0 24px 48px -18px rgba(15, 23, 42, 0.30),
+    0 14px 30px -14px rgba(37, 99, 235, 0.16);
+}
+
+@keyframes app-float-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes launcher-zoom-back {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes device-morph-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-app-float-in {
+  animation: app-float-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-launcher-zoom-back {
+  animation: launcher-zoom-back 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-device-morph-in {
+  animation: device-morph-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Compact 3D Feature Highlights Cards */
+.feature-3d-grid {
+  perspective: 1100px;
+}
+
+.feature-3d-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+.feature-3d-card:hover {
+  transform: translate3d(0, -5px, 12px) rotateX(3deg);
+  box-shadow:
+    0 18px 34px -14px rgba(37, 99, 235, 0.22),
+    0 6px 14px -6px rgba(15, 23, 42, 0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
+  }
+
+  .bangla-boat-drift,
+  .bangla-boat-drift-reverse,
+  .bangla-water-shimmer,
+  .bangla-cloud-slow,
+  .bangla-cloud-medium,
+  .bangla-birds-glide,
+  .bangla-reed-sway,
+  .bangla-net-flow,
+  .animate-app-float-in,
+  .animate-launcher-zoom-back,
+  .animate-device-morph-in {
+    animation: none;
+  }
+
+  .diorama-tilt-root {
+    transform: none;
+  }
+
+  .bd-map-3d-plane {
+    transform: rotateX(18deg) rotateZ(-2deg);
+  }
+
+  .bd-div-3d-lift,
+  .feature-3d-card {
+    transition: none;
+  }
+
+  .device-3d-chassis,
+  .feature-3d-card:hover {
+    transform: none;
   }
 }
