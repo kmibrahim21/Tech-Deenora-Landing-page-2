@@ -22,7 +22,6 @@ import {
   ScanFace,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Users,
   Utensils,
   Wallet,
@@ -280,7 +279,10 @@ export function SeoLandingPage({
 
             <div className="max-w-4xl space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/95 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
-                <Sparkles className="h-4 w-4 text-[#2563EB] shrink-0" />
+                <span
+                  className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
+                  aria-hidden="true"
+                />
                 <span className="tabular-bengali">{isBn ? page.badgeBn : page.badgeEn}</span>
               </div>
 

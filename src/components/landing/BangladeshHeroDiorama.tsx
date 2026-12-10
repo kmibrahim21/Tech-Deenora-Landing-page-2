@@ -4,7 +4,7 @@ import {
   type DioramaLayerUrls,
 } from './diorama/prepareDioramaLayers';
 
-const HERO_ARTWORK_SRC = '/assets/aistudio/image_b0985c02.png';
+const HERO_ARTWORK_SRC = '/assets/aistudio/hero-bangladesh-diorama.webp';
 
 interface BangladeshHeroDioramaProps {
   /** Ref to the parent hero section so mouse movement anywhere over the hero drives 3D tilt */
@@ -13,18 +13,13 @@ interface BangladeshHeroDioramaProps {
 }
 
 /**
- * Living 3D Diorama Hero Artwork built directly from `/assets/aistudio/image_b0985c02.png`.
+ * Living 3D Diorama Hero Artwork built directly from `/assets/aistudio/hero-bangladesh-diorama.webp`.
  *
- * - Separates the exact attached artwork into clean, ghost-free depth layers via one-time
- *   client-side Canvas processing (with seamless water/sky synthesis behind moving boats & tower).
- * - Runs a single 60fps requestAnimationFrame loop animating ONLY transform & opacity:
- *   - Autonomous boat glide + gentle water bob/rock (boatman + pole + hull locked as one group)
- *   - Opposite-direction small boat drift
- *   - Slow drifting clouds, sunlit river ripples, gentle sea-beach surf waves, swaying foliage
- *   - Smooth lerped 3D mouse parallax tilt on desktop + differential scroll depth separation
- *   - Un-squeezed responsive mobile crop with slow automatic pan keeping fort, boat & parliament visible
- * - Pauses automatically when off-screen (IntersectionObserver) or tab hidden.
- * - Shows crisp still reference image when `prefers-reduced-motion: reduce` is enabled.
+ * - Renders an instant, crisp WebP LCP hero image (< 250 KB) with explicit 1800x600 dimensions.
+ * - On desktop fine-pointer devices without reduced motion, asynchronously extracts depth layers
+ *   during idle time for smooth 60fps river/boat/cloud parallax.
+ * - On mobile / touch / reduced-motion viewports, skips heavy main-thread Canvas pixel slicing
+ *   and renders the single lightweight WebP panorama directly.
  */
 export function BangladeshHeroDiorama({
   heroSectionRef,
@@ -54,31 +49,43 @@ export function BangladeshHeroDiorama({
   const topLeftLeavesRef = useRef<HTMLImageElement | null>(null);
 
   const [layers, setLayers] = useState<DioramaLayerUrls | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [disableLayeredEngine, setDisableLayeredEngine] = useState(true);
 
-  // 1. Track prefers-reduced-motion preference safely on client
+  // 1. Track prefers-reduced-motion and mobile/touch viewports safely on client
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReducedMotion(mq.matches);
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarseMq = window.matchMedia('(pointer: coarse)');
+    const sync = () => {
+      const shouldDisable =
+        reducedMq.matches || coarseMq.matches || window.innerWidth < 768;
+      setDisableLayeredEngine(shouldDisable);
+    };
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    reducedMq.addEventListener('change', sync);
+    coarseMq.addEventListener('change', sync);
+    window.addEventListener('resize', sync, { passive: true });
+    return () => {
+      reducedMq.removeEventListener('change', sync);
+      coarseMq.removeEventListener('change', sync);
+      window.removeEventListener('resize', sync);
+    };
   }, []);
 
-  // 2. Load the exact attached artwork once and extract crisp feathered diorama layers
+  // 2. On desktop, asynchronously extract crisp feathered diorama layers once idle
   useEffect(() => {
-    if (reducedMotion || typeof window === 'undefined') {
+    if (disableLayeredEngine || typeof window === 'undefined') {
       setLayers(null);
       return;
     }
 
     let cancelled = false;
     let activeUrls: DioramaLayerUrls | null = null;
+    let idleCallbackId: number | null = null;
+    let timeoutId: number | null = null;
 
     const img = new Image();
     img.decoding = 'async';
-    img.src = HERO_ARTWORK_SRC;
 
     const handleLoad = async () => {
       try {
@@ -87,31 +94,65 @@ export function BangladeshHeroDiorama({
           prepared.dispose();
           return;
         }
+        const allValid = Boolean(
+          prepared.skyBackplate &&
+            prepared.cloudsOverlay &&
+            prepared.midHorizon &&
+            prepared.mangrovesBeach &&
+            prepared.mangroveCanopy &&
+            prepared.riverClean &&
+            prepared.smallBoat &&
+            prepared.largeBoat &&
+            prepared.foregroundVillage &&
+            prepared.rightPalmCanopy &&
+            prepared.bottomLeftHyacinth &&
+            prepared.topLeftLeaves
+        );
+        if (!allValid) {
+          prepared.dispose();
+          return;
+        }
         activeUrls = prepared;
         setLayers(prepared);
       } catch {
-        // Gracefully remain on the crisp still reference image if canvas extraction fails
+        // Gracefully remain on the crisp still WebP hero image if canvas extraction fails
       }
     };
 
-    if (img.complete && img.naturalWidth > 0) {
-      void handleLoad();
+    const startLoad = () => {
+      if (cancelled) return;
+      img.src = HERO_ARTWORK_SRC;
+      if (img.complete && img.naturalWidth > 0) {
+        void handleLoad();
+      } else {
+        img.addEventListener('load', handleLoad, { once: true });
+      }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleCallbackId = window.requestIdleCallback(startLoad, { timeout: 350 });
     } else {
-      img.addEventListener('load', handleLoad, { once: true });
+      timeoutId = window.setTimeout(startLoad, 80);
     }
 
     return () => {
       cancelled = true;
+      if (idleCallbackId !== null && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
       img.removeEventListener('load', handleLoad);
       if (activeUrls) {
         activeUrls.dispose();
       }
     };
-  }, [reducedMotion]);
+  }, [disableLayeredEngine]);
 
-  // 3. Single 60fps requestAnimationFrame diorama engine (mouse tilt + scroll parallax + living motion + mobile pan)
+  // 3. Single 60fps requestAnimationFrame diorama engine (desktop only when layers are active)
   useEffect(() => {
-    if (!layers || reducedMotion || typeof window === 'undefined') return;
+    if (!layers || disableLayeredEngine || typeof window === 'undefined') return;
 
     const stageEl = stageRef.current;
     if (!stageEl) return;
@@ -389,7 +430,7 @@ export function BangladeshHeroDiorama({
       window.removeEventListener('resize', updateModeAndScroll);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [layers, reducedMotion, heroSectionRef]);
+  }, [layers, disableLayeredEngine, heroSectionRef]);
 
   return (
     <div
@@ -405,25 +446,29 @@ export function BangladeshHeroDiorama({
           ref={tiltRootRef}
           className="diorama-tilt-root relative h-full w-full"
         >
-          {/* Instant SSR / LCP & prefers-reduced-motion fallback: exact attached artwork */}
-          {(!layers || reducedMotion) && (
+          {/* Instant SSR / LCP & mobile/reduced-motion image: optimized < 250 KB WebP */}
+          {(!layers || disableLayeredEngine) && (
             <img
               src={HERO_ARTWORK_SRC}
               alt={altText}
+              width={1800}
+              height={600}
               decoding="async"
               fetchPriority="high"
               className="diorama-layer h-full w-full object-cover object-[38%_50%] lg:object-center"
             />
           )}
 
-          {/* Multi-layer Living 3D Diorama derived cleanly from /assets/aistudio/image_b0985c02.png */}
-          {layers && !reducedMotion && (
+          {/* Multi-layer Living 3D Diorama (desktop fine-pointer only) */}
+          {layers && !disableLayeredEngine && (
             <>
               {/* Layer 0: Seamless Sky & Boat-Free Backplate (depth 0.14) */}
               <img
                 ref={skyRef}
                 src={layers.skyBackplate}
                 alt={altText}
+                width={1800}
+                height={600}
                 draggable={false}
                 className="diorama-layer"
               />
@@ -433,6 +478,8 @@ export function BangladeshHeroDiorama({
                 ref={cloudsRef}
                 src={layers.cloudsOverlay}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer opacity-65"
@@ -462,6 +509,8 @@ export function BangladeshHeroDiorama({
                 ref={midHorizonRef}
                 src={layers.midHorizon}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer"
@@ -472,6 +521,8 @@ export function BangladeshHeroDiorama({
                 ref={mangrovesBeachRef}
                 src={layers.mangrovesBeach}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer"
@@ -482,6 +533,8 @@ export function BangladeshHeroDiorama({
                 ref={mangroveCanopyRef}
                 src={layers.mangroveCanopy}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer diorama-origin-mangrove"
@@ -540,6 +593,8 @@ export function BangladeshHeroDiorama({
                 ref={riverRef}
                 src={layers.riverClean}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer"
@@ -593,6 +648,8 @@ export function BangladeshHeroDiorama({
                 ref={smallBoatRef}
                 src={layers.smallBoat}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer diorama-origin-small-boat"
@@ -603,6 +660,8 @@ export function BangladeshHeroDiorama({
                 ref={largeBoatRef}
                 src={layers.largeBoat}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer diorama-origin-large-boat"
@@ -613,6 +672,8 @@ export function BangladeshHeroDiorama({
                 ref={villageRef}
                 src={layers.foregroundVillage}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer"
@@ -623,6 +684,8 @@ export function BangladeshHeroDiorama({
                 ref={rightPalmRef}
                 src={layers.rightPalmCanopy}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer diorama-origin-right-palm"
@@ -633,6 +696,8 @@ export function BangladeshHeroDiorama({
                 ref={bottomLeftHyacinthRef}
                 src={layers.bottomLeftHyacinth}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer"
@@ -643,6 +708,8 @@ export function BangladeshHeroDiorama({
                 ref={topLeftLeavesRef}
                 src={layers.topLeftLeaves}
                 alt=""
+                width={1800}
+                height={600}
                 aria-hidden="true"
                 draggable={false}
                 className="diorama-layer diorama-origin-top-leaves"

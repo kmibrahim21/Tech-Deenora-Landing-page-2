@@ -321,7 +321,6 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       { id: 'institutions', label: 'প্রতিষ্ঠানসমূহ' },
       { id: 'blog', label: 'ব্লগ' },
       { id: 'demo-form', label: 'যোগাযোগ' },
-      { id: 'privacy', label: 'প্রাইভেসি পলিসি' },
     ],
     ctaDemo: 'লাইভ ডেমো দেখুন',
     ctaLogin: 'লগইন',
@@ -409,7 +408,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
           accent: 'bg-blue-50 text-blue-600',
         },
         {
-          value: '১০০K+',
+          value: '১ লক্ষ+',
           label: 'নিয়মিত শিক্ষার্থী পরিচালিত',
           icon: 'users',
           accent: 'bg-emerald-50 text-emerald-600',
@@ -683,7 +682,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
     },
     demoFaq: {
       kicker: 'লাইভ ডেমো ও জিজ্ঞাসা',
-      title: 'ডেমো দেখতে এখানে লগইন করুন',
+      title: 'সাধারণ প্রশ্নোত্তর ও ফ্রি লাইভ ডেমো',
       subtitle:
         'কোনো ফর্ম পূরণ ছাড়াই সরাসরি Google Play অ্যাপ অথবা ওয়েব অ্যাপে লগইন করে দ্বীনোরার সম্পূর্ণ সিস্টেম দেখে নিন। যেকোনো প্রশ্ন থাকলে জানাবেন।',
       faqTitle: 'সাধারণ জিজ্ঞাসাসমূহ (FAQ)',
@@ -846,7 +845,6 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
       { id: 'institutions', label: 'Institutions' },
       { id: 'blog', label: 'Blog' },
       { id: 'demo-form', label: 'Contact' },
-      { id: 'privacy', label: 'Privacy Policy' },
     ],
     ctaDemo: 'Try Live Demo',
     ctaLogin: 'Login',
@@ -1208,7 +1206,7 @@ export const LANDING_CONTENT: Record<Language, LandingCopy> = {
     },
     demoFaq: {
       kicker: 'Live Demo & FAQ',
-      title: 'Log In Here to Try the Live Demo',
+      title: 'Common Questions & Free Live Demo',
       subtitle:
         'No form needed—sign in directly via the Google Play app or web portal to explore all Deenora features. Let us know if you have any questions.',
       faqTitle: 'Frequently Asked Questions',

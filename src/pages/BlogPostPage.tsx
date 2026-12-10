@@ -12,7 +12,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
   User,
 } from 'lucide-react';
 import { DEENORA_CONTACT, LANDING_CONTENT, type Language } from '../data/landingContent';
@@ -435,8 +434,11 @@ export function BlogPostPage({
             {/* 5. BOTTOM CONVERSION CTA BOX */}
             <div className="mt-10 relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E3A8A] p-6 sm:p-9 text-white shadow-xl shadow-blue-900/20">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
-                  <Sparkles className="h-3.5 w-3.5" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
+                  <span
+                    className="h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>
                     {isBn
                       ? 'মাত্র ৫০৳/মাস থেকে শুরু · ফ্রি লাইভ ডেমো'

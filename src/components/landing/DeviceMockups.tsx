@@ -304,96 +304,17 @@ export function CampusVideoThumbnail({
       aria-label={videoTitle}
       className="group relative block w-full overflow-hidden rounded-3xl border border-blue-100 bg-[#0F172A] text-left deenora-hero-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 cursor-pointer"
     >
-      {/* Crisp Illustrated Bangladeshi Madrasah / Campus Architecture Scene */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <svg
-          viewBox="0 0 640 400"
-          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-          preserveAspectRatio="xMidYMid slice"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="skyBackdrop" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#60A5FA" />
-              <stop offset="52%" stopColor="#BFDBFE" />
-              <stop offset="100%" stopColor="#EFF6FF" />
-            </linearGradient>
-            <linearGradient id="lawnGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#16A34A" />
-              <stop offset="100%" stopColor="#15803D" />
-            </linearGradient>
-            <linearGradient id="buildingGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#E2E8F0" />
-            </linearGradient>
-            <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2563EB" />
-              <stop offset="100%" stopColor="#1E3A8A" />
-            </linearGradient>
-          </defs>
-
-          {/* Sky & soft clouds */}
-          <rect width="640" height="400" fill="url(#skyBackdrop)" />
-          <ellipse cx="120" cy="76" rx="68" ry="20" fill="#FFFFFF" fillOpacity="0.65" />
-          <ellipse cx="520" cy="64" rx="76" ry="22" fill="#FFFFFF" fillOpacity="0.58" />
-
-          {/* Background greenery trees */}
-          <circle cx="62" cy="242" r="56" fill="#15803D" />
-          <circle cx="108" cy="252" r="44" fill="#16A34A" />
-          <circle cx="578" cy="242" r="58" fill="#15803D" />
-          <circle cx="534" cy="254" r="46" fill="#16A34A" />
-
-          {/* Main 2-story Campus Building */}
-          <rect x="96" y="160" width="448" height="148" rx="6" fill="url(#buildingGrad)" />
-          {/* Cornice band */}
-          <rect x="88" y="152" width="464" height="14" rx="4" fill="#CBD5E1" />
-          <rect x="96" y="228" width="448" height="7" fill="#DBEAFE" />
-
-          {/* Central Dome with Clean Islamic Crescent Moon Finial */}
-          <path d="M250 152C250 106 282 76 320 62C358 76 390 106 390 152H250Z" fill="url(#domeGrad)" />
-          <path d="M320 62V50" stroke="#1E3A8A" strokeWidth="3" strokeLinecap="round" />
-          <path
-            d="M325 36.8C320.2 37.1 316.9 40.4 317.2 44.5C317.5 48.4 321 51.2 325.2 50.8C322 49.3 320.4 46.6 320.6 43.7C320.8 40.7 322.4 38.2 325 36.8Z"
-            fill="#1E3A8A"
-          />
-
-          {/* Left & right small domes with clean spire finials */}
-          <path d="M148 152C148 128 164 114 182 108C200 114 216 128 216 152H148Z" fill="#3B82F6" />
-          <path d="M182 108V99" stroke="#1E40AF" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="182" cy="97" r="2.6" fill="#1E40AF" />
-
-          <path d="M424 152C424 128 440 114 458 108C476 114 492 128 492 152H424Z" fill="#3B82F6" />
-          <path d="M458 108V99" stroke="#1E40AF" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="458" cy="97" r="2.6" fill="#1E40AF" />
-
-          {/* Arched Windows - Upper Floor */}
-          {[122, 168, 214, 294, 346, 426, 472, 518].map((x) => (
-            <path
-              key={`u-${x}`}
-              d={`M${x - 12} 214V186C${x - 12} 178 ${x - 6} 172 ${x} 172C${x + 6} 172 ${x + 12} 178 ${x + 12} 186V214H${x - 12}Z`}
-              fill="#1E3A8A"
-              fillOpacity="0.82"
-            />
-          ))}
-
-          {/* Arched Colonnade - Ground Floor */}
-          {[126, 178, 230, 410, 462, 514].map((x) => (
-            <path
-              key={`g-${x}`}
-              d={`M${x - 16} 308V260C${x - 16} 248 ${x - 8} 242 ${x} 242C${x + 8} 242 ${x + 16} 248 ${x + 16} 260V308H${x - 16}Z`}
-              fill="#1E40AF"
-              fillOpacity="0.72"
-            />
-          ))}
-
-          {/* Grand Entrance Arch */}
-          <path d="M284 308V254C284 234 300 222 320 222C340 222 356 234 356 254V308H284Z" fill="#0F172A" fillOpacity="0.82" />
-
-          {/* Courtyard Lawn & Walkway */}
-          <rect x="0" y="306" width="640" height="94" fill="url(#lawnGrad)" />
-          <polygon points="284,306 356,306 410,400 230,400" fill="#E2E8F0" />
-          <line x1="320" y1="306" x2="320" y2="400" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="6 6" />
-        </svg>
+      {/* Real Deenora Dashboard Product Preview for Video Tutorial Card */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F172A]">
+        <img
+          src="/assets/aistudio/dashboard-desktop_2c5df3e5.png"
+          alt={videoTitle}
+          width={1440}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
 
         {/* Measured Contrast Scrim */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/25 to-[#0F172A]/15" />
@@ -661,8 +582,6 @@ interface OnboardingLaptopMockupProps {
   lang: Language;
 }
 
-const BN_STEPS = ['০১', '০২', '০৩', '০৪'];
-
 export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptopMockupProps) {
   const isBn = lang === 'bn';
 
@@ -688,7 +607,7 @@ export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptop
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#2563EB] to-emerald-500" />
             </div>
 
-            {items.map((text, idx) => (
+            {items.map((text) => (
               <div
                 key={text}
                 className="flex items-center gap-3 rounded-xl border border-blue-100/80 bg-[#F8FBFF] px-3 py-2.5"
@@ -699,8 +618,8 @@ export function OnboardingLaptopMockup({ header, items, lang }: OnboardingLaptop
                 <span className="text-xs sm:text-[13px] font-medium text-slate-700 leading-snug">
                   {text}
                 </span>
-                <span className="ml-auto text-[10px] font-semibold text-emerald-600 shrink-0 tabular-bengali whitespace-nowrap">
-                  {isBn ? `ধাপ ${BN_STEPS[idx] ?? `০${idx + 1}`}` : `Step 0${idx + 1}`}
+                <span className="ml-auto text-[10px] font-semibold text-emerald-600 shrink-0 whitespace-nowrap">
+                  {isBn ? 'প্রস্তুত' : 'Ready'}
                 </span>
               </div>
             ))}

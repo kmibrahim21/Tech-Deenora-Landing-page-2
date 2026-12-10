@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowDown,
   ArrowLeft,
   Award,
   BookOpen,
   Building2,
-  Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
-  ExternalLink,
   FileQuestion,
   Globe,
   Grid2x2,
-  KeyRound,
   LayoutDashboard,
-  Mail,
   Maximize2,
   MessageCircle,
   MessageSquare,
@@ -28,13 +24,12 @@ import {
   Wifi,
   X,
 } from 'lucide-react';
-import { DEENORA_CONTACT, type Language } from '../../data/landingContent';
+import { type Language } from '../../data/landingContent';
 import {
   SHOWCASE_SCREENS,
   type ShowcaseScreenItem,
   type ShowcaseTabId,
 } from '../../data/showcaseScreens';
-import { trackOutboundClick } from '../../utils/analytics';
 
 interface SoftwareShowcaseProps {
   lang: Language;
@@ -193,7 +188,6 @@ export function SoftwareShowcase({
   const [desktopFailed, setDesktopFailed] = useState(false);
   const [mobileFailed, setMobileFailed] = useState(false);
   const [lightboxDevice, setLightboxDevice] = useState<'desktop' | 'mobile' | null>(null);
-  const [copiedField, setCopiedField] = useState<'email' | 'password' | null>(null);
   const [activeSubScreenId, setActiveSubScreenId] = useState<string>('');
 
   const stageSectionRef = useRef<HTMLDivElement>(null);
@@ -342,23 +336,11 @@ export function SoftwareShowcase({
     setMobileScreenState('screen');
   };
 
-  const handleCopy = async (field: 'email' | 'password', value: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = value;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+  const scrollToLiveDemo = () => {
+    const el = document.getElementById('demo-form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    setCopiedField(field);
-    window.setTimeout(() => {
-      setCopiedField((prev) => (prev === field ? null : prev));
-    }, 1800);
   };
 
   const title = isBn
@@ -630,6 +612,8 @@ export function SoftwareShowcase({
                               key={displayedMobileImage}
                               src={displayedMobileImage}
                               alt={`${tabLabel} - Mobile`}
+                              width={450}
+                              height={920}
                               loading="lazy"
                               decoding="async"
                               referrerPolicy="no-referrer"
@@ -777,8 +761,8 @@ export function SoftwareShowcase({
               </button>
             </div>
 
-            {/* Mobile horizontal module strip when viewing Desktop mode on small screens */}
-            <div className="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-1">
+            {/* Clean Horizontal Module Tab Strip Above Desktop Monitor (All Screens) */}
+            <div className="flex flex-wrap items-center gap-1.5 pb-1">
               {SHOWCASE_SCREENS.map((screen) => {
                 const isSelected = screen.id === currentScreen.id;
                 return (
@@ -786,10 +770,10 @@ export function SoftwareShowcase({
                     key={screen.id}
                     type="button"
                     onClick={() => handleSelectModule(screen.id, true)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#2563EB] text-white'
-                        : 'border border-blue-100 bg-white text-slate-700'
+                        ? 'bg-[#2563EB] text-white shadow-xs shadow-blue-600/25'
+                        : 'border border-blue-100 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50/70'
                     }`}
                   >
                     <TabIcon id={screen.id} className="h-3.5 w-3.5" />
@@ -841,86 +825,60 @@ export function SoftwareShowcase({
                   </button>
                 </div>
 
-                {/* Desktop Interior: In-Frame Left App Sidebar (lg+) + Live 16:10 Screenshot */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#0B1220]">
-                  {/* In-Frame Clickable Module Sidebar */}
-                  <div className="hidden lg:flex lg:col-span-3 flex-col border-r border-slate-800/90 bg-[#0D1526] p-2.5 space-y-1 max-h-[510px] overflow-y-auto">
-                    <p className="px-2.5 py-1 text-[10.5px] font-bold text-slate-400">
-                      {isBn ? 'মডিউল নেভিগেশন' : 'Module Navigation'}
-                    </p>
-                    {SHOWCASE_SCREENS.map((screen) => {
-                      const isSelected = screen.id === currentScreen.id;
-                      return (
-                        <button
-                          key={screen.id}
-                          type="button"
-                          onClick={() => handleSelectModule(screen.id, true)}
-                          className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition-colors cursor-pointer ${
-                            isSelected
-                              ? 'bg-[#2563EB] text-white shadow-sm'
-                              : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-                          }`}
-                        >
-                          <TabIcon id={screen.id} className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">{isBn ? screen.labelBn : screen.labelEn}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                {/* Desktop Interior: Full-Width Unobstructed 16:10 Screenshot */}
+                <div className="flex flex-col w-full bg-[#0B1220]">
+                  {subScreens.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-800 bg-[#0D1526] px-3.5 py-2">
+                      <span className="text-[11px] font-semibold text-slate-400 mr-1">
+                        {isBn ? 'পোর্টাল ভিউ:' : 'Portal Views:'}
+                      </span>
+                      {subScreens.map((sub) => {
+                        const isSubActive = sub.id === activeSubScreen?.id;
+                        return (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => setActiveSubScreenId(sub.id)}
+                            className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                              isSubActive
+                                ? 'bg-[#2563EB] text-white'
+                                : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
+                            }`}
+                          >
+                            {isBn ? sub.labelBn : sub.labelEn}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
-                  {/* Live Desktop Screenshot Viewport */}
-                  <div className="lg:col-span-9 flex flex-col">
-                    {subScreens.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-800 bg-[#0D1526] px-3 py-2">
-                        <span className="text-[11px] font-semibold text-slate-400 mr-1">
-                          {isBn ? 'পোর্টাল ভিউ:' : 'Portal Views:'}
-                        </span>
-                        {subScreens.map((sub) => {
-                          const isSubActive = sub.id === activeSubScreen?.id;
-                          return (
-                            <button
-                              key={sub.id}
-                              type="button"
-                              onClick={() => setActiveSubScreenId(sub.id)}
-                              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                                isSubActive
-                                  ? 'bg-[#2563EB] text-white'
-                                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
-                              }`}
-                            >
-                              {isBn ? sub.labelBn : sub.labelEn}
-                            </button>
-                          );
-                        })}
-                      </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxDevice('desktop')}
+                    className="group relative aspect-[16/10] w-full bg-[#0B1220] flex items-center justify-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-zoom-in"
+                  >
+                    {!desktopFailed ? (
+                      <img
+                        key={displayedDesktopImage}
+                        src={displayedDesktopImage}
+                        alt={`${tabLabel} - Desktop`}
+                        width={1440}
+                        height={900}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => setDesktopFailed(true)}
+                        className="animate-app-float-in w-full h-full block object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                      />
+                    ) : (
+                      <ScreenshotFallback device="desktop" label={tabLabel} isBn={isBn} />
                     )}
 
-                    <button
-                      type="button"
-                      onClick={() => setLightboxDevice('desktop')}
-                      className="group relative aspect-[16/10] w-full bg-[#0B1220] flex items-center justify-center overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-zoom-in"
-                    >
-                      {!desktopFailed ? (
-                        <img
-                          key={displayedDesktopImage}
-                          src={displayedDesktopImage}
-                          alt={`${tabLabel} - Desktop`}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() => setDesktopFailed(true)}
-                          className="animate-app-float-in w-full h-full block object-contain transition-transform duration-200 group-hover:scale-[1.01]"
-                        />
-                      ) : (
-                        <ScreenshotFallback device="desktop" label={tabLabel} isBn={isBn} />
-                      )}
-
-                      <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                        <Maximize2 className="h-3 w-3" />
-                        <span>{isBn ? 'ক্লিক করে বড় করুন' : 'Click to Zoom'}</span>
-                      </span>
-                    </button>
-                  </div>
+                    <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3" />
+                      <span>{isBn ? 'ক্লিক করে বড় করুন' : 'Click to Zoom'}</span>
+                    </span>
+                  </button>
                 </div>
               </div>
 
@@ -934,93 +892,21 @@ export function SoftwareShowcase({
         )}
       </div>
 
-      {/* 2. "নিজে লগইন করে লাইভ ডেমো দেখুন" Self-Test Live Demo Access Banner */}
-      <div className="rounded-3xl border border-blue-200/90 bg-gradient-to-r from-[#EFF6FF] via-white to-[#F0F7FF] p-5 sm:p-6 lg:p-7 deenora-card-shadow">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-3">
-            <div>
-              <p className="text-xs font-bold text-[#2563EB]">
-                {isBn ? 'সরাসরি ব্যবহার করে দেখুন' : 'Self-Test Live Demo'}
-              </p>
-              <h3 className="mt-0.5 font-display text-xl sm:text-2xl font-bold text-[#0F172A]">
-                {isBn
-                  ? 'নিজে লগইন করে লাইভ ডেমো দেখুন'
-                  : 'Log In Yourself & Explore the Live Demo'}
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                {isBn
-                  ? 'কোনো অপেক্ষা ছাড়াই নিচের ডেমো ইমেইল ও পাসওয়ার্ড দিয়ে সরাসরি দ্বীনোরা সফটওয়্যারে প্রবেশ করুন।'
-                  : 'Test every module live right now using the demo email and password below.'}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => handleCopy('email', DEENORA_CONTACT.demoEmail)}
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-200/90 bg-white px-3 py-2 text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:border-[#2563EB] transition-colors cursor-pointer"
-              >
-                <Mail className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                <span className="text-slate-500">Email:</span>
-                <span className="font-mono font-bold text-[#1E3A8A]">
-                  {DEENORA_CONTACT.demoEmail}
-                </span>
-                {copiedField === 'email' ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleCopy('password', DEENORA_CONTACT.demoPassword)}
-                className="inline-flex items-center gap-2 rounded-xl border border-blue-200/90 bg-white px-3 py-2 text-xs sm:text-[13px] font-semibold text-[#0F172A] hover:border-[#2563EB] transition-colors cursor-pointer"
-              >
-                <KeyRound className="h-3.5 w-3.5 text-[#2563EB] shrink-0" />
-                <span className="text-slate-500">Password:</span>
-                <span className="font-mono font-bold text-[#1E3A8A]">
-                  {DEENORA_CONTACT.demoPassword}
-                </span>
-                {copiedField === 'password' ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <a
-              href={DEENORA_CONTACT.webAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackOutboundClick('demo_click', {
-                  label: 'showcase_live_demo',
-                  location: 'software_showcase',
-                  url: DEENORA_CONTACT.webAppUrl,
-                })
-              }
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/25 hover:bg-[#1D4ED8] transition-colors whitespace-nowrap"
-            >
-              <Globe className="h-4 w-4 shrink-0" />
-              <span>{isBn ? 'লাইভ ডেমোতে লগইন করুন' : 'Login to Live Demo'}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
-
-            <a
-              href={DEENORA_CONTACT.playStoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-3 text-sm font-semibold text-[#1E3A8A] hover:border-blue-400 hover:bg-[#F8FBFF] transition-colors whitespace-nowrap"
-            >
-              <Smartphone className="h-4 w-4 text-[#2563EB] shrink-0" />
-              <span>{isBn ? 'Google Play অ্যাপ' : 'Google Play App'}</span>
-            </a>
-          </div>
-        </div>
+      {/* 2. Compact Single-Line CTA Bar Scrolling Smoothly to LiveDemoCard (#demo-form) */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-blue-200/80 bg-[#F8FBFF] px-5 py-3.5 text-center sm:text-left">
+        <p className="text-xs sm:text-sm font-semibold text-[#0F172A]">
+          {isBn
+            ? 'নিজে লগইন করে দেখতে চান? সরাসরি ওয়েব ও অ্যান্ড্রয়েড অ্যাপের ডেমো অ্যাক্সেস পাবেন নিচে।'
+            : 'Want to sign in and test it yourself? Direct web & Android demo access is ready below.'}
+        </p>
+        <button
+          type="button"
+          onClick={scrollToLiveDemo}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs sm:text-[13px] font-bold text-white shadow-sm shadow-blue-600/20 hover:bg-[#1D4ED8] transition-colors whitespace-nowrap cursor-pointer"
+        >
+          <span>{isBn ? 'লাইভ ডেমো লগইন দেখুন' : 'View Live Demo Login'}</span>
+          <ArrowDown className="h-3.5 w-3.5" />
+        </button>
       </div>
 
       {/* 3. Full-Screen Zoom / Lightbox Modal */}

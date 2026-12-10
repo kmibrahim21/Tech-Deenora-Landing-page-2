@@ -24,7 +24,6 @@ import {
   ScanFace,
   Settings2,
   ShieldCheck,
-  Sparkles,
   UserPlus,
   Users,
   Utensils,
@@ -57,6 +56,11 @@ import { LegalModal, type LegalDocType } from '../components/landing/LegalModal'
 import { PricingSection } from '../components/landing/PricingSection';
 import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
+import {
+  AlpanaCornerAccent,
+  AlpanaDivider,
+  NakshiStitchLine,
+} from '../components/landing/BanglaHeritageMotifs';
 import {
   SEO_LANDING_PAGES,
   SEO_LANDING_ROUTES,
@@ -209,27 +213,51 @@ export function LandingPage({
     setMeta('meta[name="twitter:description"]', homeDescription);
   }, [lang]);
 
-  // Track active section smoothly while scrolling
+  // Track active section smoothly while scrolling (handles nested #institutions and tall sections)
   useEffect(() => {
-    const sectionIds = ['home', 'video-demo', 'institutions', 'features', 'sample-pdfs', 'pricing', 'demo-form'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveNav(visible[0].target.id);
+    const orderedCheckIds = [
+      'demo-form',
+      'pricing',
+      'features',
+      'institutions',
+      'video-demo',
+      'home',
+    ];
+    let rafId = 0;
+
+    const updateActiveSection = () => {
+      rafId = 0;
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollBottom >= docHeight - 120) {
+        setActiveNav('demo-form');
+        return;
+      }
+
+      const headerOffset = 150;
+      for (const id of orderedCheckIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= headerOffset && rect.bottom > headerOffset) {
+          setActiveNav(id);
+          return;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
-    );
+      }
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
 
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -455,7 +483,10 @@ export function LandingPage({
             <div className="mx-auto max-w-5xl text-center space-y-4 sm:space-y-5">
               {/* Top Trust Line */}
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-xs">
-                <Sparkles className="h-4 w-4 text-[#2563EB] shrink-0" />
+                <span
+                  className="h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20 shrink-0"
+                  aria-hidden="true"
+                />
                 <span className="tabular-bengali">{copy.hero.topBadge}</span>
               </div>
 
@@ -485,24 +516,24 @@ export function LandingPage({
                 ))}
               </div>
 
-              {/* Hero CTAs + Play Store Button — single horizontal row on mobile & desktop */}
-              <div className="flex flex-row flex-nowrap items-center justify-center gap-1.5 sm:gap-3 pt-1">
+              {/* Hero CTAs + Play Store Button — comfortable 44px wrap on narrow screens, inline row on sm+ */}
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setVideoModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-full bg-[#2563EB] px-2.5 py-2.5 max-[359px]:px-2 max-[359px]:text-[10px] sm:px-6 sm:py-3.5 text-[11px] sm:text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#2563EB] px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 hover:bg-[#1D4ED8] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <Play className="h-3 w-3 sm:h-4 sm:w-4 fill-white shrink-0" />
+                  <Play className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-white shrink-0" />
                   <span>{copy.hero.primaryCta}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection('demo-form')}
-                  className="inline-flex items-center justify-center gap-1 sm:gap-2 rounded-full border border-blue-200 bg-white px-2.5 py-2.5 max-[359px]:px-2 max-[359px]:text-[10px] sm:px-6 sm:py-3.5 text-[11px] sm:text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-blue-200 bg-white px-4 py-2.5 sm:px-6 sm:py-3.5 text-[12.5px] sm:text-[15px] font-semibold text-[#1E3A8A] shadow-sm hover:border-blue-400 hover:bg-[#F8FBFF] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>{copy.hero.secondaryCta}</span>
-                  <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4 text-[#2563EB] shrink-0" />
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#2563EB] shrink-0" />
                 </button>
 
                 <a
@@ -510,11 +541,11 @@ export function LandingPage({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={lang === 'bn' ? 'Google Play থেকে ডাউনলোড করুন' : 'Get it on Google Play'}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 rounded-full bg-[#0F172A] px-2.5 py-1.5 max-[359px]:px-2 sm:px-5 sm:py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-[#0F172A] px-4 py-2 sm:px-5 sm:py-2.5 text-white shadow-lg shadow-slate-900/15 ring-1 ring-slate-800 hover:bg-[#1E293B] transition-all duration-150 whitespace-nowrap shrink-0"
                 >
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-4 w-4 sm:h-6 sm:w-6 shrink-0"
+                    className="h-5 w-5 sm:h-6 sm:w-6 shrink-0"
                     aria-hidden="true"
                   >
                     <path
@@ -535,10 +566,10 @@ export function LandingPage({
                     />
                   </svg>
                   <span className="flex flex-col text-left leading-none">
-                    <span className="text-[7.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-slate-300">
+                    <span className="text-[8.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-slate-300">
                       {lang === 'bn' ? 'অ্যান্ড্রয়েড অ্যাপ' : 'GET IT ON'}
                     </span>
-                    <span className="mt-0.5 font-display text-[10.5px] sm:text-[14.5px] font-bold tracking-tight text-white">
+                    <span className="mt-0.5 font-display text-[12px] sm:text-[14.5px] font-bold tracking-tight text-white">
                       Google Play
                     </span>
                   </span>
@@ -683,6 +714,9 @@ export function LandingPage({
           </div>
         </section>
 
+        {/* Heritage Alpana Divider */}
+        <AlpanaDivider className="py-1 bg-white" />
+
         {/* 5. DUAL-DEVICE REAL APP SCREENSHOT SHOWCASE + INTERACTIVE FEATURES */}
         <section
           id="features"
@@ -694,6 +728,7 @@ export function LandingPage({
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] text-balance">
                 {copy.features.title}
               </h2>
+              <NakshiStitchLine className="mx-auto mt-3 h-2.5 w-36 text-[#2563EB]" />
               <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                 {copy.features.subtitle}
               </p>
@@ -729,7 +764,7 @@ export function LandingPage({
                     'own-website': 'public-website',
                     'cloud-backup': 'account',
                   };
-                  const seoRouteMap: Partial<Record<string, SeoLandingRoute>> = {
+                  const detailRouteMap: Partial<Record<string, SeoLandingRoute | '/privacy'>> = {
                     'student-admission': '/madrasa-management-software',
                     attendance: '/school-coaching-software',
                     'fees-due': '/madrasa-management-software',
@@ -739,9 +774,11 @@ export function LandingPage({
                     'hostel-mess': '/hostel-baburchi-management',
                     'question-bank': '/question-bank-maker',
                     'own-website': '/madrasa-management-software',
+                    'cloud-backup': '/privacy',
                   };
                   const targetTab = targetTabMap[feat.id] ?? 'dashboard';
-                  const seoRoute = seoRouteMap[feat.id];
+                  const detailRoute = detailRouteMap[feat.id] ?? '/madrasa-management-software';
+                  const isPrivacyRoute = detailRoute === '/privacy';
                   const isActiveCard = activeFeatureTab === targetTab;
                   const cardIndex =
                     lang === 'bn'
@@ -788,23 +825,34 @@ export function LandingPage({
                         </p>
                       </button>
 
-                      {seoRoute && (
-                        <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
-                          <a
-                            href={seoRoute}
-                            onClick={(e) => {
-                              if (onNavigate) {
-                                e.preventDefault();
-                                onNavigate(seoRoute);
-                              }
-                            }}
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
-                          >
-                            <span>{lang === 'bn' ? 'বিস্তারিত দেখুন' : 'Learn more'}</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      )}
+                      <div className="mt-3 pt-2.5 border-t border-blue-100/70 w-full">
+                        <a
+                          href={detailRoute}
+                          onClick={(e) => {
+                            if (isPrivacyRoute && onNavigatePrivacy) {
+                              e.preventDefault();
+                              onNavigatePrivacy();
+                              return;
+                            }
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate(detailRoute);
+                            }
+                          }}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap"
+                        >
+                          <span>
+                            {isPrivacyRoute
+                              ? lang === 'bn'
+                                ? 'সুরক্ষা নীতি দেখুন'
+                                : 'Security policy'
+                              : lang === 'bn'
+                                ? 'বিস্তারিত দেখুন'
+                                : 'Learn more'}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
                     </div>
                   );
                 })}
@@ -813,8 +861,14 @@ export function LandingPage({
           </div>
         </section>
 
+        {/* Heritage Alpana Divider */}
+        <AlpanaDivider className="py-1 bg-white" />
+
         {/* 5B. OFFICIAL DOCUMENT & PDF SAMPLES SHOWCASE */}
         <SamplePdfsSection lang={lang} />
+
+        {/* Heritage Alpana Divider */}
+        <AlpanaDivider className="py-1 bg-white" />
 
         {/* 6. HOW IT WORKS ("মাত্র ৩টি সহজ ধাপে শুরু করুন") */}
         <section className="py-16 sm:py-20 lg:py-24 bg-white">
@@ -961,6 +1015,9 @@ export function LandingPage({
         {/* 8. TRANSPARENT 10-PACKAGE FILTERABLE & SEARCHABLE PRICING SECTION */}
         <PricingSection lang={lang} onSelectPackage={handleSelectPackage} />
 
+        {/* Heritage Alpana Divider */}
+        <AlpanaDivider className="py-1 bg-white" />
+
         {/* 9. NEW "ফ্রি ডেমো ও ওয়েবসাইট প্রিভিউ নিন" LEAD FORM + FAQ ACCORDION */}
         <section
           id="demo-form"
@@ -1032,20 +1089,26 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 10A. BRIGHT ROYAL BLUE PRE-FOOTER CTA BANNER */}
+        {/* 10A. ROYAL BLUE PRE-FOOTER BANGLA HELPLINE & ONBOARDING BANNER */}
         <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-white">
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E3A8A] px-6 py-9 sm:px-10 sm:py-11 text-white shadow-xl shadow-blue-900/20">
+            <AlpanaCornerAccent className="pointer-events-none absolute -right-2 -top-2 h-28 w-28 text-white/30" />
             <div
               className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-sky-300/20 blur-3xl"
               aria-hidden="true"
             />
-            <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="relative flex flex-col lg:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4 text-center md:text-left">
                 <div className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-                  <Rocket className="h-7 w-7 text-sky-200" />
+                  <PhoneCall className="h-6 w-6 text-sky-100" />
                 </div>
                 <div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-white text-balance">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
+                    {lang === 'bn'
+                      ? 'সারা বছর বাংলা লাইভ সাপোর্ট ও ফ্রি ট্রেনিং'
+                      : 'Year-Round Bangla Live Support & Free Onboarding'}
+                  </p>
+                  <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-white text-balance">
                     {copy.preFooter.title}
                   </h2>
                   <p className="mt-1.5 text-sm sm:text-[15px] text-blue-100">
@@ -1054,14 +1117,30 @@ export function LandingPage({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => scrollToSection('demo-form')}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm sm:text-[15px] font-bold text-[#1E3A8A] shadow-lg hover:bg-blue-50 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <span>{copy.preFooter.cta}</span>
-                <ArrowRight className="h-4 w-4 text-[#2563EB]" />
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                <a
+                  href={DEENORA_CONTACT.phoneHref}
+                  onClick={() =>
+                    trackOutboundClick('call_click', {
+                      label: 'prefooter_helpline',
+                      location: 'prefooter',
+                      url: DEENORA_CONTACT.phoneHref,
+                    })
+                  }
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/30 bg-white/15 px-5 py-3 text-sm font-bold text-white hover:bg-white/25 transition-colors whitespace-nowrap tabular-bengali"
+                >
+                  <Phone className="h-4 w-4 text-sky-200 shrink-0" />
+                  <span>{copy.footer.helplineDisplay}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('demo-form')}
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3 text-sm sm:text-[15px] font-bold text-[#1E3A8A] shadow-lg hover:bg-blue-50 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span>{copy.preFooter.cta}</span>
+                  <ArrowRight className="h-4 w-4 text-[#2563EB]" />
+                </button>
+              </div>
             </div>
           </div>
         </section>

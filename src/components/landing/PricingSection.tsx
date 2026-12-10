@@ -218,8 +218,8 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
                   isBn
-                    ? 'প্যাকেজের নাম বা ফিচার খুঁজুন (যেমন: হাজিরা, পরীক্ষা, হিসাব, আইডি কার্ড, অভিভাবক)...'
-                    : 'Search package name or feature (e.g., attendance, exam, fees, ID card, guardian)...'
+                    ? 'নাম বা ফিচার খুঁজুন (যেমন: হাজিরা, হিসাব)'
+                    : 'Search plan or feature (e.g., fees, exam)'
                 }
                 aria-label={isBn ? 'প্যাকেজ বা ফিচার খুঁজুন' : 'Search packages or features'}
                 className="w-full rounded-xl border border-blue-100 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"
@@ -249,8 +249,8 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                 onChange={(e) => setStudentCountInput(e.target.value)}
                 placeholder={
                   isBn
-                    ? 'আপনার শিক্ষার্থী সংখ্যা লিখুন (যেমন: ১৫০ বা 150)'
-                    : 'Enter exact student count (e.g., 150)'
+                    ? 'শিক্ষার্থী সংখ্যা (যেমন: ১৫০)'
+                    : 'Student count (e.g., 150)'
                 }
                 aria-label={isBn ? 'শিক্ষার্থী সংখ্যা দিয়ে ফিল্টার' : 'Filter by exact student count'}
                 className="w-full rounded-xl border border-blue-100 bg-white py-2.5 pl-10 pr-9 text-sm text-slate-900 tabular-bengali placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-colors"

@@ -243,7 +243,7 @@ function canvasToBlobUrl(canvas: HTMLCanvasElement, mime = 'image/webp', quality
 }
 
 // ============================================================================
-// PIXEL-MEASURED COORDINATES FOR /assets/aistudio/image_b0985c02.png (2172x724)
+// PIXEL-MEASURED COORDINATES FOR /assets/aistudio/hero-bangladesh-diorama.webp (1800x600)
 // ============================================================================
 
 /** Tight silhouette of the large boat hull, bamboo cabin, awning, passenger & oar */

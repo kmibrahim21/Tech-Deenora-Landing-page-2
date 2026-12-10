@@ -603,11 +603,11 @@ export function BangladeshNetworkMap({
             {/* Bottom Legend Strip */}
             <div className="relative z-10 mt-1 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100/90 bg-white/92 px-3 py-2 text-[11px] font-medium text-slate-600">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB] shrink-0" />
                 <span>
                   {isBn
-                    ? 'যেকোনো ৩ডি বিভাগে ক্লিক করলে প্রতিষ্ঠানগুলো নিচে খুলবে'
-                    : 'Click any 3D division to reveal its institutions'}
+                    ? 'তালিকাভুক্ত ২৪৫টি প্রতিষ্ঠান প্রকাশ্যে প্রদর্শিত (মোট ৪৯২+ সক্রিয় ক্যাম্পাস)'
+                    : '245 public directory listings shown (492+ total active campuses nationwide)'}
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#1E3A8A] font-semibold">
@@ -695,7 +695,7 @@ export function BangladeshNetworkMap({
                   {isBn ? 'টি' : '+'}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold text-[#1E3A8A]">
-                  {isBn ? 'তালিকাভুক্ত প্রতিষ্ঠান' : 'Listed Institutions'}
+                  {isBn ? 'পাবলিক ডিরেক্টরি তালিকা' : 'Public Directory Listed'}
                 </p>
               </div>
             </div>

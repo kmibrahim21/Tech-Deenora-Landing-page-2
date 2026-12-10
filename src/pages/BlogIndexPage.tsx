@@ -10,7 +10,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
 } from 'lucide-react';
 import { DEENORA_CONTACT, LANDING_CONTENT, type Language } from '../data/landingContent';
 import {
@@ -270,7 +269,9 @@ export function BlogIndexPage({
                     : 'border border-blue-100 bg-white text-slate-700 hover:border-blue-300 hover:text-[#2563EB]'
                 }`}
               >
-                {isBn ? `সব গাইড (${allPosts.length}টি)` : `All Guides (${allPosts.length})`}
+                {isBn
+                  ? `সব গাইড (${String(allPosts.length).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d)}টি)`
+                  : `All Guides (${allPosts.length})`}
               </button>
               {categories.map((cat) => (
                 <button
@@ -369,8 +370,8 @@ export function BlogIndexPage({
             <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E3A8A] px-6 py-9 sm:px-10 sm:py-12 text-white shadow-xl shadow-blue-900/20">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                 <div className="text-center lg:text-left max-w-2xl space-y-2">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
-                    <Sparkles className="h-3.5 w-3.5" />
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-sky-100">
+                    <span className="h-2 w-2 rounded-full bg-emerald-300 shrink-0" aria-hidden="true" />
                     <span>
                       {isBn
                         ? '৪৯২টি শিক্ষাপ্রতিষ্ঠানের ভরসা · মাত্র ৫০৳/মাস থেকে শুরু'

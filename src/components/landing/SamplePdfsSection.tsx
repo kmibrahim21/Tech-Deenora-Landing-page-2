@@ -223,6 +223,8 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                     <img
                       src={doc.previewImage}
                       alt={title}
+                      width={800}
+                      height={600}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
@@ -397,6 +399,8 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                 key={previewDoc.previewImage}
                 src={previewDoc.previewImage}
                 alt={isBn ? previewDoc.titleBn : previewDoc.titleEn}
+                width={1000}
+                height={1414}
                 loading="lazy"
                 decoding="async"
                 className={`rounded-xl bg-white shadow-2xl border border-slate-700/60 transition-all duration-200 ${
