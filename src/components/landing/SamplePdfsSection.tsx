@@ -128,9 +128,9 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
   return (
     <section
       id="sample-pdfs"
-      className="relative overflow-hidden py-12 sm:py-16 bg-[#FAFBFD]"
+      className="relative overflow-hidden py-12 sm:py-16 bg-[#EFF6EE]"
     >
-      <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-32 w-32 text-emerald-600" />
+      <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-32 w-32 text-emerald-700" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center mb-9 sm:mb-11">
@@ -184,7 +184,7 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
                 className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'border border-slate-200/80 bg-[#F8FBFF] text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
+                    : 'border border-emerald-200/80 bg-white/95 text-slate-700 hover:border-emerald-400 hover:text-emerald-700'
                 }`}
               >
                 <span>{isBn ? cat.labelBn : cat.labelEn}</span>
@@ -289,7 +289,7 @@ export function SamplePdfsSection({ lang }: SamplePdfsSectionProps) {
             <button
               type="button"
               onClick={() => setShowAllSamples((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200/90 bg-[#F8FBFF] px-6 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A8A] hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-800 transition-colors cursor-pointer tabular-bengali"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-emerald-200/90 bg-white/95 px-6 py-2.5 text-xs sm:text-sm font-bold text-[#1E3A8A] hover:border-emerald-400 hover:bg-white hover:text-emerald-800 transition-colors cursor-pointer tabular-bengali deenora-card-shadow"
             >
               <span>
                 {showAllSamples

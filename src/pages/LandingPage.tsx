@@ -48,6 +48,7 @@ import { SamplePdfsSection } from '../components/landing/SamplePdfsSection';
 import { SoftwareShowcase } from '../components/landing/SoftwareShowcase';
 import {
   AlpanaCornerAccent,
+  AlpanaHeroArch,
   JamdaniDivider,
   NakshiStitchLine,
   RiverWaveDivider,
@@ -260,9 +261,9 @@ export function LandingPage({
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] flex flex-col">
-      {/* 1. STICKY GLASS NAVBAR */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#0F172A] flex flex-col">
+      {/* 1. STICKY FROSTED SKY NAVBAR */}
+      <header className="sticky top-0 z-40 border-b border-blue-200/60 bg-[#F4F8FF]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 sm:h-[74px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           {/* Left: Deenora Logo + Tagline */}
           <a
@@ -446,20 +447,20 @@ export function LandingPage({
       </header>
 
       <main className="flex-1">
-        {/* 2. LIGHT EDITORIAL WATERCOLOR HERO SECTION + FLOATING 6-CARD BRIDGE BAR */}
+        {/* 2. SOFT SKY EDITORIAL WATERCOLOR HERO SECTION + ELEVATED ALPANA HORIZON */}
         <section
           id="home"
           ref={heroSectionRef}
-          className="relative overflow-hidden bg-gradient-to-b from-[#F8FBFF] via-white to-white pt-6 pb-0 sm:pt-9 lg:pt-10"
+          className="relative overflow-hidden bg-gradient-to-b from-[#E7F1FF] via-[#EFF6FF] to-[#E5EFFD] pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-7"
         >
-          <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-36 w-36 text-[#2563EB]" />
+          <AlpanaCornerAccent className="pointer-events-none absolute right-2 top-2 h-32 w-32 text-[#2563EB] opacity-[0.09]" />
+          <AlpanaCornerAccent className="pointer-events-none absolute left-2 top-2 h-32 w-32 -scale-x-100 text-[#2563EB] opacity-[0.09]" />
 
           {/* Clean Editorial Hero Copy */}
-          <div className="relative z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pb-1 sm:pb-2">
-            <div className="mx-auto max-w-5xl text-center space-y-4 sm:space-y-5">
+          <div className="relative z-20 mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pb-0">
+            <div className="mx-auto max-w-5xl text-center space-y-3.5 sm:space-y-4">
               {/* Top Trust Line */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-2xs">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A8A] shadow-2xs">
                 <span className="tabular-bengali">{copy.hero.topBadge}</span>
               </div>
 
@@ -553,47 +554,56 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Lightweight Static Editorial Watercolor Bangladesh Panorama */}
-          <div className="relative z-10 w-full mt-2 sm:-mt-2 lg:-mt-4">
+          {/* Elevated Alpana Horizon Arch + Lightweight Editorial Watercolor Bangladesh Panorama */}
+          <div className="relative z-10 w-full -mt-5 sm:-mt-10 lg:-mt-14">
+            <AlpanaHeroArch className="mx-auto -mb-10 sm:-mb-16 lg:-mb-20 h-20 sm:h-28 lg:h-32 w-[92%] max-w-3xl text-[#2563EB]/25" />
             <BangladeshHeroDiorama heroSectionRef={heroSectionRef} />
           </div>
+
+          {/* Seamless bottom atmospheric transition into Section 2 (#FAF7F0) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-[#FAF7F0]"
+          />
         </section>
 
-        {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING BOTTOM OF WATERCOLOR HORIZON */}
+        {/* FLOATING 6-ICON BRIDGE BAR OVERLAPPING HERO TRANSITION INTO SECTION 2 (#FAF7F0) */}
         <section
           aria-label={lang === 'bn' ? 'প্রধান সুবিধাসমূহ' : 'Key highlights'}
-          className="relative z-30 -mt-5 sm:-mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+          className="relative z-30 bg-[#FAF7F0]"
         >
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-3 sm:p-4 deenora-bridge-shadow">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/70">
-              {copy.hero.bridgeItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleBridgeClick(item.targetTab)}
-                  className="group flex flex-col items-center text-center px-3 py-3 sm:py-2.5 rounded-2xl hover:bg-[#F8FBFF] transition-colors cursor-pointer"
-                >
-                  <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-2xl ${item.accent} mb-2 transition-transform duration-150 group-hover:-translate-y-0.5`}
+          <div className="relative -mt-10 sm:-mt-14 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl border border-blue-200/70 bg-white/95 backdrop-blur-sm p-3 sm:p-4 deenora-bridge-shadow">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/70">
+                {copy.hero.bridgeItems.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleBridgeClick(item.targetTab)}
+                    className="group flex flex-col items-center text-center px-3 py-3 sm:py-2.5 rounded-2xl hover:bg-[#F3F8FF] transition-colors cursor-pointer"
                   >
-                    <BridgeIcon icon={item.icon} />
-                  </span>
-                  <span className="font-display text-sm font-bold text-[#0F172A] leading-snug">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 text-xs text-slate-500 leading-snug">
-                    {item.subtitle}
-                  </span>
-                </button>
-              ))}
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-2xl ${item.accent} mb-2 transition-transform duration-150 group-hover:-translate-y-0.5`}
+                    >
+                      <BridgeIcon icon={item.icon} />
+                    </span>
+                    <span className="font-display text-sm font-bold text-[#0F172A] leading-snug">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 text-xs text-slate-500 leading-snug">
+                      {item.subtitle}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <JamdaniDivider className="mt-7 sm:mt-9" />
+            <JamdaniDivider className="mt-7 sm:mt-9" />
+          </div>
         </section>
 
-        {/* SECTION 2: ABOUT & VIDEO DEMO — ASYMMETRIC EDITORIAL SPLIT (#FFFFFF) */}
-        <section id="video-demo" className="relative overflow-hidden py-12 sm:py-16 bg-white">
+        {/* SECTION 2: ABOUT & VIDEO DEMO — SOFT WARM IVORY / PARCHMENT CREAM (#FAF7F0) */}
+        <section id="video-demo" className="relative overflow-hidden py-12 sm:py-16 bg-[#FAF7F0]">
           <AlpanaCornerAccent className="pointer-events-none absolute right-2 bottom-2 h-36 w-36 text-[#2563EB]" />
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -630,12 +640,12 @@ export function LandingPage({
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FBFF] px-4 py-3 text-xs sm:text-sm font-medium text-[#1E3A8A] leading-relaxed max-w-2xl">
+                <div className="rounded-2xl border border-amber-200/70 bg-white/90 px-4 py-3 text-xs sm:text-sm font-medium text-[#1E3A8A] leading-relaxed max-w-2xl deenora-card-shadow">
                   {copy.about.yearRoundNote}
                 </div>
 
-                {/* Minimalist Hairline-Divided Metric Strip (Replaces 4 bulky boxed stat cards) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-slate-200/80 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 py-3.5">
+                {/* Minimalist Hairline-Divided Metric Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 border-y border-stone-300/70 divide-y sm:divide-y-0 sm:divide-x divide-stone-300/70 py-3.5">
                   {copy.about.stats.map((stat) => (
                     <div
                       key={stat.label}
@@ -666,12 +676,12 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* SECTION 3: BANGLADESH NETWORK MAP — SOFT #F8FBFF ARCHITECTURAL BAND WITH RIVER WAVE DIVIDERS */}
+        {/* SECTION 3: BANGLADESH NETWORK MAP — SOFT RIVER-DELTA MINT (#EDF7F3) BAND */}
         <section
           id="institutions"
-          className="scroll-mt-20 relative bg-[#F8FBFF]"
+          className="scroll-mt-20 relative bg-[#EDF7F3]"
         >
-          <RiverWaveDivider />
+          <RiverWaveDivider className="bg-gradient-to-b from-[#FAF7F0] to-[#EDF7F3] py-1" />
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
             <BangladeshNetworkMap
               lang={lang}
@@ -679,13 +689,13 @@ export function LandingPage({
               onSelectDivision={setSelectedDivision}
             />
           </div>
-          <RiverWaveDivider flip />
+          <RiverWaveDivider flip className="bg-gradient-to-b from-[#F2F4FC] to-[#EDF7F3] py-1" />
         </section>
 
-        {/* SECTION 4: SOFTWARE SHOWCASE — PRODUCT THEATER + 2x3 EDITORIAL SOLUTION STRIP (#FFFFFF) */}
+        {/* SECTION 4: SOFTWARE SHOWCASE — SOFT LAVENDER-INDIGO STUDIO (#F2F4FC) */}
         <section
           id="features"
-          className="relative py-12 sm:py-16 bg-white overflow-hidden"
+          className="relative py-12 sm:py-16 bg-[#F2F4FC] overflow-hidden"
         >
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center mb-9 sm:mb-10">
@@ -739,7 +749,7 @@ export function LandingPage({
                           onNavigate(seoRoute);
                         }
                       }}
-                      className="group flex items-center justify-between gap-3.5 rounded-2xl border border-slate-200/80 bg-[#FAFBFD] p-4 hover:border-blue-300 hover:bg-[#F8FBFF] transition-colors"
+                      className="group flex items-center justify-between gap-3.5 rounded-2xl border border-indigo-200/70 bg-white/95 p-4 hover:border-blue-300 hover:bg-white transition-colors deenora-card-shadow"
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-white text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors">
@@ -763,17 +773,17 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* Jamdani Divider transitioning into Airy Document Gallery Shelf (#FAFBFD) */}
-        <JamdaniDivider className="py-1 bg-[#FAFBFD]" />
+        {/* Jamdani Divider transitioning from #F2F4FC into Soft Sage Gallery (#EFF6EE) */}
+        <JamdaniDivider className="py-2 bg-gradient-to-b from-[#F2F4FC] to-[#EFF6EE]" />
 
-        {/* SECTION 5: SAMPLE PDFS — AIRY DOCUMENT GALLERY SHELF (#FAFBFD) */}
+        {/* SECTION 5: SAMPLE PDFS — SOFT SAGE PAPER GALLERY (#EFF6EE) */}
         <SamplePdfsSection lang={lang} />
 
-        {/* Jamdani Divider transitioning into How It Works (#FFFFFF) */}
-        <JamdaniDivider className="py-1 bg-white" />
+        {/* Jamdani Divider transitioning from #EFF6EE into Soft Warm Cream-Peach (#FCF5EE) */}
+        <JamdaniDivider className="py-2 bg-gradient-to-b from-[#EFF6EE] to-[#FCF5EE]" />
 
-        {/* SECTION 6: HOW IT WORKS — CLEAN HORIZONTAL TIMELINE RAIL (#FFFFFF) */}
-        <section className="py-12 sm:py-16 bg-white">
+        {/* SECTION 6: HOW IT WORKS — SOFT WARM APRICOT-CREAM (#FCF5EE) */}
+        <section className="py-12 sm:py-16 bg-[#FCF5EE]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
               {/* Left: Clean Laptop Checklist Mockup (3 Matching Steps) */}
@@ -804,16 +814,16 @@ export function LandingPage({
                   {/* Continuous Horizontal Dashed Timeline Rail on sm+ */}
                   <div
                     aria-hidden="true"
-                    className="hidden sm:block pointer-events-none absolute top-7 left-[16%] right-[16%] border-t border-dashed border-blue-200 z-0"
+                    className="hidden sm:block pointer-events-none absolute top-7 left-[16%] right-[16%] border-t border-dashed border-orange-300/80 z-0"
                   />
 
                   {copy.howItWorks.steps.map((step) => (
                     <div key={step.stepNumber} className="relative z-10 flex flex-col items-center sm:items-start text-center sm:text-left">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200/90 bg-[#F8FBFF] text-[#2563EB] deenora-card-shadow">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-200/80 bg-white text-[#2563EB] deenora-card-shadow">
                           <StepIcon icon={step.icon} />
                         </div>
-                        <span className="font-display text-sm font-bold text-[#2563EB] tabular-bengali bg-white px-1.5">
+                        <span className="font-display text-sm font-bold text-[#2563EB] tabular-bengali bg-[#FCF5EE] px-1.5">
                           {step.stepNumber}
                         </span>
                       </div>
@@ -832,8 +842,11 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* SECTION 7: TESTIMONIALS — EDITORIAL QUOTE LAYOUT (#F8FBFF) */}
-        <section className="relative overflow-hidden py-12 sm:py-16 bg-[#F8FBFF]">
+        {/* Jamdani Divider transitioning from #FCF5EE into Soft Glacial Sky (#EDF5FB) */}
+        <JamdaniDivider className="py-2 bg-gradient-to-b from-[#FCF5EE] to-[#EDF5FB]" />
+
+        {/* SECTION 7: TESTIMONIALS — SOFT GLACIAL SKY-BLUE (#EDF5FB) */}
+        <section className="relative overflow-hidden py-12 sm:py-16 bg-[#EDF5FB]">
           <AlpanaCornerAccent className="pointer-events-none absolute right-0 top-0 h-32 w-32 text-[#2563EB]" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center mb-10">
@@ -853,7 +866,7 @@ export function LandingPage({
               {copy.testimonials.items.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-6 deenora-card-shadow"
+                  className="flex flex-col justify-between rounded-2xl border border-sky-200/80 bg-white/95 p-6 deenora-card-shadow"
                 >
                   <div>
                     {/* Subtle Royal-Blue Jamdani Editorial Quote Mark */}
@@ -876,7 +889,7 @@ export function LandingPage({
                   <div className="mt-6 flex items-center gap-3.5 border-t border-slate-100 pt-4">
                     <div
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-[#F8FBFF] font-display text-sm font-bold text-[#1E3A8A]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-[#EFF6FF] font-display text-sm font-bold text-[#1E3A8A]"
                     >
                       {item.initials}
                     </div>
@@ -899,16 +912,19 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* SECTION 8: PRICING — LIGHTWEIGHT TIERED SELECTOR (#FFFFFF) */}
+        {/* Jamdani Divider transitioning from #EDF5FB into Soft Pearl Lilac (#F7F3FA) */}
+        <JamdaniDivider className="py-2 bg-gradient-to-b from-[#EDF5FB] to-[#F7F3FA]" />
+
+        {/* SECTION 8: PRICING — SOFT PEARL LILAC (#F7F3FA) */}
         <PricingSection lang={lang} onSelectPackage={handleSelectPackage} />
 
-        {/* Jamdani Divider before FAQ & Live Demo (#F8FBFF) */}
-        <JamdaniDivider className="py-1 bg-[#F8FBFF]" />
+        {/* Jamdani Divider transitioning from #F7F3FA into Soft Seafoam Aqua (#EEF7F6) */}
+        <JamdaniDivider className="py-2 bg-gradient-to-b from-[#F7F3FA] to-[#EEF7F6]" />
 
-        {/* SECTION 9: FAQ & LIVE DEMO — CALM 2-COLUMN UTILITY SPLIT (#F8FBFF) */}
+        {/* SECTION 9: FAQ & LIVE DEMO — SOFT SEAFOAM AQUA (#EEF7F6) */}
         <section
           id="demo-form"
-          className="relative py-12 sm:py-16 bg-[#F8FBFF]"
+          className="relative py-12 sm:py-16 bg-[#EEF7F6]"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center mb-10">
@@ -929,7 +945,7 @@ export function LandingPage({
                   {copy.demoFaq.faqTitle}
                 </h3>
 
-                <div className="border-y border-slate-200/80 divide-y divide-slate-200/80">
+                <div className="border-y border-teal-200/80 divide-y divide-teal-200/80">
                   {copy.demoFaq.faqs.map((faq) => {
                     const isOpen = openFaqId === faq.id;
                     return (
@@ -973,7 +989,7 @@ export function LandingPage({
         </section>
 
         {/* SECTION 10A: WARM BANGLADESHI HUMAN SUPPORT PRE-FOOTER BANNER */}
-        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-[#F8FBFF]">
+        <section className="px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 bg-[#EEF7F6]">
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] px-6 py-9 sm:px-10 sm:py-11 text-white deenora-hero-shadow">
             <AlpanaCornerAccent className="pointer-events-none absolute -right-2 -top-2 h-32 w-32 text-white" />
             <div className="relative flex flex-col lg:flex-row items-center justify-between gap-6">

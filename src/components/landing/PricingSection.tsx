@@ -148,7 +148,7 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
   return (
     <section
       id="pricing"
-      className="relative py-12 sm:py-16 bg-white overflow-hidden"
+      className="relative py-12 sm:py-16 bg-[#F7F3FA] overflow-hidden"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Section Header + Subtle Campus Motto Banner */}
@@ -170,7 +170,7 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
             </p>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FBFF] px-5 py-3.5 lg:max-w-sm shrink-0">
+          <div className="relative overflow-hidden rounded-2xl border border-purple-200/70 bg-white/95 px-5 py-3.5 lg:max-w-sm shrink-0 deenora-card-shadow">
             <p className="relative z-10 font-display text-sm sm:text-[15px] font-bold text-[#1E3A8A] leading-snug">
               {isBn
                 ? 'বড় হোক বা ছোট, দ্বীনোরা আছে সব প্রতিষ্ঠানের পাশে।'
@@ -186,7 +186,7 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
         </div>
 
         {/* Interactive Filter & Search Bar */}
-        <div className="rounded-3xl border border-slate-200/80 bg-[#FAFBFD] p-4 sm:p-5 deenora-card-shadow space-y-4">
+        <div className="rounded-3xl border border-purple-200/70 bg-white/95 p-4 sm:p-5 deenora-card-shadow space-y-4">
           {/* Quick Student Range Pills */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 mr-1">
@@ -324,8 +324,8 @@ export function PricingSection({ lang, onSelectPackage }: PricingSectionProps) {
                     key={pkg.package_no}
                     className={`relative overflow-hidden flex flex-col justify-between rounded-2xl p-5 transition-colors duration-150 ${
                       isPopular
-                        ? 'border border-blue-200 border-t-[3px] border-t-[#2563EB] bg-[#F8FBFF]/65 deenora-card-shadow'
-                        : 'border border-slate-200/80 bg-white deenora-card-shadow hover:border-blue-300'
+                        ? 'border border-blue-300/90 border-t-[3px] border-t-[#2563EB] bg-[#EFF6FF] deenora-card-shadow'
+                        : 'border border-purple-200/60 bg-white deenora-card-shadow hover:border-blue-300'
                     }`}
                   >
                   {isPopular && (

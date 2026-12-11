@@ -354,7 +354,7 @@ export function SoftwareShowcase({
   return (
     <div id="features-stage" ref={stageSectionRef} className="space-y-6 sm:space-y-8">
       {/* 1. UNIFIED 3D INTERACTIVE HARDWARE STAGE (Mobile 3D Phone ↔ Desktop 3D Monitor Toggle) */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#FAFBFD] p-4 sm:p-6 lg:p-8 deenora-card-shadow">
+      <div className="relative overflow-hidden rounded-3xl border border-indigo-200/70 bg-white/95 p-4 sm:p-6 lg:p-8 deenora-card-shadow">
         {/* Top Bar: Device Mode Segmented Switcher + Clean Unboxed Metadata */}
         <div className="relative z-10 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
           <div
@@ -887,7 +887,7 @@ export function SoftwareShowcase({
       </div>
 
       {/* 2. Compact Single-Line CTA Bar Scrolling Smoothly to LiveDemoCard (#demo-form) */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FBFF] px-5 py-3.5 text-center sm:text-left">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl border border-indigo-200/70 bg-white/95 px-5 py-3.5 text-center sm:text-left deenora-card-shadow">
         <p className="text-xs sm:text-sm font-semibold text-[#0F172A]">
           {isBn
             ? 'নিজে লগইন করে দেখতে চান? সরাসরি ওয়েব ও অ্যান্ড্রয়েড অ্যাপের ডেমো অ্যাক্সেস পাবেন নিচে।'

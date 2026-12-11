@@ -38,13 +38,15 @@ export function JamdaniDivider({ className = '' }: MotifProps) {
           d="M324 12L331 7.5L338 12L331 16.5Z"
           stroke="#60A5FA"
           strokeWidth="1.2"
-          fill="#EFF6FF"
+          fill="currentColor"
+          fillOpacity="0.08"
         />
         <path
           d="M382 12L389 7.5L396 12L389 16.5Z"
           stroke="#60A5FA"
           strokeWidth="1.2"
-          fill="#EFF6FF"
+          fill="currentColor"
+          fillOpacity="0.08"
         />
         {/* Central Jamdani diamond / lotus motif */}
         <g transform="translate(360, 12)">
@@ -52,12 +54,48 @@ export function JamdaniDivider({ className = '' }: MotifProps) {
             d="M0 -8L8 0L0 8L-8 0Z"
             stroke="currentColor"
             strokeWidth="1.25"
-            fill="#F8FBFF"
+            fill="currentColor"
+            fillOpacity="0.12"
           />
           <circle cx="0" cy="0" r="2.2" fill="currentColor" />
         </g>
       </svg>
     </div>
+  );
+}
+
+/**
+ * Elevated Bengali Alpana floral arch positioned gently behind the hero horizon.
+ */
+export function AlpanaHeroArch({ className = '' }: MotifProps) {
+  return (
+    <svg
+      viewBox="0 0 640 140"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <path
+        d="M40 132C140 52 240 18 320 18C400 18 500 52 600 132"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeDasharray="5 5"
+      />
+      <path
+        d="M96 132C176 70 250 42 320 42C390 42 464 70 544 132"
+        stroke="currentColor"
+        strokeWidth="1.05"
+      />
+      <path
+        d="M320 6L330 18L320 30L310 18Z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
+      <circle cx="220" cy="52" r="3" fill="currentColor" fillOpacity="0.4" />
+      <circle cx="420" cy="52" r="3" fill="currentColor" fillOpacity="0.4" />
+    </svg>
   );
 }
 
